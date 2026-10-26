@@ -12,12 +12,13 @@ The repository holds the tool, the stages and the step scripts. The Python
 environment, the voice models and the recordings stay out of git
 (`.gitignore` in this folder); section 2 describes how to set them up.
 
-## 1. Two kinds of video
+## 1. Kinds of video
 
 | Kind | Use for | Built from | Example |
 |---|---|---|---|
 | Concept explainer | A method or idea: what it is, how it works, why it matters | A stage page of animated scenes (`stages/<name>.html`) | `pcn-explainer` |
 | Site walkthrough | How to use a feature of the AI for Data site | The live site, driven by Playwright with an overlay pointer and captions | `document-collection` |
+| How-to on a guide | A procedure from a guide or manual: a short reason, then each step as it is carried out in a tool | A stage page that shows the tool (for example a spreadsheet) changing step by step, with the command for each action | `data-modelling` |
 
 The program team's direction for methods and notebooks is a concept explainer with
 its own visuals. A walkthrough of a notebook page was tried for PCN and
@@ -115,6 +116,9 @@ a background task and wait for it; it does not need tmux.
    one line per scene with its heading and what moves on screen.
 3. **Write the narration** in `videos/<name>.json`, one step per beat, under
    the rules of section 6. Read it through as a whole before building.
+   Then write the `say` lines to a file and run the greps of the global
+   `CLAUDE.md` on it and on the stage text. A narration recorded without
+   this check carried a matched pair and an aphorism heading.
 4. **Build the stage**: copy `stages/_template.html` to `stages/<name>.html`,
    add one `<section>` per scene and one hook per animated beat (section 5).
 5. **Review the stage** with `review.py stage` and read every sheet. Fix
@@ -397,6 +401,11 @@ writing rules of the project (the global and project `CLAUDE.md`):
   AI chatbots" was the framing requested in review for the context scene.
 - Describe what is on screen as it appears; the narration and the animation
   of a beat refer to the same thing.
+- In a how-to on a guide, the reason for the procedure takes one or two
+  scenes. Each step after it is an instruction in the imperative ("Delete
+  the blank rows between the blocks of the table") that names the command
+  in the tool, and the stage shows the same command and its effect. Step
+  titles follow the guide, so a viewer can find each step in it.
 - No reference to a session or notebook. The closing names the library, if
   there is one, and says nothing about the addresses shown.
 
@@ -544,3 +553,4 @@ phone.
 | 2026-10-26 | Reviewer found the RAG shorts lacking the reason for each step and carrying unneeded counts, and asked where parsing is explained | One why line per step; counts removed; Text step in the map of RAG; short "Getting text out of documents" first in part 2 |
 | 2026-10-26 | Reviewer asked for at least 1080p and found the music too quiet under the narration | Stages recorded at 1920x1080 from the screencast; music gain 0.45 |
 | 2026-10-26 | Reviewer expects more videos and asked for publication from the server | `publish.py` with upload files per video, `authorize.py` for the channel token, catalogue entries written from the step script |
+| 2026-10-26 | Reviewer found matched pairs and an aphorism heading in the first narration of the data-modelling how-to, and asked for a video that teaches the steps after the reason | Greps on the `say` lines before recording; how-to kind with one spreadsheet per step of the guide and the command for each action |
