@@ -6,7 +6,7 @@ SDMX-Compatible Dissemination" (World Bank, version 1.0, 2026-10-18, chapter
 10; source of the table: School census, Ministry of Education). The script
 checks that male and female add up to each total and that the three school
 types add up to all schools, computes the sex distribution in percent from
-the counts, and writes table.json for the video stage.
+the counts, and writes table.json (and table.js for the video stage).
 """
 import json
 from pathlib import Path
@@ -44,6 +44,8 @@ def main():
               for school in ("_T", "PUB", "GSS", "PRV") for sex in ("M", "F")}
     out = {"years": YEARS, "counts": {f"{k[0]}|{k[1]}": v for k, v in COUNTS.items()}, "shares": shares, "checks": problems}
     Path(__file__).with_name("table.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    # The stage opens from file:// and cannot fetch JSON, so it loads the same data as a script.
+    Path(__file__).with_name("table.js").write_text(f"window.TABLE = {json.dumps(out)};\n", encoding="utf-8")
     print("checks:", problems or "all sums agree")
     print("shares, all schools:", shares["_T|M"], shares["_T|F"])
     print("shares, public:", shares["PUB|M"], shares["PUB|F"])
