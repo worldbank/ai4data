@@ -1,0 +1,325 @@
+---
+id: text-classification
+title: "3. Text classification"
+sidebar_label: "3. Text classification"
+sidebar_position: 3
+description: Use doccano to assign and review a single category for each text record and verify the labels in a native JSONL export.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 3. Text classification
+
+**Question:** How can text records be classified and reviewed using a defined set of categories?
+
+## Rationale
+
+Text classification assigns categories to whole messages, documents, or
+survey responses. For example, grouping open-ended feedback by topic helps
+a team see which concerns come up most often and decide which need follow-up.
+Reviewed labels can also serve as training examples or as reference answers
+for evaluating an automated classifier.
+
+In the single-label project used in this chapter, doccano shows each record
+alongside the available categories so the annotator can select one. Its native
+JSONL export keeps that choice with the original text and source identifier,
+so a reviewer can check the classification against the source record.
+
+## Target state
+
+- Each text record has exactly one saved category under the labeling rules.
+- Records that cannot be confidently classified remain visible for review.
+- Native exports preserve source identifiers, unchanged text, and string-valued labels.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | A person assigns categories using written definitions and flags ambiguous records for review. |
+| **AI-ready** | Stable identifiers and validated labels make the classified records reusable in downstream workflows. |
+| **AI-native** | Reviewed labels can support the evaluation of automated classification. |
+
+:::info[Running example]
+The exercise uses statistical coding to assign occupation categories to six
+fictional survey responses. It uses a subset of ISCO-08, the International
+Labour Organization's occupation classification. The responses come from the
+[Language Models in Production cookbook](/cookbook/language-models-in-production/coding)
+and contain no real respondent data.
+:::
+
+## Recipes
+
+<Recipe title="3.1 Set up a single-label coding project" level="Foundational" skills="Statistical coder or data practitioner comfortable with a terminal" time="Thirty minutes, plus dependency download time">
+
+**Result:** Doccano contains six unlabeled responses in a single-label text-classification project.
+
+A single-label project requires one category for a completed response. The
+small codebook contains four ISCO-08 unit groups and a separate workflow
+label for cases that cannot be assigned within this exercise. The input
+records intentionally omit reference codes and model suggestions.
+
+Doccano uses a web application for labeling and a worker for imports and
+exports. Both must remain running while completing the exercise.
+
+### Set up the dependencies
+
+1. Create a working directory with folders for input files and exported
+   annotations, then enter it.
+
+```shell
+mkdir -p annotation-codes/input annotation-codes/output
+cd annotation-codes
+```
+
+2. Download [responses.jsonl](pathname:///cookbook-files/open-source-data-annotation/responses.jsonl)
+   and [occupation-codebook.csv](pathname:///cookbook-files/open-source-data-annotation/occupation-codebook.csv)
+   into `input`. JSONL stores one JSON object per line. Each
+   input record represents one response with these fields.
+
+| Field | Meaning |
+|---|---|
+| `source_id` | This stable response identifier connects the label back to the source record. |
+| `dataset_id` | This field records the fictional survey round. |
+| `text` | This field contains the unchanged occupation description. |
+| `label` | The empty list is the native field for a response that has no assigned category yet. |
+
+Inspect the input responses before importing them.
+
+```json file=../../website/static/cookbook-files/open-source-data-annotation/responses.jsonl
+```
+
+3. Create and activate an isolated Python 3.10 environment, then install
+   doccano and the other packages listed below. For platform-specific installation help, see the
+   [official installation guide](https://doccano.github.io/doccano/install_and_upgrade_doccano/).
+
+```shell
+python3.10 -m venv .venv-doccano
+source .venv-doccano/bin/activate
+python -m pip install --upgrade pip
+python -m pip install "doccano==1.8.4" "python-dotenv[cli]>=1.1,<2" \
+  "marshmallow==3.26.2" "numpy==1.26.4" "setuptools==80.9.0"
+```
+
+### Configure doccano
+
+4. Create `.env` to set the local database and upload directory. Change
+   `doccano-state` here to store the application state elsewhere.
+
+```shell
+cat > .env <<EOF
+DOCCANO_HOME="$PWD/doccano-state"
+EOF
+```
+
+5. Initialize the database and create the `annotator` account. Choose a password
+   when prompted. These credentials are only for this local doccano instance.
+
+```shell
+dotenv -f .env run --no-override -- doccano init
+read -rsp "Local annotator password: " DOCCANO_PASSWORD
+dotenv -f .env run --no-override -- \
+  doccano createuser --username annotator --password "$DOCCANO_PASSWORD"
+unset DOCCANO_PASSWORD
+```
+
+6. Start the web application and import/export worker in the background.
+   Keep this terminal open for the rest of the exercise.
+
+```shell
+dotenv -f .env run --no-override -- doccano webserver --port 8000 --workers 1 \
+  >/dev/null 2>&1 &
+doccano_web_pid=$!
+dotenv -f .env run --no-override -- doccano task --concurrency 1 \
+  >/dev/null 2>&1 &
+doccano_worker_pid=$!
+```
+
+7. Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and log in as `annotator`
+   with the password from Step 5.
+
+8. On the project list, click **Create**.
+   Choose **Text Classification** and name the project `Labour survey occupation coding`.
+   Add the project description `Sample exercise`. Check **Allow single label**
+   and create the project.
+9. Open `input/occupation-codebook.csv` and find the `code` column. In doccano,
+   open **Labels** in the project menu. For each value below, choose
+   **Actions → Create Label**, enter the value exactly as shown, and click
+   **Save**.
+
+   ```text
+   2341
+   8322
+   5211
+   7231
+   NEEDS_REVIEW
+   ```
+
+   Using these exact values lets the inspection script check exported labels
+   against the codebook.
+10. Open **Dataset → Actions → Import Dataset**. Choose **JSONL** and select
+    `input/responses.jsonl`. Set the data column to `text` and the label column
+    to `label`, then import the file. When six records appear in the **Dataset**
+    table, find the row with `"source_id": "r01"` in the **Metadata** column.
+    Click **Annotate** on that row. Check that the annotation view shows `r01`
+    and offers all five codebook labels.
+
+After finishing Recipes 3.2 and 3.3, stop the web application and worker from
+the same terminal.
+
+```shell
+kill "$doccano_web_pid" "$doccano_worker_pid"
+wait "$doccano_web_pid" "$doccano_worker_pid"
+```
+
+**Worked example.** The first record, `r01`, says “primary school teacher”.
+After importing `input/responses.jsonl`, the annotation interface displays
+that text with no category selected. The project offers `2341` and the other
+four labels, ready for coding.
+
+**What this does not do.** The project does not load the full ISCO hierarchy
+or enforce the definitions of every occupation. This local exercise does not
+configure a shared production deployment or a model suggestion service.
+
+</Recipe>
+
+<Recipe title="3.2 Assign occupation codes and review labels" level="Foundational" skills="Statistical coder with the teaching codebook" time="Twenty minutes">
+
+**Result:** Each response has a supported occupation code or a visible NEEDS_REVIEW decision.
+
+Use `input/occupation-codebook.csv` to decide which category matches the work
+described. Its `code` column supplies the label value, `title` names the
+category, and `teaching_rule` explains when to use it. `NEEDS_REVIEW` is a
+local review status for responses that cannot be assigned to one of the four
+occupation categories.
+
+```csv file=../../website/static/cookbook-files/open-source-data-annotation/occupation-codebook.csv
+```
+
+1. In the annotation interface, open the first record and verify that its metadata shows `source_id: r01`.
+2. Read “primary school teacher” and click `2341` in the category list. Click the **×** button in the toolbar
+   and confirm it changes from **×** to **✓** to save the annotation.
+3. Use the navigation arrows to continue. Assign the following and save each after labeling it:
+    - `8322` to `r02`, which describes driving a taxi,
+    - `5211` to `r03`, which describes selling vegetables at a market,
+    - and `7231` to `r06`, which describes repairing motorcycles.
+4. Assign `NEEDS_REVIEW` to `r07`, “works in a shop”, and `r14`, “helps at
+   home”. Neither response provides enough detail to support one of the four
+   occupation categories. Confirm both responses; the review label keeps
+   them visible for later follow-up.
+5. To correct a category, click the supported label to replace the previous
+   selection. Ensure that the review indicator shows **✓**, navigate away,
+   and return to check that exactly one category remains selected.
+
+**Worked example.** The teaching decisions are `r01 → 2341`, `r02 → 8322`,
+`r03 → 5211`, and `r06 → 7231`. Records `r07` and `r14` remain
+`NEEDS_REVIEW`. The next statistical processing step should retain those
+review cases and exclude the workflow label from occupation counts.
+
+**What this does not do.** A small codebook cannot cover a national survey.
+Production coding needs the complete applicable classification, fuller
+response context, and procedures for clarification and adjudication.
+
+</Recipe>
+
+<Recipe title="3.3 Export and verify native response labels" level="AI-ready" skills="Statistical coder; basic Python use" time="Fifteen minutes">
+
+**Result:** Native doccano JSONL retains each response identifier and exactly one permitted string label.
+
+The native JSONL representation keeps the response text beside its category
+list. A stable source identifier allows the label to be joined to the source survey
+record without relying on the application's internal IDs or row order.
+
+1. In the sidebar, go to **Dataset**. Use **Actions → Export Dataset** and choose **JSONL**. Leave **Export only approved documents** unchecked to include all records. Click **Export**.
+2. Extract the download archive and save the
+   annotator's JSONL in `output` as `codes-export.jsonl`. Keep the native file unchanged, including its metadata.
+3. Download [inspect_doccano.py](pathname:///cookbook-files/open-source-data-annotation/inspect_doccano.py)
+   into `annotation-codes`. In the same terminal, run the script to display
+   each response identifier and its assigned category.
+
+```shell
+python inspect_doccano.py classification output/codes-export.jsonl \
+  --source input/responses.jsonl \
+  --codebook input/occupation-codebook.csv
+```
+
+The supplied [example export](pathname:///cookbook-files/open-source-data-annotation/codes-export.jsonl)
+shows the expected assignments. With the same categories, the command prints:
+
+```text
+r01 2341
+r02 8322
+r03 5211
+r06 7231
+r07 NEEDS_REVIEW
+r14 NEEDS_REVIEW
+PASS: 6 unchanged record(s); 6 code(s).
+```
+
+The first path selects the export, `--source` selects the original responses,
+and `--codebook` selects the allowed categories. Change these paths for other
+files. The script rejects changed text, missing or duplicate identifiers,
+numeric codes, unknown categories, and empty or multiple labels.
+
+4. Compare the printed assignments with the categories saved in doccano.
+   Open `output/codes-export.jsonl` in a text editor to inspect its fields.
+   Keep the input responses and codebook with the export so that its labels
+   remain interpretable.
+
+| Field | What to inspect |
+|---|---|
+| `source_id` | The identifier connects the label to the original response, regardless of the tool's internal IDs or row order. |
+| `text` | The response must match the input exactly. |
+| `label` | The list contains exactly one quoted string, such as `["2341"]` or `["NEEDS_REVIEW"]`. Keeping codes as strings preserves leading zeros in larger codebooks. |
+
+**Worked example.** A record containing `source_id: "r01"` and
+`label: ["2341"]` can be joined back to response `r01`. The intended complete
+export has six responses, four occupation-code assignments, and two review
+assignments.
+
+**What this does not do.** A structurally valid category can still be wrong.
+The validator does not measure coder agreement, resolve review cases, or
+certify the sample as a gold-standard dataset. No model assistance is included.
+
+</Recipe>
+
+## Implementation options
+
+- Native JSONL preserves list-valued string labels and source metadata for inspection and later joins.
+- Native CSV is an alternative when its label encoding and string types are checked before reuse.
+- The full ISCO classification belongs in a production coding procedure; the small flat codebook is sufficient for learning the tool.
+
+## World Bank examples
+
+- The [statistical-coding chapter](/cookbook/language-models-in-production/coding) describes automated coding against human reference labels.
+- The [evaluation cookbook](/cookbook/evaluation-suites/extraction) explains downstream classification measurement without changing the annotation procedure here.
+
+## Resources
+
+- The [doccano installation guide](https://doccano.github.io/doccano/install_and_upgrade_doccano/) explains the application and worker setup.
+- The [native export implementation](https://github.com/doccano/doccano/blob/v1.8.4/backend/data_export/pipeline/factories.py) defines list-valued classification labels.
+- The [ILO ISCO reference](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/) provides the official classification and linked group definitions.
+- The [source and license notes](pathname:///cookbook-files/open-source-data-annotation/sources.md) identify the fictional response texts and the official codebook references.
+
+## Common mistakes
+
+- A workplace description is treated as evidence of a specific occupation without enough detail about the work.
+- Multiple categories remain selected because the project was configured as multilabel.
+- A workflow review label is counted as a valid ISCO occupation code.
+- Converting codes to numbers can remove leading zeros when the codebook grows.
+
+## Verification
+
+- Confirm that the project is configured for one category per completed response.
+- Check all six source identifiers and unchanged responses in the native export.
+- Compare category assignments with the codebook and retain both review cases.
+- Save a corrected category, reopen the record, and confirm that exactly one category remains in the native export.
+
+## Checklist
+
+<Checklist id="open-source-data-annotation-codes" items={[
+  'The web application and import/export worker use the same local state.',
+  'The project uses one label and the stated teaching codebook.',
+  'Insufficient-detail responses remain visible as review cases.',
+  'The native export preserves source identity and permitted string codes.'
+]} />

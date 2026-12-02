@@ -5,6 +5,17 @@ import {isHiddenCookbook, isHiddenPath, isIndexedCookbook} from './visibility';
 // website/cookbook-visibility.json are dropped from every list exported here.
 export const allCookbooks = [
   {
+    id: 'open-source-data-annotation',
+    version: '0.1',
+    date: 'November 2026',
+    audience: 'Data practitioners and statistical data curators',
+    title: 'Practical Guide to Open-Source Data Annotation Tools',
+    description:
+      'Three independent chapters cover multipage PDF bounding boxes with Label Studio, dataset-mention spans with doccano, and occupation-response coding with doccano, using a real policy brief, fictional text examples, and native annotation exports.',
+    chapters: 3,
+    to: '/cookbook/open-source-data-annotation/',
+  },
+  {
     id: 'data-snapshot-end-to-end',
     version: '0.1',
     date: 'November 2026',
@@ -216,7 +227,7 @@ export function cookbookPage(pathname) {
 const allGroups = [
   {
     title: 'Data products that AI can use',
-    ids: ['ai-ready-dissemination', 'microdata-documentation', 'data-from-documents', 'data-snapshot-end-to-end', 'data-snapshot-metadata-council', 'ml-ready-datasets'],
+    ids: ['ai-ready-dissemination', 'microdata-documentation', 'open-source-data-annotation', 'data-from-documents', 'data-snapshot-end-to-end', 'data-snapshot-metadata-council', 'ml-ready-datasets'],
   },
   {
     title: 'Metadata and interfaces',

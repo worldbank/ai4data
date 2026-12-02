@@ -1,0 +1,7 @@
+<View>
+  <View style="display:flex;align-items:start;gap:8px;flex-direction:column-reverse"><Image name="pdf" valueList="$pages" zoom="true" zoomControl="true"/><RectangleLabels name="rectangles" toName="pdf" canRotate="false" showInline="true">
+    <Label value="Figure" background="#b83d72"/>
+    <Label value="Table" background="#2863ad"/>
+  </RectangleLabels></View>
+  
+</View>

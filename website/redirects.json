@@ -1,4 +1,6 @@
 [
+  {"from": "/cookbook/open-source-data-annotation/dataset-mentions", "to": "/cookbook/open-source-data-annotation/named-entity-annotation"},
+  {"from": "/cookbook/open-source-data-annotation/response-classification", "to": "/cookbook/open-source-data-annotation/text-classification"},
   {"from": "/training/session-01/documents.html", "to": "/training/session-01/documents"},
   {"from": "/cookbook/data-snapshot-council", "to": "/cookbook/data-snapshot-metadata-council"},
   {"from": "/cookbook/data-snapshot-council/contributing", "to": "/cookbook/data-snapshot-metadata-council/contributing"},

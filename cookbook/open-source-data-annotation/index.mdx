@@ -1,0 +1,159 @@
+---
+id: index
+title: Practical Guide to Open-Source Data Annotation Tools
+sidebar_label: Overview
+sidebar_position: 0
+description: Learn to annotate bounding boxes, mark named entities, classify text, and inspect native exports with open-source tools.
+---
+
+# Practical Guide to Open-Source Data Annotation Tools
+
+**A cookbook for data practitioners and statistical data curators.** Version 0.1 (working draft), November 2026.
+
+:::note[Working draft]
+This guide is a working draft from the AI for Data – Data for AI program.
+It provides practical examples and does not represent official World Bank
+Group guidance or policy. Its [contributing page](./contributing.md) explains
+how to propose corrections.
+:::
+
+Data annotation assigns descriptive labels to records or selected regions,
+such as a table on a document page, a phrase in a passage, or a whole
+response. These labels can support data curation, statistical processing,
+model development, and evaluation.
+
+This guide covers bounding-box annotation with Label Studio, and named
+entity annotation and text classification with doccano. Each chapter
+includes its own setup, annotation, and export workflow.
+Readers can start with whichever chapter matches their task. No chapter is
+a prerequisite for another, and none requires model inference.
+
+The examples use native JSON and JSONL exports. The [standards page](./standards.md)
+distinguishes formal standards from application-specific representations.
+Written labeling rules accompany each task so that syntactically valid
+exports can also be reviewed for their intended meaning.
+
+### Model-assisted annotation
+
+Machine learning models can also propose initial labels for human review.
+For example, an object-detection model can propose boxes around figures and
+tables, while a named entity recognition model can identify candidate dataset
+mentions in text. Annotators then correct inaccurate labels, remove false
+positives, and add missing annotations. This allows them to begin with
+suggestions for review.
+
+This approach may reduce manual effort, depending on prediction quality and
+the time required for review. The recipes in this cookbook teach manual
+annotation workflows. Model-assisted pre-annotation is a possible extension
+and is not implemented in this edition.
+
+## Prerequisites
+
+- The reader can use a browser and a terminal, run commands, and create an isolated Python 3.10 environment.
+- The machine can install the selected annotation tool, retain its local database, and store the example files and rendered images.
+- Annotators can follow the supplied labeling rules to decide which regions or words to select and which categories to assign.
+- A reviewer can check uncertain decisions against those rules. Records with insufficient information remain marked for review until a category can be supported.
+
+The recipes begin with manual labeling and do not require programming or
+model-training experience. Each chapter links to the tool's official
+installation documentation for operating-system-specific instructions.
+Local services and their databases should be kept separate from other projects.
+
+## First steps
+
+1. Select [bounding-box annotation](./bounding-boxes.mdx),
+   [named entity annotation](./named-entity-annotation.mdx), or
+   [text classification](./text-classification.mdx) for the task. Allow about
+   five minutes to inspect that chapter's input and labeling rules.
+2. Complete its first recipe to install the tool and prepare the project.
+   Allow thirty minutes plus dependency download time.
+3. Complete its manual labeling recipe, then export and inspect the output.
+   Allow about thirty-five minutes for the small example.
+
+After a successful export, the related resources explain downstream use.
+
+## Chapters and questions
+
+| Chapter | Question | Practical topics |
+|---|---|---|
+| [1. Bounding-box annotation](./bounding-boxes.mdx) | How can figures and tables in PDF documents become reviewed spatial annotations? | Multipage PDF tasks, Figure/Table rules, native JSON, coordinate units, and adapter concepts |
+| [2. Named entity annotation](./named-entity-annotation.mdx) | How can entity mentions in text be marked and reviewed? | Doccano setup, span labeling and review, character offsets, and native JSONL |
+| [3. Text classification](./text-classification.mdx) | How can text records be classified and reviewed using a defined set of categories? | Doccano setup, single-label classification, review cases, and native JSONL |
+
+## Maturity levels
+
+The shared vocabulary describes organizational practice. A short tutorial
+demonstrates a technique without establishing the maturity of an organization.
+
+| Level | Meaning |
+|---|---|
+| **Foundational** | The practice exists in a form a person can use and a crawler can read. |
+| **AI-ready** | The practice is structured, identified, and accessible through documented interfaces, so that software, including AI systems, can use it without manual steps. |
+| **AI-native** | The practice offers AI-oriented interfaces or methods, with provenance and verification built in. |
+
+## Running example
+
+The three annotation tasks use separate examples because each requires a
+different kind of input and labeling policy. The exercises reuse materials
+from other cookbooks: the published policy brief used in the Data Snapshot
+cookbook, the sentence sample from the
+Monitoring of Data Use cookbook, and the occupation responses from the
+Language Models in Production cookbook. They support practice in marking
+figures and tables, identifying data-source mentions, and assigning categories.
+The policy brief is a real publication; the sentence sample and occupation
+responses are fictional teaching inputs.
+
+Each chapter supplies the inputs and labeling rules for its exercise, then
+shows how to inspect the exported annotations. The exercises can be completed
+independently without collecting a new dataset. The Files table below lists
+the downloads, and the
+[source notes](pathname:///cookbook-files/open-source-data-annotation/sources.md)
+explain where the teaching materials and example exports come from.
+
+## Scope of the examples
+
+The examples are small on purpose. Each recipe names its limits and includes
+an inspectable input, action, and intended or observed output. A structurally
+valid export does not prove semantic correctness or reviewer agreement.
+This edition covers manual workflows only. It includes no model inference,
+training, custom completion system, or downstream evaluation converter.
+
+## Files
+
+Chapter 1 uses the [Shona policy brief PDF](https://reliefweb.int/attachments/831aca28-6777-4cb9-9b84-8976c63061fb/Policy%20Brief%20on%20Shona%20community_From%20Stateless%20to%20Citizens.pdf)
+from its publisher, as in the [Data Snapshot cookbook](/cookbook/data-snapshot-end-to-end/preparation).
+The full publication is not included among the cookbook downloads.
+
+| File | Used in |
+|---|---|
+| [create_pdf_project.py](pathname:///cookbook-files/open-source-data-annotation/create_pdf_project.py) | Chapter 1 renders a PDF directory and creates multipage tasks through the API. |
+| [multipage-labels.xml](pathname:///cookbook-files/open-source-data-annotation/multipage-labels.xml) | Chapter 1 configures Figure and Table rectangles. |
+| [passages.jsonl](pathname:///cookbook-files/open-source-data-annotation/passages.jsonl) | Chapter 2 imports the 14 unchanged sentences reused from the Data Use sample. |
+| [responses.jsonl](pathname:///cookbook-files/open-source-data-annotation/responses.jsonl) | Chapter 3 imports six unlabeled occupation responses. |
+| [occupation-codebook.csv](pathname:///cookbook-files/open-source-data-annotation/occupation-codebook.csv) | Chapter 3 defines four ISCO categories and one review status. |
+| [inspect_doccano.py](pathname:///cookbook-files/open-source-data-annotation/inspect_doccano.py) | Chapters 2 and 3 inspect native exports against unchanged source inputs. |
+| [labelstudio-export.json](pathname:///cookbook-files/open-source-data-annotation/labelstudio-export.json) | Chapter 1 has a captured service export for representation inspection. |
+| [entities-export.jsonl](pathname:///cookbook-files/open-source-data-annotation/entities-export.jsonl) | Chapter 2 has a captured service export for offset inspection. |
+| [codes-export.jsonl](pathname:///cookbook-files/open-source-data-annotation/codes-export.jsonl) | Chapter 3 has a captured service export for label inspection. |
+| [sources.md](pathname:///cookbook-files/open-source-data-annotation/sources.md) | All chapters use these source, license, and provenance notes. |
+| [LICENSE.txt](pathname:///cookbook-files/open-source-data-annotation/LICENSE.txt) | All chapters retain the repository license and World Bank IGO rider. |
+
+## Related resources
+
+| Resource | Purpose |
+|---|---|
+| [Data Snapshot review](/cookbook/data-snapshot-end-to-end/review) | This chapter reviews detected snapshot and metadata quality after extraction. |
+| [Monitoring of Data Use](/cookbook/monitoring-data-use/detect) | This chapter connects reviewed mentions to extraction and analysis. |
+| [Statistical coding](/cookbook/language-models-in-production/coding) | This chapter describes automated coding using human reference labels. |
+| [Publishing ML-ready datasets](/cookbook/ml-ready-datasets/) | This cookbook covers later dataset packaging and publication. |
+| [Evaluation suites](/cookbook/evaluation-suites/) | This cookbook covers later evaluation design and measurement. |
+
+## Citation
+
+World Bank. 2026. *Practical Guide to Open-Source Data Annotation Tools.*
+Version 0.1. AI for Data – Data for AI.
+https://worldbank.github.io/ai4data/cookbook/open-source-data-annotation/
+
+## Version history
+
+- **0.1 (November 2026).** The first draft covers three independent manual workflows and native exports.

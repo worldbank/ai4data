@@ -1,0 +1,108 @@
+[
+    {
+        "id": 1,
+        "annotations": [
+            {
+                "id": 3,
+                "completed_by": 1,
+                "result": [
+                    {
+                        "original_width": 2481,
+                        "original_height": 3508,
+                        "image_rotation": 0,
+                        "item_index": 3,
+                        "value": {
+                            "x": 12.59951871849821,
+                            "y": 20.88208820882088,
+                            "width": 75.59711231098926,
+                            "height": 27.272727272727266,
+                            "rotation": 0,
+                            "rectanglelabels": [
+                                "Figure"
+                            ]
+                        },
+                        "id": "lIebmg7RqW",
+                        "from_name": "rectangles",
+                        "to_name": "pdf",
+                        "type": "rectanglelabels",
+                        "origin": "manual"
+                    },
+                    {
+                        "original_width": 2481,
+                        "original_height": 3508,
+                        "image_rotation": 0,
+                        "item_index": 3,
+                        "value": {
+                            "x": 7.381536218918145,
+                            "y": 69.93699369936994,
+                            "width": 85.52400584677574,
+                            "height": 18.181818181818187,
+                            "rotation": 0,
+                            "rectanglelabels": [
+                                "Table"
+                            ]
+                        },
+                        "id": "UY5r9M25Wp",
+                        "from_name": "rectangles",
+                        "to_name": "pdf",
+                        "type": "rectanglelabels",
+                        "origin": "manual"
+                    }
+                ],
+                "was_cancelled": false,
+                "ground_truth": false,
+                "created_at": "2026-11-19T06:41:04.964831Z",
+                "updated_at": "2026-11-19T06:43:15.165766Z",
+                "draft_created_at": "2026-11-19T06:40:57.402684Z",
+                "lead_time": 31.397000000000002,
+                "prediction": {},
+                "result_count": 2,
+                "unique_id": "7a66d969-a988-4a56-ac7a-afd57077a90a",
+                "import_id": null,
+                "last_action": null,
+                "bulk_created": false,
+                "task": 1,
+                "project": 5,
+                "updated_by": 1,
+                "parent_prediction": null,
+                "parent_annotation": null,
+                "last_created_by": null
+            }
+        ],
+        "drafts": [],
+        "predictions": [],
+        "data": {
+            "pages": [
+                "/data/local-files/?d=shona/document-001/page-000.png",
+                "/data/local-files/?d=shona/document-001/page-001.png",
+                "/data/local-files/?d=shona/document-001/page-002.png",
+                "/data/local-files/?d=shona/document-001/page-003.png",
+                "/data/local-files/?d=shona/document-001/page-004.png",
+                "/data/local-files/?d=shona/document-001/page-005.png",
+                "/data/local-files/?d=shona/document-001/page-006.png",
+                "/data/local-files/?d=shona/document-001/page-007.png",
+                "/data/local-files/?d=shona/document-001/page-008.png",
+                "/data/local-files/?d=shona/document-001/page-009.png",
+                "/data/local-files/?d=shona/document-001/page-010.png",
+                "/data/local-files/?d=shona/document-001/page-011.png"
+            ]
+        },
+        "meta": {
+            "source_file": "Policy Brief on Shona community_From Stateless to Citizens.pdf",
+            "page_count": 12
+        },
+        "created_at": "2026-11-19T06:40:34.107980Z",
+        "updated_at": "2026-11-19T06:43:15.280675Z",
+        "allow_skip": true,
+        "inner_id": 1,
+        "total_annotations": 1,
+        "cancelled_annotations": 0,
+        "total_predictions": 0,
+        "comment_count": 0,
+        "unresolved_comment_count": 0,
+        "last_comment_updated_at": null,
+        "project": 5,
+        "updated_by": 1,
+        "comment_authors": []
+    }
+]
