@@ -10,9 +10,9 @@ export const videos = [
   {
     id: 'pcn-explainer',
     title: 'Proof-Carrying Numbers',
-    youtube: 'FakLU10grL4',
+    youtube: '9b0AFabyRHU',
     duration: '3:25',
-    published: 'October 2026',
+    published: 'December 2026',
     kind: 'methods',
     area: 'Verification',
     voice: 'synthetic',
@@ -32,6 +32,27 @@ export const videos = [
       "In the chatbot, each checked figure carries a mark. Hovering over a mark shows the record and its value in the data, so the reader can trace the figure to its source. A flagged figure is caught before anyone uses it. A figure without a mark is known to need a check by hand.",
       "The verifier confirms that each tagged figure matches the record named in its tag. Whether that record answers the question remains the reader's judgement. PCN makes that judgement quick, because each mark shows the record behind its figure. Here the indicator is internet use and the country is Kenya, as the question asks, and the year is the latest in the data.",
       "The PCN library implements this check.",
+    ],
+  },
+  {
+    id: 'pcc-short',
+    title: 'Proof-Carrying Claims in brief',
+    youtube: '5529p-bmTFo',
+    duration: '1:31',
+    published: 'December 2026',
+    kind: 'methods',
+    area: 'Verification',
+    voice: 'synthetic',
+    summary:
+      'An AI chatbot that answers from official statistics can write a statement that contradicts the records in its context. The video shows two such errors by a current model. It then shows how Proof-Carrying Claims works: the model writes only the shape of each sentence, and a check without a language model compares that shape with the records and fills in the facts from them. The video ends with the results of a test on 315 false sentences.',
+    links: [
+      {label: 'Proof-Carrying Numbers', to: '/docs/pcn/'},
+    ],
+    transcript: [
+      "Data producers now offer AI chatbots for official statistics. This one answers a question on trade, with the World Bank's records in its context. Its first sentence says that Pakistan had the higher share. The records give the higher share to Bangladesh. Both percentages match a record, so a check on numbers alone would accept it.",
+      "Asked when Tunisia's export share was lowest, the same model answered 2016. The lowest value in the records is in 2020. Such errors are often called hallucinations. In our tests, current models made one in up to 15.6 percent of answers.",
+      "With Proof-Carrying Claims, or PCC, the model writes only the shape of each sentence. Its slots point to records. PCC checks the shape against those records without a language model. It then fills each slot with the year, the countries, the numbers and the comparison from the records. An accepted sentence gets a mark that opens the records behind it.",
+      "We tested PCC on 315 false sentences whose numbers all match the records. Model judges accepted up to 30 of them, and PCC accepted none. The mark shows that a sentence agrees with its records. The reader still judges whether those records answer the question.",
     ],
   },
   {
