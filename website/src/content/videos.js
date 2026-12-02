@@ -10,9 +10,9 @@ export const videos = [
   {
     id: 'pcn-explainer',
     title: 'Proof-Carrying Numbers',
-    youtube: 'FakLU10grL4',
+    youtube: '9b0AFabyRHU',
     duration: '3:25',
-    published: 'October 2026',
+    published: 'December 2026',
     kind: 'methods',
     area: 'Verification',
     voice: 'synthetic',
@@ -59,6 +59,27 @@ export const videos = [
       "GISTEmbed adds a check. Before each push, a large model, the guide, scores how close each text is to the question. The question's own answer, Ottawa, sets the bar. A text that the guide scores above the answer is left out of the push. The sentence on Canberra and the question about Australia stay where they are. Every other text is still pushed away, so the small model keeps learning from the rest.",
       "The small model learns from the guide's sense of meaning, and the wrong lessons are filtered out. The guide is needed only during training. Search then runs on the small model alone, with its speed and its low cost. The guide's own mistakes pass through, so the choice of guide matters. The training needs only pairs of a question and an answer, so an organization can use its own documents.",
       "GISTEmbed is open source, and Sentence Transformers includes it as GISTEmbedLoss.",
+    ],
+  },
+  {
+    id: 'pcc-short',
+    title: 'Proof-Carrying Claims in brief',
+    youtube: '5529p-bmTFo',
+    duration: '1:31',
+    published: 'December 2026',
+    kind: 'methods',
+    area: 'Verification',
+    voice: 'synthetic',
+    summary:
+      'An AI chatbot that answers from official statistics can write a statement that contradicts the records in its context. The video shows two such errors by a current model. It then shows how Proof-Carrying Claims works: the model writes only the shape of each sentence, and a check without a language model compares that shape with the records and fills in the facts from them. The video ends with the results of a test on 315 false sentences.',
+    links: [
+      {label: 'Proof-Carrying Numbers', to: '/docs/pcn/'},
+    ],
+    transcript: [
+      "Data producers now offer AI chatbots for official statistics. This one answers a question on trade, with the World Bank's records in its context. Its first sentence says that Pakistan had the higher share. The records give the higher share to Bangladesh. Both percentages match a record, so a check on numbers alone would accept it.",
+      "Asked when Tunisia's export share was lowest, the same model answered 2016. The lowest value in the records is in 2020. Such errors are often called hallucinations. In our tests, current models made one in up to 15.6 percent of answers.",
+      "With Proof-Carrying Claims, or PCC, the model writes only the shape of each sentence. Its slots point to records. PCC checks the shape against those records without a language model. It then fills each slot with the year, the countries, the numbers and the comparison from the records. An accepted sentence gets a mark that opens the records behind it.",
+      "We tested PCC on 315 false sentences whose numbers all match the records. Model judges accepted up to 30 of them, and PCC accepted none. The mark shows that a sentence agrees with its records. The reader still judges whether those records answer the question.",
     ],
   },
 ];
