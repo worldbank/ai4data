@@ -111,6 +111,7 @@ See the [methodology handbook](../anomaly/explanation/index.md) and the [step-by
 - [Motivation: Why LLM Elicitation](../anomaly/explanation/motivation.md) — The problem, why LLMs, and the elicitation design choice
 - [Elicitation Pipeline](../anomaly/explanation/elicitation-pipeline.md) — Detailed pipeline, schema reference, code examples
 - [Reviewer Feedback System](feedback-system.md) — Collecting and using reviewer feedback
+- [Cookbook: Detecting and Explaining Anomalies in Indicator Data](/cookbook/anomaly-detection-and-explanation/) — Recipes for a team, from preparation to review
 - [Anomaly Detection Suite notebook](../notebooks/data-anomaly/anomaly-detection-suite.md) — Animated walkthrough of detection and the hand-over to explanation
 - [Timeseries Anomaly Explanation with LLMs](../notebooks/data-anomaly/timeseries-anomaly-explanation-with-llms.md) — Step-by-step implementation notebook
 

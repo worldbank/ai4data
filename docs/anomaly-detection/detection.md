@@ -132,7 +132,7 @@ The preparation step, the `zscore`, `tsoutlier`, and `hampel` methods, and `capa
 ## Related
 
 - [Anomaly Detection Suite notebook](../notebooks/data-anomaly/anomaly-detection-suite.md): an animated walkthrough from a raw table to the review payload.
-- The cookbook [Practical Guide to Detecting and Explaining Anomalies in Indicator Data](https://github.com/worldbank/ai4data/tree/main/cookbook/anomaly-detection-and-explanation) turns the workflow into recipes for a team.
+- The cookbook [Practical Guide to Detecting and Explaining Anomalies in Indicator Data](/cookbook/anomaly-detection-and-explanation/) turns the workflow into recipes for a team.
 
 ## References
 
