@@ -13,7 +13,8 @@ Requires ai4data[anomaly] (pandas, scikit-learn, scipy, statsmodels).
 
 Exit status: 0 when the run completed, including a run that flagged nothing;
 1 when the input cannot be read or lacks the required columns. A shortlist
-that is empty is reported on the standard error stream and writes no batch file.
+that is empty is reported on the standard error stream, writes no batch file, and
+removes the batch file and its sidecar left in the folder by an earlier run.
 
 What this does not check: whether a flag is an error. The script finds
 observations that are unusual within their own series; it does not check the
@@ -131,6 +132,12 @@ def main(argv: list[str] | None = None) -> int:
 
     requests = 0
     if shortlist.empty:
+        # A batch file and its sidecar from an earlier run in this folder would be read as requests for these detections.
+        for stale in (
+            args.outdir / "batch.jsonl",
+            args.outdir / "batch_custom_id_map.json",
+        ):
+            stale.unlink(missing_ok=True)
         print("The shortlist is empty; no batch file written.", file=sys.stderr)
     else:
         _, requests = result.build_explanation_batch(

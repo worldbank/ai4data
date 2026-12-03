@@ -26,6 +26,7 @@ def run(
     methods=None,
     frequency: str = "yearly",
     impute_method: str = "interpolation",
+    season: int | None = None,
     params=None,
     batch: str | None = None,
     provider: str = "openai",
@@ -45,6 +46,9 @@ def run(
         Comma-separated methods; default: all of ``zscore,tsoutlier,hampel,capa,isotree``.
     frequency, impute_method : str
         Passed to ``normalize``.
+    season : int, optional
+        Seasonal period of quarterly (4) or monthly (12) data. Removes the seasonal component, and is
+        required by ``--impute_method seadec`` on such data.
     params : str, optional
         JSON of options per method, for example ``'{"isotree": {"threshold": 0.7}}'``.
     batch : str, optional
@@ -63,6 +67,7 @@ def run(
         params=_jsonish(params) if params else None,
         frequency=frequency,
         impute_method=impute_method,
+        season=season,
     )
     result.to_csv(output)
     print(json.dumps(result.summary(), indent=2))

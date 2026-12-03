@@ -100,6 +100,38 @@ def test_quarterly_with_season():
         detect(out).to_canonical()
 
 
+def test_season_is_removed_from_the_remainder():
+    """The z-score of a seasonal series holds neither the trend nor the seasonal pattern."""
+    rng = np.random.default_rng(3)
+    n = 48
+    y = 10 + 0.2 * np.arange(n) + 4 * np.sin(2 * np.pi * np.arange(n) / 4) + rng.normal(0, 0.2, n)
+    q = pd.period_range("2008Q1", periods=n, freq="Q")
+    df = pd.DataFrame({"indicator_id": "I", "geography_id": "G", "period": q.astype(str), "value": y})
+    z = normalize(df, frequency="quarterly", season=4, keep_decomposition=True)
+    by_quarter = pd.Series(z["remainder"].to_numpy()).groupby(np.arange(n) % 4).mean()
+    assert by_quarter.abs().max() < 0.3   # a seasonal swing of 4 would show here
+    assert z["remainder"].std() < 1.0
+
+
+def test_command_line_takes_the_season(tmp_path):
+    import subprocess
+    import sys
+
+    q = pd.period_range("2008Q1", periods=40, freq="Q")
+    rng = np.random.default_rng(5)
+    y = 10 + 3 * np.sin(2 * np.pi * np.arange(40) / 4) + rng.normal(0, 0.3, 40)
+    y[[6, 7]] = np.nan
+    src = tmp_path / "q.csv"
+    pd.DataFrame({"indicator_id": "I", "geography_id": "G", "period": q.astype(str), "value": y}).to_csv(src, index=False)
+    out = tmp_path / "out.csv"
+    subprocess.run(
+        [sys.executable, "-m", "ai4data.anomaly.detection", str(src), "--output", str(out), "--methods", "zscore",
+         "--frequency", "quarterly", "--impute_method", "seadec", "--season", "4"],
+        capture_output=True, text=True, check=True,
+    )
+    assert len(pd.read_csv(out)) == 40
+
+
 # ---- detectors --------------------------------------------------------------
 
 def test_default_methods_find_the_planted_spike(panel):

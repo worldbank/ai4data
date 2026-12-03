@@ -149,6 +149,18 @@ def test_empty_shortlist_writes_no_batch(scripts, tmp_path, capsys):
     assert "shortlist is empty" in capsys.readouterr().err
 
 
+def test_empty_shortlist_removes_a_stale_batch(scripts, tmp_path):
+    scripts["detect_and_shortlist"].main([str(PANEL), "--outdir", str(tmp_path)])
+    assert (tmp_path / "batch.jsonl").exists() and (
+        tmp_path / "batch_custom_id_map.json"
+    ).exists()
+    scripts["detect_and_shortlist"].main(
+        [str(PANEL), "--outdir", str(tmp_path), "--min-count", "6"]
+    )
+    assert not (tmp_path / "batch.jsonl").exists()
+    assert not (tmp_path / "batch_custom_id_map.json").exists()
+
+
 def test_stand_in_answers_and_review_export(scripts, run1, tmp_path, capsys):
     answers = tmp_path / "batch_output.jsonl"
     assert (

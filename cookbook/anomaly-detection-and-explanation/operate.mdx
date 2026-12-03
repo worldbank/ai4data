@@ -56,7 +56,7 @@ The reviewer application is a small web application in the repository that loads
    Open `http://localhost:8000` in a browser.
 2. Read each item with the chart. The question for the reviewer is whether the value is an error, a real event, or a revision, and whether the explanation says so with evidence that can be verified.
 3. Set a verdict, and write a comment that states what the next step is, for example to ask the statistical office about the source of a value.
-4. Export the feedback as CSV with `curl http://localhost:8000/api/feedback/export > feedback_export.csv`.
+4. Export the feedback as CSV with `curl http://localhost:8000/api/feedback/export`. The response is a short JSON message that names the file, and the application writes `feedback_export.csv` in the folder from which it was started. The CSV is taken from that folder. Redirecting the response to a file would replace the export with the JSON message.
 5. Run the script `review_summary.py` on the review file and the exported feedback. It counts the verdicts, lists the items that need follow-up, and lists the items without a verdict. A resubmitted verdict for the same item replaces the earlier one.
 
 ```python file=../../website/static/cookbook-files/anomaly-detection-and-explanation/review_summary.py

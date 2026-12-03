@@ -33,7 +33,7 @@ from .schema import (
     ZSCORE,
     standardize_input,
 )
-from .smoothing import _nextodd, stl_trend, supsmu
+from .smoothing import _nextodd, stl_components, supsmu
 
 Frequency = Literal["yearly", "quarterly", "monthly"]
 _FREQ = {
@@ -192,14 +192,15 @@ def _impute(
 
 def _decompose(
     y: np.ndarray, season: int | None, trend_window: int | None
-) -> np.ndarray:
-    """Trend of one series: Friedman's super smoother, or STL when there is a seasonal period.
+) -> tuple[np.ndarray, np.ndarray]:
+    """``(trend, seasonal)`` of one series: Friedman's super smoother, or STL when there is a seasonal period.
 
-    This is what ``feasts::STL`` does for a series without and with a season.
+    This is what ``feasts::STL`` does for a series without and with a season. Without a season the
+    seasonal component is zero.
     """
     if season and season > 1:
-        return stl_trend(y, season, trend_window=trend_window)
-    return supsmu(np.arange(1, len(y) + 1, dtype=float), y)
+        return stl_components(y, season, trend_window=trend_window)
+    return supsmu(np.arange(1, len(y) + 1, dtype=float), y), np.zeros(len(y))
 
 
 def _time_index(period: pd.Series, freq_code: str) -> pd.Series:
@@ -358,8 +359,8 @@ def normalize(
                 raise ValueError(
                     f"series {key} has missing values; set impute=True to detrend"
                 )
-            trend = _decompose(y_filled, season, trend_window)
-            remainder = y_filled - trend
+            trend, seasonal = _decompose(y_filled, season, trend_window)
+            remainder = y_filled - trend - seasonal
         else:
             trend, remainder = np.full(len(y_filled), np.nan), y_filled
         sd = np.nanstd(remainder, ddof=1) if len(remainder) > 1 else np.nan

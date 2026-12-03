@@ -137,10 +137,11 @@ def _nextodd(v: float) -> int:
     return v + 1 if v % 2 == 0 else v
 
 
-def stl_trend(y, period: int, seasonal_window: int = 11, trend_window: int | None = None) -> np.ndarray:
-    """Trend of an STL decomposition with the defaults of ``stats::stl`` (as ``feasts::STL`` calls it).
+def stl_components(y, period: int, seasonal_window: int = 11, trend_window: int | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """``(trend, seasonal)`` of an STL decomposition with the defaults of ``stats::stl`` (as ``feasts::STL`` calls it).
 
     Uses ``statsmodels``. ``seasonal_window`` is ``7 + 4`` for one season, as in ``feasts``.
+    What is left after subtracting both is the remainder.
     """
     from statsmodels.tsa.seasonal import STL
 
@@ -162,4 +163,9 @@ def stl_trend(y, period: int, seasonal_window: int = 11, trend_window: int | Non
         low_pass_jump=math.ceil(l_win / 10),
         robust=False,
     ).fit()
-    return np.asarray(fit.trend)
+    return np.asarray(fit.trend), np.asarray(fit.seasonal)
+
+
+def stl_trend(y, period: int, seasonal_window: int = 11, trend_window: int | None = None) -> np.ndarray:
+    """Trend of the STL decomposition of :func:`stl_components`."""
+    return stl_components(y, period, seasonal_window, trend_window)[0]
