@@ -16,7 +16,7 @@ World Bank. 2025. "Anomaly Explanation Methodology Handbook." AI for Data – Da
 The methodology is organized in six steps:
 
 **Step 1. Acquiring anomaly signals**
-Anomaly scores are obtained from statistical or machine-learning detectors applied to timeseries indicators. These signals identify periods (windows) where values deviate from expected patterns—sudden drops, spikes, gaps, or implausible magnitudes. Any detection method is supported provided it produces a score per (indicator, geography, period) tuple.
+Anomaly scores are obtained from statistical or machine-learning detectors applied to timeseries indicators. These signals identify periods (windows) where values deviate from expected patterns—sudden drops, spikes, gaps, or implausible magnitudes. Any detection method is supported provided it produces a score per (indicator, geography, period) tuple. The [detection suite](../../anomaly-detection/detection.md) of `ai4data.anomaly.detection` produces this input directly, in the canonical format, and writes the batch file for this pipeline (`DetectionResult.build_explanation_batch`).
 
 **Step 2. Adapting input data to canonical format**
 Source data (wide-format CSVs, scorecard outputs, or custom schemas) are transformed into a canonical long-format with standardized columns: indicator, geography, period, value, imputation flags, and anomaly scores. This allows a single pipeline to process diverse data sources. For example, a wide-format scorecard CSV with year columns (2010, 2011, …, 2024) is melted and merged with anomaly scores to produce a unified long-format frame.
@@ -71,4 +71,6 @@ For large-scale runs across thousands of anomalies, use the batch mode described
 - [Motivation: Why LLM Elicitation](motivation.md) — The problem of anomaly explanation, why LLMs, and the design choice of elicitation versus generation
 - [Elicitation Pipeline](elicitation-pipeline.md) — Pipeline steps, schema, judge/arbiter, code examples, and batch mode
 - [Reviewer Feedback System](../../anomaly-detection/feedback-system.md) — Reviewer feedback system and export formats
+- [Anomaly Detection Suite notebook](../../notebooks/data-anomaly/anomaly-detection-suite.md) — Animated walkthrough from raw series to detection, shortlist, explanation batch and review payload
+- [Detection suite reference](../../anomaly-detection/detection.md) — Methods, parameters and agreement with the R packages
 - [Timeseries Anomaly Explanation with LLMs](../../notebooks/data-anomaly/timeseries-anomaly-explanation-with-llms.md) — Step-by-step implementation notebook

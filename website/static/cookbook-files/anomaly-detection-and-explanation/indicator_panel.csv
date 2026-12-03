@@ -1,0 +1,781 @@
+indicator_id,indicator_name,geography_id,geography_name,period,value
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2000,54.14
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2001,50.1
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2002,50.39
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2003,46.82
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2004,47.88
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2005,45.66
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2006,44.09
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2007,39.75
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2008,40.28
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2009,37.37
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2010,35.62
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2011,34.95
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2012,33.71
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2013,30.76
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2014,27.74
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2015,26.05
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2016,26.92
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2017,23.29
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2018,21.38
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2019,21.75
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2020,16.23
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2021,18.41
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2022,17.73
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2023,15.21
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",AAA,Aldoria,2024,12.05
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2000,55.42
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2001,55.56
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2002,55.86
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2004,50.97
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2005,50.09
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2006,49.11
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2007,46.5
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2008,46.83
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2009,46.53
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2010,42.16
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2012,40.47
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2013,41.29
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2014,33.58
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2015,29.3
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2016,30.45
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2017,35.56
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2018,35.29
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2019,33.51
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2020,34.77
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2021,34.59
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2022,32.83
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2023,33.87
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",BBB,Brenvale,2024,32.38
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2000,55.8
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2001,50.84
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2002,47.8
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2003,52.32
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2004,46.88
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2005,47.89
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2006,47.35
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2007,44.97
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2008,47.39
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2009,45.86
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2010,34.99
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2012,33.1
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2013,39.14
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2014,39.04
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2015,38.91
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2016,36.59
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2017,36.74
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2018,31.53
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2019,30.78
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2020,27.86
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2021,29.02
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2022,27.79
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2023,27.65
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",CCC,Caldmere,2024,29.66
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2000,66.1
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2001,64.71
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2002,60.73
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2003,58.95
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2004,58.58
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2005,56.85
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2006,54.25
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2007,51.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2009,47.18
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2010,45.2
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2011,44.31
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2012,43.64
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2013,51.57
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2014,40.17
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2015,37.4
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2016,35.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2018,32.17
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2019,30.49
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2020,23.75
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2021,23.29
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2022,21.21
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2023,17.96
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",DDD,Dovenia,2024,16.31
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2000,56.68
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2001,53.47
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2002,51.33
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2003,49.46
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2004,48.03
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2005,44.78
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2006,46.63
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2007,47.66
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2008,45.38
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2009,42.4
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2010,30.85
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2011,38.66
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2012,37.52
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2013,39.27
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2014,38.34
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2015,37.42
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2016,34.81
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2017,34.67
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2018,34.2
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2019,31.85
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2020,31.54
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2021,30.98
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2022,26.43
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2023,25.81
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",EEE,Estrella,2024,23.78
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2000,69.02
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2001,66.07
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2002,65.46
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2003,65.29
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2004,65.72
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2005,65.8
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2006,62.86
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2007,63.05
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2008,61.89
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2009,59.83
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2010,57.97
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2011,58.36
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2012,57.79
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2013,55.45
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2014,54.1
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2015,53.89
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2016,55.08
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2017,53.46
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2018,52.76
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2019,51.81
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2020,49.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2021,49.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2022,49.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2023,49.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",FFF,Fenmark,2024,49.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2000,61.13
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2001,62.54
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2002,57.94
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2003,55.52
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2004,54.43
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2005,51.72
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2006,47.63
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2007,45.92
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2008,45.62
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2009,41.67
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2010,49.64
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2011,38.26
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2012,37.35
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2013,35.73
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2014,34.84
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2015,32.44
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2016,28.83
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2017,27.47
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2018,27.91
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2019,25.94
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2020,25.15
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2021,24.96
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2022,19.54
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2023,16.31
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",GGG,Garmoor,2024,17.24
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2000,64.7
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2001,62.68
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2002,60.03
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2003,58.85
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2004,57.6
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2005,54.46
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2006,54.98
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2007,52.25
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2008,48.46
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2009,47.47
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2010,42.77
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2011,41.63
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2012,38.3
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2013,39.06
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2014,40.87
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2015,37.42
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2016,34.93
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2017,32.1
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2018,31.29
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2019,29.8
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2020,26.07
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2021,24.39
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2022,21.53
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2023,20.45
+SH.MORT.U5,"Under-five mortality rate (per 1,000 live births)",HHH,Halvern,2024,18.16
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2000,72.3
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2001,74.01
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2002,75.99
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2003,75.68
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2004,76.15
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2005,78.04
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2006,79.22
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2007,78.13
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2008,79.8
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2009,78.85
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2010,79.68
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2011,82.9
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2012,81.02
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2013,83.23
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2014,84.23
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2015,85.64
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2016,84.27
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2017,87.71
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2018,88.34
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2019,90.4
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2020,88.17
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2021,88.66
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2022,91.95
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2023,91.63
+SE.PRM.NENR,"School enrolment, primary (% net)",AAA,Aldoria,2024,90.97
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2000,46.19
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2001,45.79
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2002,47.54
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2003,49.5
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2004,48.43
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2005,49.75
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2006,51.91
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2007,50.32
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2008,52.63
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2009,53.45
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2010,50.47
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2011,54.01
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2012,53.38
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2013,55.58
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2014,57.22
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2015,58.62
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2016,59.24
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2017,60.56
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2018,60.29
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2019,59.54
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2020,60.79
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2021,63.99
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2022,65.38
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2023,65.05
+SE.PRM.NENR,"School enrolment, primary (% net)",BBB,Brenvale,2024,66.17
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2000,57.77
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2001,58.78
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2002,59.83
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2003,60.2
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2004,60.42
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2005,62.12
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2006,62.42
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2007,62.78
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2008,62.3
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2009,63.74
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2010,67.19
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2011,68.28
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2012,66.1
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2013,70.06
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2014,70.68
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2015,71.52
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2016,75.13
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2017,76.69
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2018,76.36
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2019,78.2
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2020,78.42
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2021,81.33
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2022,82.23
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2023,81.9
+SE.PRM.NENR,"School enrolment, primary (% net)",CCC,Caldmere,2024,84.9
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2000,76.64
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2001,76.66
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2002,76.62
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2003,80.0
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2004,79.55
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2005,80.56
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2006,79.4
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2007,80.47
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2008,81.91
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2009,83.45
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2010,82.93
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2011,83.8
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2012,85.21
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2013,85.02
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2014,85.69
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2015,86.3
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2016,86.4
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2017,88.46
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2018,89.01
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2019,88.36
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2020,88.96
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2021,90.0
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2022,87.82
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2023,91.22
+SE.PRM.NENR,"School enrolment, primary (% net)",DDD,Dovenia,2024,92.19
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2000,65.8
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2001,65.93
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2002,66.79
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2003,67.87
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2004,69.0
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2006,72.27
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2008,72.26
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2009,69.76
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2010,73.31
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2011,73.27
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2012,75.58
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2013,77.51
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2014,77.82
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2015,77.14
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2017,79.39
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2018,76.53
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2019,79.27
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2020,80.04
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2021,82.5
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2022,83.44
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2023,85.44
+SE.PRM.NENR,"School enrolment, primary (% net)",EEE,Estrella,2024,85.59
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2000,65.61
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2001,68.91
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2002,69.46
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2003,70.45
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2004,68.03
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2005,72.04
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2006,71.66
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2007,74.65
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2008,73.47
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2009,72.83
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2010,74.88
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2011,77.0
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2012,77.77
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2013,77.6
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2014,78.25
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2015,73.37
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2016,72.53
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2017,74.12
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2018,82.38
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2019,84.01
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2020,84.28
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2021,83.42
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2022,85.81
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2023,86.03
+SE.PRM.NENR,"School enrolment, primary (% net)",FFF,Fenmark,2024,90.4
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2000,68.05
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2001,69.77
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2002,70.36
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2003,69.28
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2004,71.36
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2005,71.27
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2006,72.9
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2007,75.51
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2008,74.76
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2009,75.11
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2010,76.75
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2011,77.56
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2012,77.15
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2013,77.81
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2014,79.99
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2015,81.16
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2016,81.95
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2017,83.82
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2018,83.27
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2019,82.24
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2020,83.56
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2021,83.56
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2022,83.56
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2023,83.56
+SE.PRM.NENR,"School enrolment, primary (% net)",GGG,Garmoor,2024,83.56
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2000,69.64
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2001,68.64
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2002,71.8
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2003,70.6
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2004,73.81
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2005,73.98
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2006,71.62
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2007,71.87
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2008,73.32
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2009,74.65
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2011,74.53
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2012,77.6
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2013,74.25
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2014,77.81
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2015,77.03
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2016,77.87
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2017,78.5
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2018,80.27
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2019,80.61
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2021,81.43
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2022,83.46
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2023,84.47
+SE.PRM.NENR,"School enrolment, primary (% net)",HHH,Halvern,2024,88.22
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2000,54.6
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2001,57.9
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2002,59.54
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2003,59.48
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2004,65.47
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2005,75.57
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2006,77.26
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2007,82.13
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2008,72.45
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2009,76.03
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2010,79.46
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2011,81.88
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2012,84.05
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2013,86.92
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2014,88.76
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2015,92.36
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2016,93.95
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2017,97.8
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2018,96.79
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2019,100.0
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2020,100.0
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2021,100.0
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2022,100.0
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2023,100.0
+EG.ELC.ACCS,Access to electricity (% of population),AAA,Aldoria,2024,100.0
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2000,47.64
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2001,48.36
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2002,48.03
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2003,50.37
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2004,51.35
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2005,53.77
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2006,53.32
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2007,55.69
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2008,55.59
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2009,53.72
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2010,55.83
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2011,58.89
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2012,57.95
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2013,61.16
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2014,63.17
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2015,61.54
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2016,64.46
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2017,65.26
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2018,65.11
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2019,66.06
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2020,67.91
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2021,67.91
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2022,67.91
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2023,67.91
+EG.ELC.ACCS,Access to electricity (% of population),BBB,Brenvale,2024,67.91
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2000,41.95
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2001,43.39
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2002,47.78
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2003,50.75
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2004,50.37
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2005,54.13
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2006,53.45
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2007,58.08
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2008,61.66
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2009,63.19
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2010,65.06
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2011,68.48
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2012,71.05
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2013,74.04
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2014,76.31
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2015,77.97
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2016,80.36
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2017,83.48
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2018,83.98
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2019,85.87
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2020,90.65
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2021,92.45
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2022,94.72
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2023,97.01
+EG.ELC.ACCS,Access to electricity (% of population),CCC,Caldmere,2024,98.01
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2000,53.47
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2001,55.81
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2002,56.13
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2003,57.4
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2004,58.33
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2005,58.11
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2006,61.1
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2007,62.86
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2008,62.58
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2009,64.81
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2010,65.42
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2011,64.96
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2012,68.8
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2013,67.95
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2015,71.25
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2016,72.29
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2017,74.08
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2018,76.17
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2020,77.15
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2021,79.38
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2022,80.14
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2023,81.05
+EG.ELC.ACCS,Access to electricity (% of population),DDD,Dovenia,2024,84.41
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2000,33.05
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2001,36.26
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2002,37.86
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2003,40.47
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2004,42.49
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2005,45.76
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2006,47.04
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2007,49.98
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2008,52.82
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2009,55.03
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2010,57.58
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2011,58.15
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2012,60.2
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2013,61.75
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2014,65.72
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2015,67.72
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2016,57.24
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2017,72.57
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2018,75.31
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2019,78.49
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2020,78.5
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2021,81.58
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2022,80.86
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2023,84.28
+EG.ELC.ACCS,Access to electricity (% of population),EEE,Estrella,2024,86.74
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2000,45.84
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2001,48.24
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2002,49.55
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2003,52.09
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2004,54.07
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2005,55.59
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2006,57.58
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2007,71.42
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2008,61.49
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2009,62.67
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2010,63.86
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2011,66.09
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2012,66.97
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2013,68.52
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2014,70.32
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2015,74.41
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2016,72.6
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2017,78.01
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2018,76.25
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2019,78.87
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2020,81.18
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2021,82.79
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2022,84.72
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2023,87.18
+EG.ELC.ACCS,Access to electricity (% of population),FFF,Fenmark,2024,90.8
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2000,43.9
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2001,46.86
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2002,45.92
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2003,47.04
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2004,50.43
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2005,51.34
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2006,53.87
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2007,54.6
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2008,57.43
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2009,57.94
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2010,60.47
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2011,62.83
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2012,63.91
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2013,66.47
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2014,78.64
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2015,70.69
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2016,73.92
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2017,72.93
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2018,76.04
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2019,76.25
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2020,80.27
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2021,79.54
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2022,83.8
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2023,85.24
+EG.ELC.ACCS,Access to electricity (% of population),GGG,Garmoor,2024,87.48
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2000,44.98
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2001,48.7
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2002,52.61
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2003,54.84
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2004,56.76
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2005,59.8
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2006,62.69
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2007,57.43
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2008,60.37
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2009,60.01
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2011,76.09
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2012,79.65
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2013,81.92
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2014,84.35
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2015,86.38
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2016,89.86
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2017,90.85
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2018,93.35
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2019,93.98
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2020,97.79
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2021,100.0
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2022,100.0
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2023,100.0
+EG.ELC.ACCS,Access to electricity (% of population),HHH,Halvern,2024,100.0
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2000,35.2
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2001,34.11
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2002,34.24
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2003,31.84
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2004,31.3
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2005,32.31
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2006,32.74
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2007,32.25
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2008,32.21
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2009,29.68
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2010,29.11
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2011,27.71
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2012,27.75
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2013,27.09
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2014,23.6
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2016,26.01
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2017,23.11
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2018,23.49
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2019,21.73
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2020,16.66
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2021,17.92
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2022,16.49
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2023,16.12
+SI.POV.HEAD,Poverty headcount ratio (% of population),AAA,Aldoria,2024,15.78
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2000,24.52
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2001,22.86
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2002,21.56
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2003,19.65
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2004,21.45
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2005,19.23
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2006,19.61
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2007,16.85
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2008,15.77
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2009,16.12
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2010,14.54
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2011,10.48
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2012,11.15
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2013,8.7
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2014,6.4
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2015,7.66
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2016,6.58
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2017,1.75
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2018,4.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2019,1.43
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2020,0.5
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2021,0.5
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2022,0.93
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2023,0.5
+SI.POV.HEAD,Poverty headcount ratio (% of population),BBB,Brenvale,2024,0.5
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2000,53.14
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2001,54.53
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2002,55.17
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2003,55.4
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2004,54.36
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2005,54.4
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2006,50.55
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2007,52.71
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2008,48.47
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2010,51.97
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2011,49.85
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2012,47.28
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2013,47.28
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2014,47.95
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2015,45.99
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2016,45.3
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2017,44.17
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2018,45.11
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2020,41.5
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2021,40.16
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2022,43.3
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2023,40.29
+SI.POV.HEAD,Poverty headcount ratio (% of population),CCC,Caldmere,2024,40.23
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2000,44.28
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2001,46.04
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2002,43.23
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2003,41.62
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2004,41.35
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2005,40.75
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2006,37.9
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2007,38.36
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2008,37.75
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2009,34.8
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2010,34.57
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2011,32.07
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2012,30.17
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2013,30.83
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2015,25.99
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2016,22.47
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2017,22.24
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2018,20.68
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2019,21.73
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2020,19.89
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2021,19.39
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2022,19.28
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2023,15.69
+SI.POV.HEAD,Poverty headcount ratio (% of population),DDD,Dovenia,2024,14.55
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2000,42.2
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2001,41.14
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2002,39.78
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2003,38.58
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2004,40.68
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2005,37.06
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2006,34.49
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2007,37.49
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2009,37.13
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2010,35.47
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2011,35.53
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2012,36.21
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2013,35.84
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2014,34.66
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2015,34.51
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2016,32.26
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2017,32.85
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2018,30.81
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2019,27.71
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2020,30.48
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2021,29.07
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2022,29.56
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2023,26.79
+SI.POV.HEAD,Poverty headcount ratio (% of population),EEE,Estrella,2024,24.55
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2000,35.51
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2001,34.73
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2002,32.68
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2003,33.27
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2004,32.1
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2007,29.29
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2008,26.52
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2009,26.64
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2010,23.59
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2011,23.7
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2012,22.87
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2013,21.36
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2014,20.4
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2015,19.16
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2016,17.96
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2017,17.41
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2018,15.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2019,15.15
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2020,13.4
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2021,11.34
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2022,12.05
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2023,11.01
+SI.POV.HEAD,Poverty headcount ratio (% of population),FFF,Fenmark,2024,8.85
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2000,43.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2001,41.71
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2002,42.03
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2003,40.07
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2004,38.18
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2005,39.37
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2006,39.71
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2007,38.26
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2008,36.38
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2009,36.18
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2010,35.67
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2011,34.44
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2012,33.67
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2013,32.39
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2014,32.4
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2015,31.48
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2016,32.05
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2017,31.47
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2018,30.62
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2019,27.56
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2020,30.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2021,30.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2022,30.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2023,30.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),GGG,Garmoor,2024,30.33
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2000,41.09
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2001,39.86
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2002,39.97
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2003,34.87
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2004,32.31
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2005,35.92
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2006,32.04
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2007,32.47
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2008,29.81
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2009,26.88
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2010,28.26
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2011,28.71
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2012,25.79
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2013,23.04
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2014,26.3
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2015,27.03
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2016,22.85
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2017,24.08
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2018,22.26
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2019,18.87
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2020,20.7
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2021,18.96
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2022,16.61
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2023,16.57
+SI.POV.HEAD,Poverty headcount ratio (% of population),HHH,Halvern,2024,14.9

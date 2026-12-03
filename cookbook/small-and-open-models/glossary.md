@@ -47,7 +47,7 @@ description: Terms used in the Practical Guide to Small and Open Models for Stat
 
 **Fine-tuning.** Changing a model's weights by training it further on the organization's own labelled examples, so that it does one task better or follows the organization's conventions.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -121,7 +121,7 @@ description: Terms used in the Practical Guide to Small and Open Models for Stat
 
 **Structured output.** A model's answer returned as data in a declared shape (a JSON object with named fields that conforms to a schema) so that a script can validate, read, and aggregate it.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Switch-off test.** The test that production proceeds with the model layer stopped, with the fallback per task exercised.
 
@@ -140,3 +140,7 @@ description: Terms used in the Practical Guide to Small and Open Models for Stat
 **Weight.** A variable that scales each record to the population, with the calibration and the estimates it applies to documented.
 
 **Weight (survey).** The number of population members a record stands for in a survey, kept as a column for population estimates; not a training weight by default.
+
+**CAPA.** Collective And Point Anomalies, a method that finds runs of shifted values and single outliers by penalised likelihood (Fisch, Eckley, and Fearnhead 2022).
+
+**Shortlist.** The ranked list of series that contain an observation flagged by at least a chosen number of methods; these series go to explanation.

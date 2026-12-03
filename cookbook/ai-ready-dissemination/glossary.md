@@ -71,9 +71,9 @@ description: Terms used in the Practical Guide to AI-Ready Data Dissemination.
 
 **Fine-tuning.** Changing a model's weights by training it further on the organization's own labelled examples, so that it does one task better or follows the organization's conventions.
 
-**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open.
+**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open. In anomaly detection, a flagged observation is one that at least one detection method marks as unusual.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -183,7 +183,7 @@ description: Terms used in the Practical Guide to AI-Ready Data Dissemination.
 
 **Structured output.** A model's answer returned as data in a declared shape (a JSON object with named fields that conforms to a schema) so that a script can validate, read, and aggregate it.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Switch-off test.** The test that production proceeds with the model layer stopped, with the fallback per task exercised.
 
@@ -218,3 +218,5 @@ description: Terms used in the Practical Guide to AI-Ready Data Dissemination.
 **XKOS.** The DDI Alliance extension of SKOS for statistical classifications and the correspondences between them.
 
 **Zero-shot model.** A model that performs a task from a description of the labels alone, without examples of that task in its training.
+
+**Anomaly.** An observation or a run of observations that departs from the pattern of its own series; the cause can be an error, a real event, or a revision.
