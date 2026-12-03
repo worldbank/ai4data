@@ -65,7 +65,7 @@ description: Terms used in the Practical Guide to AI-Ready Microdata Documentati
 
 **Fine-tuning.** Changing a model's weights by training it further on the organization's own labelled examples, so that it does one task better or follows the organization's conventions.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -166,3 +166,7 @@ description: Terms used in the Practical Guide to AI-Ready Microdata Documentati
 **World Bank metadata schemas.** JSON Schema definitions published by the Development Data Group for indicators, microdata, documents, geospatial data, tables, images, scripts, and videos, used by its catalogs and the Metadata Editor.
 
 **XKOS.** The DDI Alliance extension of SKOS for statistical classifications and the correspondences between them.
+
+**Anomaly.** An observation or a run of observations that departs from the pattern of its own series; the cause can be an error, a real event, or a revision.
+
+**Imputation.** The filling of a missing value with an estimate; the anomaly guide marks every imputed value and does not send it for explanation.

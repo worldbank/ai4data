@@ -84,3 +84,7 @@ description: Terms used in the data-snapshot-end-to-end cookbook, in plain langu
 **Weight.** A variable that scales each record to the population, with the calibration and the estimates it applies to documented.
 
 **Weight (survey).** The number of population members a record stands for in a survey, kept as a column for population estimates; not a training weight by default.
+
+**CAPA.** Collective And Point Anomalies, a method that finds runs of shifted values and single outliers by penalised likelihood (Fisch, Eckley, and Fearnhead 2022).
+
+**Shortlist.** The ranked list of series that contain an observation flagged by at least a chosen number of methods; these series go to explanation.

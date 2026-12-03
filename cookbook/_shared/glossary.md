@@ -167,13 +167,13 @@ chapters. Edit terms here; never edit the generated pages.
 **Fine-tuning.** Changing a model's weights by training it further on the organization's own labelled examples, so that it does one task better or follows the organization's conventions.
 <!-- match: fine-tun -->
 
-**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open.
+**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open. In anomaly detection, a flagged observation is one that at least one detection method marks as unusual.
 
 **Format-conversion adapter.** A script that transforms one data representation into another, including the required mapping of labels, coordinates, and record identifiers. The destination format is determined by the consuming application.
 
 **Fully synthetic.** A file in which every value is generated; the subject of this guide.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -412,7 +412,7 @@ chapters. Edit terms here; never edit the generated pages.
 
 **Study record.** The study-level documentation of a survey: title, abstract, dates, coverage, universe, design, access conditions.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Switch-off test.** The test that production proceeds with the model layer stopped, with the fallback per task exercised.
 
@@ -506,3 +506,43 @@ chapters. Edit terms here; never edit the generated pages.
 **Extraction policy.** The versioned prompts and rules that guide the reference extractor in describing a snapshot.
 
 **Round manifest.** The machine-readable inventory of a round's sample IDs, settings, versions, status, and artifact paths.
+
+**Anomaly.** An observation or a run of observations that departs from the pattern of its own series; the cause can be an error, a real event, or a revision.
+<!-- match: anomaly; anomalies -->
+
+**Batch file.** A file of requests to a language model service, one request per line, that the provider processes later and answers with an output file.
+
+**CAPA.** Collective And Point Anomalies, a method that finds runs of shifted values and single outliers by penalised likelihood (Fisch, Eckley, and Fearnhead 2022).
+
+**Collective anomaly.** A run of two or more consecutive values that departs from its series although no single value of the run is extreme.
+
+**Hampel filter.** A rule that flags a value that lies far from the median of its neighbours, scaled by the median absolute deviation of the window (Hampel 1974).
+
+**Imputation.** The filling of a missing value with an estimate; the anomaly guide marks every imputed value and does not send it for explanation.
+
+**Isolation forest.** A method that scores an observation by how few random splits are needed to separate it from the others (Liu, Ting, and Zhou 2008).
+
+**Long format.** A table with one row per observation and columns that identify the series and the period.
+
+**Outlier count.** The number of detection methods that flag an observation; it orders the observations and is not a probability.
+
+**Planted anomaly.** An anomaly put into a fictional dataset on purpose, so that the result of a detection can be checked against a known answer.
+
+**Point anomaly.** A single observation that departs from the pattern of its series.
+
+**Review file.** The JSON file that holds each explanation with the series around its window, which the reviewer application opens.
+
+**Run record.** The file that stores, for one run, the checksum of the data file, the methods, the options, the software version, and the counts, so that the run can be repeated.
+
+**Shortlist.** The ranked list of series that contain an observation flagged by at least a chosen number of methods; these series go to explanation.
+
+**Sidecar file.** The file written next to a batch file that maps each request identifier back to its indicator and geography.
+
+**Stand-in answer.** A fixed answer written without a model, in the format of a provider's output file, so that the later steps run without a provider key.
+
+**Standardised score.** The remainder of a series after trend removal, divided by its standard deviation, so that every series has mean 0 and standard deviation 1; also called the z-score.
+<!-- match: standardised score; z-score; zscore -->
+
+**Super smoother.** A trend estimator of Friedman (1984) whose span adapts to the data; the detection suite uses it to remove the trend before detection.
+
+**Tukey fences.** The limits that lie at a multiple of the interquartile range beyond the first and third quartiles; an observation outside them is flagged.

@@ -1,0 +1,35 @@
+name: Anomaly Detection
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/ai4data/anomaly/**"
+      - "tests/test_anomaly_*.py"
+      - "tests/fixtures/anomaly_detection/**"
+      - "pyproject.toml"
+      - ".github/workflows/anomaly-detection.yml"
+  pull_request:
+    paths:
+      - "src/ai4data/anomaly/**"
+      - "tests/test_anomaly_*.py"
+      - "tests/fixtures/anomaly_detection/**"
+      - "pyproject.toml"
+      - ".github/workflows/anomaly-detection.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the anomaly extra
+        run: pip install ".[anomaly]" matplotlib pytest
+      # --noconftest: the shared conftest mocks a model that the anomaly extra does not install
+      - name: Test detection, its parity with the R packages, and the hand-off to explanation
+        run: pytest tests/test_anomaly_detection.py tests/test_anomaly_detection_parity.py tests/test_anomaly_explanation_helpers.py -p no:cacheprovider --noconftest -q

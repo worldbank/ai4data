@@ -459,7 +459,7 @@ export const TOOLS = [
     kind: 'Python package and review app',
     status: 'prerelease',
     summary:
-      'Takes anomaly scores from any detector on indicator time series, builds the context for each flagged point, elicits a structured explanation from a model with a classification, a confidence, and cited evidence, and exports it to a web application where a reviewer approves, rejects, or corrects it.',
+      'Prepares indicator time series (gaps, imputation, trend removal), flags unusual values with a z-score rule, Tukey fences, a Hampel filter, CAPA, and an isolation forest, or reads the scores of another detector, builds the context for each flagged point, elicits a structured explanation from a model with a classification, a confidence, and cited evidence, and exports it to a web application where a reviewer approves, rejects, or corrects it.',
     stack: 'Python 3.11 or later; batch APIs of OpenAI or Gemini; FastAPI review app',
     licence: 'MIT',
     docs: '/docs/anomaly-detection/',
