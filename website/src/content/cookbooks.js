@@ -5,14 +5,25 @@ import {isHiddenCookbook, isHiddenPath, isIndexedCookbook} from './visibility';
 // website/cookbook-visibility.json are dropped from every list exported here.
 export const allCookbooks = [
   {
+    id: 'open-source-data-annotation',
+    version: '0.1',
+    date: 'November 2026',
+    audience: 'Data practitioners and statistical data curators',
+    title: 'Practical Guide to Open-Source Data Annotation Tools',
+    description:
+      'Three independent chapters cover multipage PDF bounding boxes with Label Studio, dataset-mention spans with doccano, and occupation-response coding with doccano, using a real policy brief, fictional text examples, and native annotation exports.',
+    chapters: 3,
+    to: '/cookbook/open-source-data-annotation/',
+  },
+  {
     id: 'data-snapshot-end-to-end',
     version: '0.1',
-    date: 'October 2026',
+    date: 'November 2026',
     audience: 'Developers and data curators working with institutional PDFs',
     title: 'Practical Guide to the Data Snapshot End-to-End Workflow',
     description:
-      'Eight chapters cover PDF preparation, snapshot extraction, semantic metadata, output review, combined execution, safe recovery, model selection, and a proposed improvement roadmap, using data snapshots from the sample PDF used in the tutorial and two selected metadata requests.',
-    chapters: 8,
+      'Nine chapters cover PDF preparation, snapshot extraction, semantic metadata, output review, combined execution, safe recovery, model selection, a proposed improvement roadmap, and local metadata editing using the recorded outputs.',
+    chapters: 9,
     to: '/cookbook/data-snapshot-end-to-end/',
   },
   {
@@ -227,7 +238,7 @@ export function cookbookPage(pathname) {
 const allGroups = [
   {
     title: 'Data products that AI can use',
-    ids: ['ai-ready-dissemination', 'microdata-documentation', 'data-from-documents', 'data-snapshot-end-to-end', 'data-snapshot-metadata-council', 'ml-ready-datasets'],
+    ids: ['ai-ready-dissemination', 'microdata-documentation', 'open-source-data-annotation', 'data-from-documents', 'data-snapshot-end-to-end', 'data-snapshot-metadata-council', 'ml-ready-datasets'],
   },
   {
     title: 'Metadata and interfaces',

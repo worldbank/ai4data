@@ -87,6 +87,7 @@
 /cookbook/data-snapshot-end-to-end/contributing
 /cookbook/data-snapshot-end-to-end/glossary
 /cookbook/data-snapshot-end-to-end/metadata
+/cookbook/data-snapshot-end-to-end/metadata-reviewer
 /cookbook/data-snapshot-end-to-end/models
 /cookbook/data-snapshot-end-to-end/operation
 /cookbook/data-snapshot-end-to-end/preparation
@@ -211,6 +212,15 @@
 /cookbook/monitoring-data-use/report
 /cookbook/monitoring-data-use/standards
 /cookbook/monitoring-data-use/start-here
+/cookbook/open-source-data-annotation
+/cookbook/open-source-data-annotation/bounding-boxes
+/cookbook/open-source-data-annotation/contributing
+/cookbook/open-source-data-annotation/dataset-mentions
+/cookbook/open-source-data-annotation/glossary
+/cookbook/open-source-data-annotation/named-entity-annotation
+/cookbook/open-source-data-annotation/response-classification
+/cookbook/open-source-data-annotation/standards
+/cookbook/open-source-data-annotation/text-classification
 /cookbook/serving-statistics-to-agents
 /cookbook/serving-statistics-to-agents/access
 /cookbook/serving-statistics-to-agents/context
