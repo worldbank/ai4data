@@ -1,0 +1,6 @@
+item_id,indicator_code,geography_code,window_str,verdict,comment,suggested_classification,timestamp,stable_key
+0,EG.ELC.ACCS,FFF,2007-2007,needs_review,Ask the statistical office whether the 2007 value comes from a different survey.,data_error,2026-12-01T10:15:00,EG.ELC.ACCS|FFF|2007-2007
+1,EG.ELC.ACCS,FFF,2017-2017,rejected,The flag is a side effect of the 2007 jump and the value follows the trend.,,2026-12-01T10:18:00,EG.ELC.ACCS|FFF|2017-2017
+2,EG.ELC.ACCS,EEE,2016-2016,needs_review,Compare with the neighbouring years in the source file.,data_error,2026-12-01T10:22:00,EG.ELC.ACCS|EEE|2016-2016
+3,EG.ELC.ACCS,GGG,2014-2014,approved,No documented event is known and insufficient data is the right answer.,,2026-12-01T10:25:00,EG.ELC.ACCS|GGG|2014-2014
+4,SH.MORT.U5,DDD,2013-2013,approved,No documented event is known and insufficient data is the right answer.,,2026-12-01T10:31:00,SH.MORT.U5|DDD|2013-2013

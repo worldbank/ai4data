@@ -51,9 +51,9 @@ description: Terms used in the Practical Guide to Metadata Curation with Languag
 
 **Evaluation set.** Decided records kept to test changes to prompts, manifests, rubrics, and models.
 
-**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open.
+**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open. In anomaly detection, a flagged observation is one that at least one detection method marks as unusual.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -128,3 +128,5 @@ description: Terms used in the Practical Guide to Metadata Curation with Languag
 **World Bank metadata schemas.** JSON Schema definitions published by the Development Data Group for indicators, microdata, documents, geospatial data, tables, images, scripts, and videos, used by its catalogs and the Metadata Editor.
 
 **XKOS.** The DDI Alliance extension of SKOS for statistical classifications and the correspondences between them.
+
+**CAPA.** Collective And Point Anomalies, a method that finds runs of shifted values and single outliers by penalised likelihood (Fisch, Eckley, and Fearnhead 2022).

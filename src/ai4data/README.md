@@ -21,7 +21,7 @@ Each capability is an optional extra.
 |---|---|
 | `datause` | Dataset mention extraction from text and PDF documents |
 | `harmonization` | Clustering and deduplication of dataset names across a corpus |
-| `anomaly` | Anomaly detection and explanation of flagged points in time series |
+| `anomaly` | Anomaly detection in time series (several methods, rebuilt from the `macroanomaly` R package) and explanation of the flagged points |
 | `search` | Semantic search over catalog records |
 | `metadata` | Schema mapping, PDF-to-metadata extraction, and metadata augmentation |
 | `discovery` | NADA catalog access, metadata templates, and PDF helpers |

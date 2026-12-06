@@ -2,7 +2,7 @@
 
 Timeseries development indicators—GDP growth rates, poverty headcounts, child mortality, school enrollment—carry the weight of policy decisions and resource allocation across hundreds of countries and decades. When these series exhibit anomalies, whether abrupt reversals, implausible gaps, or sudden discontinuities, the consequences of misinterpretation are real: misinformed budgets, misaligned programs, and eroded trust in data systems.
 
-This section covers the **explanation** of anomalies in timeseries indicator data. Detection is supplied by the user's own detector; the package takes its scores and applies **LLM elicitation** to produce structured explanations, with a classification, evidence citations, and a confidence score, that support human review and data quality assurance.
+This section covers **detection** and **explanation** of anomalies in timeseries indicator data. The package prepares the series and flags unusual values with several statistical and machine-learning methods ([Detection](detection.md)), or reads the scores of the organization's own detector. It then applies **LLM elicitation** to the flagged values to produce structured explanations, with a classification, evidence citations, and a confidence score, that support human review and data quality assurance.
 
 ---
 
@@ -20,11 +20,11 @@ Answering that question historically required a domain expert with institutional
 
 This pipeline has two distinct phases:
 
-**Detection** flags data points that deviate from expected patterns. The package does not include a detector (`ai4data.anomaly.detection` is a placeholder): the scores come from the organization's own method, for example a z-score threshold, an isolation forest, or the residuals of a seasonal decomposition, and the adapter reads them in. Detection produces a score for each data point (`anomaly_score`) and, where several detectors run, the number that agree (`outlier_count`). It says: *this value is unusual relative to its series*.
+**Detection** flags data points that deviate from expected patterns. `ai4data.anomaly.detection` rebuilds the workflow of the World Bank's `macroanomaly` R package: it fills gaps, imputes missing values, removes the trend, and runs a z-score rule, Tukey fences, a Hampel filter, CAPA, and an isolation forest. Teams with their own detector can instead pass its scores to the adapter. Detection produces a score for each data point (`anomaly_score`) and the number of methods that agree (`outlier_count`). It says: *this value is unusual relative to its series*.
 
 **Explanation** uses LLMs to classify the cause of flagged anomalies and provide evidence. It says: *this value is probably unusual because of X, based on evidence Y*. The explanation is structured—classification, confidence, evidence source, verifiability—so it can be reviewed, audited, and exported.
 
-These phases are intentionally decoupled. The pipeline accepts anomaly scores from any detection system, provided the data is in canonical format. This allows teams to use their own detection algorithms while benefiting from the LLM explanation layer.
+The two phases share one format. The output of `detect_anomalies` is the canonical long-format table that the explanation pipeline reads, so a detected series goes to explanation without an adapter. The phases are also decoupled: the pipeline accepts anomaly scores from any detection system, provided the data is in canonical format, so teams can use their own algorithms and still use the LLM explanation layer.
 
 ---
 
@@ -34,10 +34,10 @@ These phases are intentionally decoupled. The pipeline accepts anomaly scores fr
 Raw Indicator Data (wide CSV, scorecard, or custom format)
         │
         ▼
-[1] Detection (the organization's own detector)
+[1] Detection (ai4data.anomaly.detection, or the organization's own detector)
         │  anomaly_score per (indicator, geography, year)
         ▼
-[2] Adapter (ScorecardWideAdapter or ConfigurableAdapter)
+[2] Adapter (only for scores from outside: ScorecardWideAdapter or ConfigurableAdapter)
         │  canonical long-format DataFrame
         ▼
 [3] Context Extraction (extract_anomaly_contexts)
@@ -64,37 +64,31 @@ Raw Indicator Data (wide CSV, scorecard, or custom format)
 ## Quick Start
 
 ```python
-from ai4data.anomaly.explanation import (
-    ScorecardWideAdapter,
-    build_batch_file,
-    run_batch,
-    parse_batch_output,
-    export_for_review,
-)
+from ai4data.anomaly.detection import detect_anomalies
+from ai4data.anomaly.explanation import run_batch
 
-# Step 1: Load and canonicalize data (wide indicator file plus the detector's scores)
-adapter = ScorecardWideAdapter()
-canonical_df = adapter.load("scorecard_wide.csv", "anomaly_scores.csv")
+# Step 1: Detect. df has one row per indicator, geography, and year; mapping="auto" guesses the columns.
+result = detect_anomalies(df, mapping="auto")
+print(result.summary())
 
-# Step 2: Shortlist the series to explain and build the name maps
-filtered = canonical_df[(canonical_df["outlier_count"] >= 3) & (~canonical_df["is_imputed"])]
-shortlist = (
-    filtered.groupby(["indicator_id", "geography_id"])["anomaly_score"].sum()
-    .sort_values(ascending=False).reset_index()
-)
-geo_map = canonical_df.set_index("geography_id")["geography_name"].to_dict()
-ind_map = canonical_df.set_index("indicator_id")["indicator_name"].to_dict()
-source_df = canonical_df.set_index(["indicator_id", "geography_id"]).sort_index()
-
-# Step 3: Build the batch file (OpenAI, Gemini, or Anthropic) and run it
-path, count = build_batch_file("batch_input.jsonl", shortlist, source_df, geo_map, ind_map, provider="openai")
+# Step 2: Build the batch file for the series flagged by at least three methods (OpenAI, Gemini, or Anthropic)
+path, count = result.build_explanation_batch("batch_input.jsonl", provider="openai", min_outlier_count=3)
 run_batch("openai", path, "batch_output.jsonl", poll_interval=60)
 
-# Step 4: Parse responses into a DataFrame of explanations
-anomalies_df = parse_batch_output("batch_output.jsonl", "openai", ind_map, geo_map)
+# Step 3: Parse responses into a DataFrame of explanations
+anomalies_df = result.parse_explanations("batch_output.jsonl", "openai", batch_path=path)
 
-# Step 5: Export for human review, with the series around each anomaly
-export_for_review(anomalies_df, timeseries_df=canonical_df, output_path="review.json")
+# Step 4: Export for human review, with the series around each anomaly
+result.export_for_review(anomalies_df, "review.json")
+```
+
+Scores from a detector outside the package go in through the adapter instead:
+
+```python
+from ai4data.anomaly.explanation import ScorecardWideAdapter, build_batch_file
+
+canonical_df = ScorecardWideAdapter().load("scorecard_wide.csv", "anomaly_scores.csv")
+# shortlist, name maps, and source_df as in the notebook, then build_batch_file(...) as above
 ```
 
 `build_batch_file` extracts the context of each series with `extract_anomaly_contexts` and writes one request per series, plus a sidecar file that maps the request ids back to the series. `run_batch` submits the file, polls until the batch completes, and downloads the output; `submit_batch`, `wait_for_batch`, and `download_batch_output` are the same steps as separate calls.
@@ -112,10 +106,13 @@ See the [methodology handbook](../anomaly/explanation/index.md) and the [step-by
 
 ## Contents
 
+- [Detection](detection.md) — Prepare series, run the methods, read the result, and hand it to explanation
 - [Anomaly Explanation Methodology Handbook](../anomaly/explanation/index.md) — Full methodology: non-technical summary, motivation, pipeline, schema, and review process
 - [Motivation: Why LLM Elicitation](../anomaly/explanation/motivation.md) — The problem, why LLMs, and the elicitation design choice
 - [Elicitation Pipeline](../anomaly/explanation/elicitation-pipeline.md) — Detailed pipeline, schema reference, code examples
 - [Reviewer Feedback System](feedback-system.md) — Collecting and using reviewer feedback
+- [Cookbook: Detecting and Explaining Anomalies in Indicator Data](/cookbook/anomaly-detection-and-explanation/) — Recipes for a team, from preparation to review
+- [Anomaly Detection Suite notebook](../notebooks/data-anomaly/anomaly-detection-suite.md) — Animated walkthrough of detection and the hand-over to explanation
 - [Timeseries Anomaly Explanation with LLMs](../notebooks/data-anomaly/timeseries-anomaly-explanation-with-llms.md) — Step-by-step implementation notebook
 
 ---
@@ -124,6 +121,6 @@ See the [methodology handbook](../anomaly/explanation/index.md) and the [step-by
 
 - An explanation is a hypothesis with cited evidence. The reviewer decides whether the value is an error, an event, or a revision, and the feedback export is the record of the decision.
 - Evidence quality depends on what the model can retrieve for a country, an indicator, and a period. Sparse contexts produce low-confidence explanations, and the confidence score is the model's own.
-- Detection is outside the package: the pipeline takes anomaly scores from any detector in the canonical format. The choice of detector and threshold decides what is flagged.
+- The choice of methods and thresholds decides what is flagged. The methods work on one indicator series at a time (the isolation forest on all series together), and a series needs about ten observations for the flags to mean much; treat the flags on short series as a way to prioritize review.
 - Batch runs through the providers' asynchronous APIs take hours for large sets, and the pipeline needs an API key for a hosted provider or a local model served through a compatible endpoint.
 - Status on the [tools catalogue](/tools#anomaly): pre-release.

@@ -45,7 +45,7 @@ description: Terms used in the Practical Guide to Synthetic Data for Sharing.
 
 **Fully synthetic.** A file in which every value is generated; the subject of this guide.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -112,3 +112,5 @@ description: Terms used in the Practical Guide to Synthetic Data for Sharing.
 **Weight.** A variable that scales each record to the population, with the calibration and the estimates it applies to documented.
 
 **Weight (survey).** The number of population members a record stands for in a survey, kept as a column for population estimates; not a training weight by default.
+
+**Anomaly.** An observation or a run of observations that departs from the pattern of its own series; the cause can be an error, a real event, or a revision.

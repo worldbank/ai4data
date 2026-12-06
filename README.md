@@ -275,7 +275,7 @@ Two runs are committed under `reference/end_to_end/sample_run/`, and the same sc
 Step-by-step guides for statistical organizations. Each is built around one example organization, with scripts that run in CI. The cookbooks are working drafts, with a version, a date, and a draft banner on every chapter. They are working material of the program and do not represent official World Bank Group guidance or policy.
 
 <details>
-<summary>The eleven published cookbooks</summary>
+<summary>The twelve published cookbooks</summary>
 
 <br>
 
@@ -301,6 +301,7 @@ Step-by-step guides for statistical organizations. Each is built around one exam
 
 - [Evaluation suites for statistical AI](https://worldbank.github.io/ai4data/cookbook/evaluation-suites/)
 - [Monitoring data use](https://worldbank.github.io/ai4data/cookbook/monitoring-data-use/)
+- [Detecting and explaining anomalies in indicator data](https://worldbank.github.io/ai4data/cookbook/anomaly-detection-and-explanation/)
 
 The sources are under [`cookbook/`](cookbook/), and the [authoring guide](cookbook/authoring/index.md) states the cookbook standard and the checks that enforce it.
 

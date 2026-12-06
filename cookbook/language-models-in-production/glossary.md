@@ -47,7 +47,7 @@ description: Terms used in the Practical Guide to Language Models in Statistical
 
 **Fine-tuning.** Changing a model's weights by training it further on the organization's own labelled examples, so that it does one task better or follows the organization's conventions.
 
-**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open.
+**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open. In anomaly detection, a flagged observation is one that at least one detection method marks as unusual.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -113,7 +113,7 @@ description: Terms used in the Practical Guide to Language Models in Statistical
 
 **Structured output.** A model's answer returned as data in a declared shape (a JSON object with named fields that conforms to a schema) so that a script can validate, read, and aggregate it.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Switch-off test.** The test that production proceeds with the model layer stopped, with the fallback per task exercised.
 
@@ -130,3 +130,9 @@ description: Terms used in the Practical Guide to Language Models in Statistical
 **Weight.** A variable that scales each record to the population, with the calibration and the estimates it applies to documented.
 
 **Weight (survey).** The number of population members a record stands for in a survey, kept as a column for population estimates; not a training weight by default.
+
+**Anomaly.** An observation or a run of observations that departs from the pattern of its own series; the cause can be an error, a real event, or a revision.
+
+**CAPA.** Collective And Point Anomalies, a method that finds runs of shifted values and single outliers by penalised likelihood (Fisch, Eckley, and Fearnhead 2022).
+
+**Imputation.** The filling of a missing value with an estimate; the anomaly guide marks every imputed value and does not send it for explanation.

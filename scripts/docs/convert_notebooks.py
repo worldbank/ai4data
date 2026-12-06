@@ -29,6 +29,10 @@ NOTEBOOKS = [
         / "Timeseries_Anomaly_Explanation_with_LLMs.ipynb",
         "data-anomaly/timeseries-anomaly-explanation-with-llms.md",
     ),
+    (
+        REPO_ROOT / "notebooks" / "data-anomaly" / "Anomaly_Detection_Suite.ipynb",
+        "data-anomaly/anomaly-detection-suite.md",
+    ),
 ]
 
 

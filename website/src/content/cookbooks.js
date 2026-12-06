@@ -213,6 +213,17 @@ export const allCookbooks = [
     chapters: 7,
     to: '/cookbook/ai-assisted-metadata-schema-development/',
   },
+  {
+    id: 'anomaly-detection-and-explanation',
+    version: '0.1',
+    date: 'December 2026',
+    audience: 'Data analysts and curators in national statistical organizations and development agencies',
+    title: 'Practical Guide to Detecting and Explaining Anomalies in Indicator Data',
+    description:
+      'Prepare indicator series, flag unusual observations with several methods, explain the flagged series with a language model, and review the results.',
+    chapters: 4,
+    to: '/cookbook/anomaly-detection-and-explanation/',
+  },
 ];
 
 export const cookbooks = allCookbooks.filter((c) => !isHiddenCookbook(c.id));
@@ -250,7 +261,7 @@ const allGroups = [
   },
   {
     title: 'Measurement',
-    ids: ['evaluation-suites', 'monitoring-data-use'],
+    ids: ['evaluation-suites', 'monitoring-data-use', 'anomaly-detection-and-explanation'],
   },
   {
     title: 'Governance and planning',

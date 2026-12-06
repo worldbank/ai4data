@@ -53,9 +53,9 @@ description: Terms used in the Practical Guide to Evaluation Suites for Statisti
 
 **Evaluation set.** Decided records kept to test changes to prompts, manifests, rubrics, and models.
 
-**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open.
+**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open. In anomaly detection, a flagged observation is one that at least one detection method marks as unusual.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -131,7 +131,7 @@ description: Terms used in the Practical Guide to Evaluation Suites for Statisti
 
 **Structured output.** A model's answer returned as data in a declared shape (a JSON object with named fields that conforms to a schema) so that a script can validate, read, and aggregate it.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Threshold.** The value of a score (a confidence, a similarity, a garble rate) at which the rule changes what happens to an item; set from measurements.
 
@@ -146,3 +146,7 @@ description: Terms used in the Practical Guide to Evaluation Suites for Statisti
 **Weight.** A variable that scales each record to the population, with the calibration and the estimates it applies to documented.
 
 **Weight (survey).** The number of population members a record stands for in a survey, kept as a column for population estimates; not a training weight by default.
+
+**CAPA.** Collective And Point Anomalies, a method that finds runs of shifted values and single outliers by penalised likelihood (Fisch, Eckley, and Fearnhead 2022).
+
+**Run record.** The file that stores, for one run, the checksum of the data file, the methods, the options, the software version, and the counts, so that the run can be repeated.

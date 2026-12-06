@@ -44,6 +44,14 @@
 /cookbook/ai-ready-dissemination/sustain
 /cookbook/ai-ready-dissemination/trust
 /cookbook/ai-ready-dissemination/understand
+/cookbook/anomaly-detection-and-explanation
+/cookbook/anomaly-detection-and-explanation/contributing
+/cookbook/anomaly-detection-and-explanation/detect
+/cookbook/anomaly-detection-and-explanation/explain
+/cookbook/anomaly-detection-and-explanation/glossary
+/cookbook/anomaly-detection-and-explanation/operate
+/cookbook/anomaly-detection-and-explanation/prepare
+/cookbook/anomaly-detection-and-explanation/standards
 /cookbook/assessment-to-pathway
 /cookbook/assessment-to-pathway/contributing
 /cookbook/assessment-to-pathway/effort
@@ -263,6 +271,7 @@
 /docs/CONTRIBUTING
 /docs/ai-ready-framework
 /docs/anomaly-detection
+/docs/anomaly-detection/detection
 /docs/anomaly-detection/feedback-system
 /docs/anomaly/explanation
 /docs/anomaly/explanation/elicitation-pipeline
@@ -297,6 +306,7 @@
 /docs/metadata-reviewer/user-manual/quick-start
 /docs/metadata-reviewer/user-manual/review-board
 /docs/metadata-reviewer/user-manual/troubleshooting
+/docs/notebooks/data-anomaly/anomaly-detection-suite
 /docs/notebooks/data-anomaly/timeseries-anomaly-explanation-with-llms
 /docs/notebooks/metadata-quality-assessment-with-llm
 /docs/partnerships

@@ -55,9 +55,9 @@ description: Terms used in this guide.
 
 **Exit plan.** The steps by which an AI component would be switched off or moved to a second model or provider, tested once on the component's evaluation suite.
 
-**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open.
+**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open. In anomaly detection, a flagged observation is one that at least one detection method marks as unusual.
 
-**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value.
+**Gap.** The distance between a dimension's current level and its target, measured in levels and in the number of questions below the target's value. In a time series, a gap is a year inside the series that has no value.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -135,7 +135,7 @@ description: Terms used in this guide.
 
 **Statement of model use.** The section of a release's quality report that says where models were used, which, how they performed, who decided, and what the effect was.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Switch-off test.** The test that production proceeds with the model layer stopped, with the fallback per task exercised.
 

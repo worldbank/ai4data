@@ -27,7 +27,7 @@ description: Terms used in this guide.
 
 **Fine-tuning.** Changing a model's weights by training it further on the organization's own labelled examples, so that it does one task better or follows the organization's conventions.
 
-**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open.
+**Flagged.** The status of an extracted value that failed a check and awaits correction with the page open. In anomaly detection, a flagged observation is one that at least one detection method marks as unusual.
 
 **Gate.** The rule that decides whether a change ships, applied to a paired comparison of the evaluation suite before and after the change.
 
@@ -75,7 +75,7 @@ description: Terms used in this guide.
 
 **Structured output.** A model's answer returned as data in a declared shape (a JSON object with named fields that conforms to a schema) so that a script can validate, read, and aggregate it.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Threshold.** The value of a score (a confidence, a similarity, a garble rate) at which the rule changes what happens to an item; set from measurements.
 
@@ -94,3 +94,5 @@ description: Terms used in this guide.
 **Extraction policy.** The versioned prompts and rules that guide the reference extractor in describing a snapshot.
 
 **Round manifest.** The machine-readable inventory of a round's sample IDs, settings, versions, status, and artifact paths.
+
+**Review file.** The JSON file that holds each explanation with the series around its window, which the reviewer application opens.

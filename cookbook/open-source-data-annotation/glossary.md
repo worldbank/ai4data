@@ -65,7 +65,7 @@ description: Terms used in the open-source-data-annotation cookbook, in plain la
 
 **Stable identifier.** An identifier for a series or dataset that does not change across releases or site redesigns.
 
-**Suite.** A question set, the scripts that score it, the required scores, and the record of runs.
+**Suite.** A question set, the scripts that score it, the required scores, and the record of runs. In the anomaly guide, the detection suite is the set of methods that prepare series and flag unusual values.
 
 **Token.** The unit in which language models read and write text, roughly three quarters of a word; prices, context limits, and throughput are counted in tokens.
 

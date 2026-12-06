@@ -38,10 +38,12 @@ const sidebars = {
       label: 'Anomaly Detection in Data',
       items: [
         'anomaly-detection/anomaly-detection',
+        'anomaly-detection/detection',
         'anomaly/explanation/index',
         'anomaly/explanation/motivation',
         'anomaly/explanation/elicitation-pipeline',
         'anomaly-detection/feedback-system',
+        'notebooks/data-anomaly/anomaly-detection-suite',
         'notebooks/data-anomaly/timeseries-anomaly-explanation-with-llms',
       ],
     },
