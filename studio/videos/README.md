@@ -20,6 +20,11 @@ the step script of the video. The Python
 environment, the voice models and the recordings stay out of git
 (`.gitignore` in this folder); section 2 describes how to set them up.
 
+`QUICKSTART.md` goes through a first video from the setup to the handover,
+for a person and for an agent. `video.py steps <name>` prints the steps of
+the process for a piece: those that are done, and the commands of the next
+one.
+
 ## 1. Kinds of video
 
 | Kind | Use for | Built from | Example |
@@ -42,6 +47,7 @@ embeds the video carries those links.
 ```
 studio/videos/
   README.md               this guide
+  QUICKSTART.md           a first video, from the setup to the handover
   PROCESS.md              the first pass, the review rounds, acceptance and publication
   video.py                the command of the tool (see "Commands" below)
   settings.json           voice, speed and music settings of the standard recording
@@ -51,6 +57,7 @@ studio/videos/
     record.py             plays a step script, records the browser, adds voice and music
     review.py             contact sheets of the stage (before recording) and of the video (after)
     check.py              checks the environment and plays each piece without narration
+    steps.py              the steps of the process for a piece, with the commands of the next one
     levels.py             music level against the voice, under speech and in pauses
     captions.py           divides the narration into subtitle cues for the .vtt file
     music.py              synthesises the background track (no licence needed)
@@ -59,9 +66,11 @@ studio/videos/
     settings.py           reads the settings of a recording and the folders of the tool
     pieces.py, listing.py, newpiece.py, series.py, thumbnail.py, publish.py, authorize.py
   kit/stage.css           shared components for every stage; imports the colours from studio/shared/brand/tokens.css
-  kit/stage.js            go(), later(), wire(), flow(), carry(), fly(), typeText(), stream()
-  kit/collection.*        map of the steps of RAG, report pages, passage cards, moveCard(), vectors
+  kit/stage.js            go(), later(), wire(), flow(), carry(), fly(), typeText(), stream(), mapAt(), moveCard()
+  kit/collection.*        ragMap() for the map of the steps of RAG, report covers and pages, vectors, countUp()
   templates/              one folder per kind of video: explainer, short, howto, walkthrough
+    outline.md            the outline that video.py new copies into a piece folder
+    placeholders.txt      the texts of the templates that a finished piece does not contain
   pieces/                 the videos, one folder each
     README.md             the list of the pieces, written by video.py list --write
     pcn-explainer/        the reference piece
@@ -69,12 +78,14 @@ studio/videos/
       script.json         the step script: steps and narration
       stage.html          the stage
       rounds.md           the review rounds of the video
+    <name>/outline.md     the outline, with the answer of the author in its last line
     <name>/facts.csv      the fact sheet, when the video shows figures
     <name>/youtube.json   the upload file of a published video
     <name>/thumbnail.html the thumbnail page of a published video
     <name>/data/          files that the values of the video were taken from
     ai-applications/      a series: series.json (the plan), one folder per short, rag-public/ (its document collection)
   voices/                 Piper voices (*.onnx) and Kokoro model files (voices/kokoro/)
+  .ffmpeg/bin/            optional: ffmpeg and ffprobe for this folder (not in git)
   out/<name>.mp4, .vtt    results; out/<name>/ has the narration clips, the review sheets and settings.json
 ```
 
@@ -86,12 +97,16 @@ this guide are `preparing-knowledge`, `model-to-application`,
 
 ### Setup
 
-The commands run from `studio/videos/`. No step needs root, and `ffmpeg`
-and `ffprobe` must be on the PATH.
+The commands run from `studio/videos/`, and no step needs root. The setup
+needs Python 3.10, a network connection for the downloads, and about 1.8 GB
+of disk. In a clean clone on a Linux computer the environment took 440 MB,
+the voice model 340 MB, the browser 660 MB (in `~/.cache/ms-playwright`)
+and `ffmpeg` from the Python package 380 MB.
 
 ```
 python3.10 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+.venv/bin/pip install static-ffmpeg     # for a computer without ffmpeg; see "ffmpeg and ffprobe"
 .venv/bin/python -m playwright install chromium
 mkdir -p voices/kokoro
 curl -L -o voices/kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
@@ -101,8 +116,25 @@ curl -L -o voices/kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-
 
 `video.py check` reports missing packages, tools and model files. It then
 plays the steps of each piece in the browser without narration and lists
-the files that a stage could not load. `video.py check <name>` plays one
-piece.
+the files that a stage could not load. This takes about two minutes for
+the pieces of the repository, so an agent runs it as a background task. In
+a clean clone four pieces have the mark `data`, because their stages show
+report pages from outside git (see "Data from outside git"). The setup is
+complete when the environment line says `ok` and the last line reports no
+piece with problems. `video.py check <name>` plays one piece, and it also
+lists the texts of the template that the piece still has.
+
+**ffmpeg and ffprobe.** The recorder, the review of a recording and the
+level measurement need both programs. `video.py` takes them from the
+folder `.ffmpeg/bin` next to it when the folder exists, then from the PATH,
+and then from the Python package `static-ffmpeg` when the environment has
+it. A computer without the programs gets them in one of three ways:
+
+| Way | Command | Notes |
+|---|---|---|
+| Python package | `.venv/bin/pip install static-ffmpeg` | No root. The package downloads both programs the first time a command needs them. Tested on Linux |
+| Package manager of the system | For example `apt install ffmpeg` on Debian or Ubuntu, `brew install ffmpeg` on macOS | `apt` needs root |
+| conda-forge | `conda create -p <folder> -c conda-forge ffmpeg`, then `mkdir -p .ffmpeg/bin` and `ln -s <folder>/bin/ffmpeg <folder>/bin/ffprobe .ffmpeg/bin/` | No root. conda adds the path of the new environment to `~/.conda/environments.txt` |
 
 Kokoro is released under the Apache 2.0 licence. Piper voices (`*.onnx`
 files in `voices/`) are optional; each voice has its own licence on its
@@ -114,17 +146,20 @@ applies.
 ```
 .venv/bin/python video.py list                       # the pieces with their words, length, date and status
 .venv/bin/python video.py new <name> --kind short    # a new piece, copied from templates/short/
-.venv/bin/python video.py review <name>              # sheets of every beat of the stage, no audio
+.venv/bin/python video.py steps <name>               # the steps that are done, and the commands of the next one
+.venv/bin/python video.py check <name>               # template text that is left, and files that the stage cannot load
+.venv/bin/python video.py review <name> --full       # sheets of every beat of the stage, no audio, with layout notes
 .venv/bin/python video.py record <name>              # standard settings from settings.json
 .venv/bin/python video.py review <name> --recording  # sheets of the finished video
+.venv/bin/python video.py review <name> --at 12.5    # one frame of the finished video at 1280x720
 .venv/bin/python video.py levels <name>              # music level against the voice
 ```
 
-The other commands are `check`, `series` (section 4), `thumbnail`,
-`publish` and `authorize` (section 10), and `settings`.
+The other commands are `series` (section 4), `thumbnail`, `publish` and
+`authorize` (section 10), and `settings`.
 `video.py <command> --help` lists the options of a command. The commands
-`list`, `new` and `series` need the Python standard library only, so they
-also run without the recording environment.
+`list`, `new`, `steps` and `series` need the Python standard library only,
+so they also run with `python3` before the recording environment exists.
 
 `video.py record` reads the voice, the speed and the music settings from
 `settings.json`. A value can be changed in three places, and a later place
@@ -244,9 +279,18 @@ and `video.py levels` read the files of the last recording in
 
 ## 3. Process
 
+`video.py new <name> --kind <kind>` starts the piece folder from a
+template, with `piece.json`, `outline.md`, `script.json`, the stage and
+`rounds.md`. At any later point `video.py steps <name>` shows the steps
+below that are done and prints the commands of the next one. It reads the
+files of the piece and of its recording, so it also tells a writer who
+takes over a piece where the work stopped.
+
 1. **Study the source.** Read the notebook, documentation, library code and
-   paper behind the method. Write down the facts the video will state, with
-   where each one comes from. Prefer values recorded in the source (a
+   paper behind the method. Write the source into `piece.json`, and the
+   facts the video will state into `facts.csv` in the piece folder, with
+   where each one comes from (`../shared/facts/README.md`). A piece that
+   shows no figure keeps the header row only. Prefer values recorded in the source (a
    notebook's saved outputs). When a value has to be computed again, use a
    separate environment built from the source's own requirements file (for
    a training notebook, its `requirements.txt`); the video environment
@@ -255,36 +299,54 @@ and `video.py levels` read the files of the last recording in
    Development Indicators, with the values that notebook 06 returns). Check
    any claim about the library against its code; for example, PCN claim ids
    can be any string, which the PCN docs show with `clm 7ef6`.
-2. **Write the outline** as a list of scenes in the sequence of section 4,
-   one line per scene with its heading and what moves on screen.
-3. **Write the narration.** `video.py new <name> --kind explainer` copies
-   the template folder to `pieces/<name>/`. The narration goes in its
-   `script.json`, one step per beat, under the rules of section 6. Read it
-   through as a whole before building.
+2. **Write the outline** in `outline.md` of the piece folder: the
+   audience, the idea, the worked example with real values, and one row
+   per scene in the sequence of section 4 with its heading and the motion
+   on screen. The outline goes to the author before the narration is
+   written, because a change of the example after the stage is built costs
+   a new stage. The last line of the file records the answer: "Author:
+   confirmed, DATE". When the author cannot answer during the work, the
+   writer puts "Author: not available, DATE", continues, and says so in
+   the note of step 8. The author's acceptance before publication is
+   required in both cases.
+3. **Write the narration** in `script.json` of the piece folder, one step
+   per beat, under the rules of section 6. Read it through as a whole
+   before building.
    Then run `../shared/style/check_style.py` on the step script and on the
    stage. It reads the `say` lines and the stage text. A narration recorded
    without this check had a matched pair and an aphorism heading.
 4. **Build the stage** in `pieces/<name>/stage.html`: add one `<section>`
    per scene and one hook per animated beat (section 5).
-5. **Review the stage** with `video.py review <name>` and read every sheet. Fix
-   overlaps, wrapped identifiers, empty areas and text that crosses other
-   text before recording.
+5. **Review the stage.** Run the style check and the facts check from the
+   root of the repository and `video.py check <name>` from this folder;
+   `video.py steps <name>` prints the three commands. Then run
+   `video.py review <name> --full` and read every sheet. A sheet shows
+   each beat at 640x360. With `--full` the command also saves each beat at
+   1280x720 in `out/<name>/stage/` and prints the elements that overlap or
+   cross the edge of the frame. Fix overlaps, wrapped identifiers, empty
+   areas and text that crosses other text before recording.
 6. **Record** with `video.py record <name>`.
 7. **Review the video** with `video.py review <name> --recording`. Each frame is the state on
    screen at the end of a narration line; check that the animation of each
-   line has finished by then. Check the length and the levels (section 7).
-8. **Send** the MP4 and the VTT for review, with a short note of what
-   changed. Add the feedback to `rounds.md` in the piece folder. A decision
-   that changes the tool or a rule also gets a row in the history of
-   section 11.
+   line has finished by then. The sheets also have one frame of the title
+   card and one of the end screen. A frame in the middle of a movement
+   comes from `video.py review <name> --at <seconds>`, which is the way to
+   look at a value or a card on its way to a computed position. Check the
+   length, the subtitle line that the recorder printed, and the levels
+   (section 7).
+8. **Hand over.** Set `"status"` to `"recorded"` in `piece.json`, fill the
+   row of the first recording in `rounds.md`, and run
+   `video.py list --write`. Send the MP4 and the VTT for review, with the
+   length, the music level, the open points of the checklist in section 8
+   and a short note of what changed. Feedback goes into `rounds.md`. A
+   decision that changes the tool or a rule also gets a row in the history
+   of section 11.
 
 The eight steps are the first pass. Each video made so far changed after its
 first recording, and `PROCESS.md` describes that work: the review round, the
 class of each point of feedback with the place of its change, the checks that
 run again, and the rule for turning a finding into a rule of this guide or a
-check in a script. It also adds two rules for new videos: the outline is
-sent to the author before the narration is written, and the facts of step 1
-are kept as a file next to the step script.
+check in a script.
 
 ## 4. Scene sequence
 
@@ -314,7 +376,9 @@ The kicker on the title and closing names one of the six areas of the
 program hub (`website/src/content/tools.js`), in noun form: Assessment,
 Documentation, Access, Verification, Implementation, or Adoption. Pick the
 area where the method's tools are listed; PCN is Verification, and the
-preparation of a document collection for retrieval is Implementation.
+preparation of a document collection for retrieval is Implementation. A
+topic from a cookbook that is not a tool of the hub is Implementation,
+because that area lists the cookbooks.
 
 The closing lists addresses that the program maintains. A method with its
 own program library and paper lists Code, Paper and Program, as PCN does.
@@ -389,6 +453,14 @@ Every short in a series uses the same example material, so that a viewer
 of several shorts sees one application grow. The shorts on documents use
 the document collection of `pieces/ai-applications/rag-public/`; its runs and recorded answers are
 the source of every figure on screen.
+
+A short outside a series is started without `--series`. Its stage comes
+from `templates/short/stage-standalone.html`. The title card has the
+kicker with the area and the title of the short. The end screen has the
+kicker, the Program address and the source line. The series title, the
+part line and the "Next in the series" box are left out, the step script
+has no `series` and `next` fields, and `video.py series` does not read
+the piece. The other rows of the table apply.
 
 Files: `video.py new <short id> --kind short --series ai-applications`
 copies `templates/short/` into the folder of the series and writes the id
@@ -466,7 +538,7 @@ stage.
   start. Prose on screen is at least 16 px and, in the main object of a
   scene, 18 to 21 px.
 - Shorts on retrieval-augmented generation show the map of its steps
-  (`ragMap()` and `mapAt()` in `kit/collection.js`) under the
+  (`ragMap()` in `kit/collection.js` and `mapAt()` in `kit/stage.js`) under the
   heading of every light scene, with the current step marked: Documents,
   Text, Passages, Vectors and Store, prepared once; Question, Search,
   Prompt and Answer, for each question.
@@ -496,8 +568,14 @@ is not finished. The kit provides the motions used in PCN:
 | `.model.busy` | Spinning gradient ring | The model while it writes |
 | `.pm.stamp` | A mark stamps onto a figure | Verification marks |
 
+The `svg.wires` element of a scene comes before its cards in the markup,
+so a card with a background covers the wires behind it. A wire between
+two elements inside one card is hidden for this reason, and the command
+reports no error. The two elements are placed outside the card when a wire
+has to join them.
+
 An element that moves between two places keeps its size: `moveCard()`
-in `kit/collection.js` moves a copy of a card from one element to
+in `kit/stage.js` moves a copy of a card from one element to
 another. Scaling a small element to the box of a large one, as an earlier
 helper did with a 6 px square sent to a list row, draws a stretched blue
 lens across the frame.
@@ -577,7 +655,10 @@ are read as letters ("P C N").
 
 Length: Kokoro `af_heart` at speed 1.1 reads about 3.1 words per second.
 Each step also adds about 1 second of settle and pause. PCN has 763 spoken
-words in 34 steps and lasts 4 min 40 s. Aim for 3–5 minutes.
+words in 34 steps and lasts 4 min 40 s. A long explainer aims for 3 to 5
+minutes and a short for 60 to 90 seconds, which is 150 to 230 words
+(section 4). The length of a how-to or of a walkthrough follows from its
+steps and is agreed with the author in the outline.
 
 ## 7. Voice, music, and timing
 
@@ -632,11 +713,15 @@ words in 34 steps and lasts 4 min 40 s. Aim for 3–5 minutes.
   reviewer's device.
 - Subtitles: `tool/record.py` divides each narration line with `tool/captions.py` into
   cues of at most two lines of 37 characters, and shares the time of the
-  line and its pause between them. The result passes `check_captions.py` of
-  the explainer videos cookbook (37 characters, two lines, 20 characters per
-  second). The checker lives on the cookbook branch; on a branch without it,
-  run `git show cookbook/explainer-videos:website/static/cookbook-files/explainer-videos/check_captions.py > <scratch>/check_captions.py`
-  and run that copy on `out/<name>.vtt`. A `.vtt` file written before this change is rewrapped with
+  line and its pause between them. The limits are those of
+  `check_captions.py` in the explainer videos cookbook: 37 characters, two
+  lines, 20 characters per second. A line that the voice reads faster than
+  this gets a longer pause, and the recorder prints each extended pause.
+  The last line of its output reports the cues, with the highest reading
+  speed and the cues over a limit.
+  `.venv/bin/python tool/captions.py out/<name>.vtt` runs the same check
+  on a subtitle file. A `.vtt` file written before this division existed
+  is rewrapped with
   `.venv/bin/python tool/captions.py out/<name>.vtt out/<name>.vtt`.
 - Step timing fields: `settle` (seconds after the beat starts before the
   narration, default 0.4; use 0.8–1.0 on a new scene), `pause` (after the
@@ -647,11 +732,18 @@ words in 34 steps and lasts 4 min 40 s. Aim for 3–5 minutes.
 
 Before sending a video, confirm each item:
 
-- [ ] `video.py review <name>` sheets read: no overlapping text, no identifier
+- [ ] `video.py check <name>` reports no template text and no file that
+      the stage could not load.
+- [ ] `video.py review <name> --full` sheets read: no overlapping text, no identifier
       wrapped mid-token, no element off the frame, no large empty area.
+      Each layout note of the command has been read.
 - [ ] Every scene has motion; connectors attach to the edges of their cards.
 - [ ] `video.py review <name> --recording` sheets read: each animation has finished by the end
-      of its line.
+      of its line, and the title card and the end screen show the title,
+      the area and the addresses of the piece.
+- [ ] A value or a card that moves to a computed position has been looked
+      at in the recording with `video.py review <name> --at <seconds>`.
+- [ ] The subtitle line of `video.py record` reports no cue over a limit.
 - [ ] No page errors printed by `video.py review`.
 - [ ] Title and closing name no session or notebook.
 - [ ] `../shared/style/check_style.py` reports no error on the step script
@@ -758,3 +850,4 @@ phone.
 | 2026-12-02 | First video made with `PROCESS.md`, a how-to on preparing data for a tool. The fact sheet showed that the first example was already prepared, so the video could not show the state before the procedure. In the recording a code travelled to the corner of the frame, because its target row had `display: none` and no position | Example changed to one that is not prepared; a target of `fly()` has to be laid out before the motion starts (an empty row is opened first); 464 words, 186 s |
 | 2026-12-05 | A new video added files in four folders and a row in a list kept by hand. The stages opened as local files with paths relative to the tool folder, so a video could not be kept in another folder or repository | One folder per piece under `pieces/`, with its record in `piece.json` and its rounds in `rounds.md`. The scripts in the rows above are now commands of `video.py` and modules in `tool/`, and `stages/kit/` is `kit/`. The list of pieces is written from the records. The tool serves the kit, the tokens, the logos and the piece folders from fixed addresses, and `settings.local.json` can list pieces folders outside the repository |
 | 2026-12-05 | Three videos on a method that has no public repository had their scripts, stages and figures in the pieces folder of this repository | The three pieces moved to a pieces folder outside the repository, together with their review rounds. The rows above keep their findings in general terms. The regression piece of `CONTRIBUTING.md` is now the short `how-search-ranks-passages` |
+| 2026-12-06 | An agent without knowledge of the tool made a stand-alone short from a clean clone with these documents and recorded 21 points of friction. The setup gave no way to get `ffmpeg` without root. A short outside a series had no template, and the outline had no file and no rule for an author who cannot answer. The subtitles of fast lines were over the reading speed. The review sheets were too small to judge a layout and left out the title card and the end screen. The style and facts checks passed on a piece that was still the template. The guide gave the wrong file for `mapAt()` and `moveCard()`, and the row of 2026-11-25 mentions `VIDEOS.md` and `check_setup.py`, which are now `pieces/README.md` and `video.py check` | `QUICKSTART.md` and `video.py steps`; `ffmpeg` from `.ffmpeg/bin` or from the package `static-ffmpeg`; `outline.md` in each new piece, with the answer of the author in its last line; a template for the stand-alone short; `templates/placeholders.txt`, which `video.py check` and `video.py steps` compare a piece with; a longer pause for a fast line and a subtitle report in `video.py record`; `review --full` and `review --at`; frames of the title card and the end screen in `review --recording`; a hash of the script and the stage in the record of a review and of a recording, so that `steps` can tell whether they are current |

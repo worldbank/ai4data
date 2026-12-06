@@ -201,11 +201,18 @@ def main(argv=None):
     (work / "settings.json").write_text(json.dumps(used, indent=2) + "\n")
 
     # Narration first: its length sets the time each step stays on screen.
+    # A line that the voice reads faster than the subtitle limit is held longer
+    # after it, so that its cues stay on screen long enough to be read.
     for i, step in enumerate(spec["steps"]):
         step["audio"], step["length"] = None, 0.0
+        step["hold"] = step.get("pause", 0.6)
         if step.get("say"):
             step["audio"] = work / f"step{i:02d}.wav"
             step["length"] = synthesise(step.get("speak", step["say"]), used["voice"], step["audio"], used["speed"])
+            step["hold"] = captions.hold(step["say"], step["length"], step["hold"])
+            if step["hold"] > step.get("pause", 0.6) + 0.005:
+                print(f"step {i}: pause {step.get('pause', 0.6):.2f} s held for {step['hold']:.2f} s, "
+                      f"so that the subtitles stay under {captions.SPEED:.0f} characters per second")
 
     stage = all(step["do"] in ("goto", "eval") for step in spec["steps"])
     frames = work / "frames"
@@ -248,7 +255,7 @@ def main(argv=None):
             def narrate(step=step):
                 step["at"] = time.time() - start
                 # "min" holds a step for a set time, for example to match an animation.
-                wait(page, max(step["length"] + step.get("pause", 0.6), step.get("min", 0)))
+                wait(page, max(step["length"] + step["hold"], step.get("min", 0)))
             run_step(page, step, narrate, lambda url: page_url(base, piece, url), ZOOM if stage else 1.0)
         end = time.time() - start
         if stage:
@@ -321,9 +328,12 @@ def main(argv=None):
     for step in spec["steps"]:
         if step.get("say"):
             a = step["at"] - trim
-            cues += captions.cues(a, a + step["length"] + step.get("pause", 0.6), step["say"])
+            cues += captions.cues(a, a + step["length"] + step["hold"], step["say"])
     (OUT / f"{name}.vtt").write_text(captions.vtt(cues))
-    recorded = {"date": datetime.date.today().isoformat(), "seconds": round(end - trim), "trial": args.trial}
+    print("subtitles:", *captions.report(cues), sep="\n  ")
+    # "inputs" lets video.py steps tell whether the script or the stage changed after the recording.
+    recorded = {"date": datetime.date.today().isoformat(), "seconds": round(end - trim), "trial": args.trial,
+                "inputs": piece.digest()}
     (work / "recording.json").write_text(json.dumps(recorded, indent=2) + "\n")
     if not args.trial:
         pieces.update(piece, recorded={"date": recorded["date"], "seconds": recorded["seconds"]})

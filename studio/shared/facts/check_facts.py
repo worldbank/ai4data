@@ -157,7 +157,10 @@ def check(sheet, text):
                 if not supported(value, sheet_numbers):
                     print(f"{shown(source)}:{place}: warning: {value} is in no row of {sheet.name}: \"{line[:90]}\"")
                     warnings += 1
-    compared = f"; {figures} number(s) of {shown(text)} compared" if text is not None else ""
+    compared = ""
+    if text is not None:
+        where = "the narration and the stage text" if text.suffix == ".json" else shown(text)
+        compared = f"; {figures} number(s) in {where} compared with the sheet"
     print(f"{name}: {len(seen)} fact(s), {errors} error(s), {warnings} warning(s){compared}")
     return errors, warnings
 

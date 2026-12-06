@@ -12,7 +12,7 @@ of a video is the file `facts.csv` in its piece folder,
 | `Value` | The figure with its unit and reference period, where the fact has one, as the source gives it before rounding |
 | `Source` | The identifier of the dataset or document, or the command whose output has the value |
 | `Place` | The table row, the paragraph, the page or the line of output where the fact appears |
-| `Checked by` | The role of the person or agent who compared the row with the source |
+| `Checked by` | The role of the person or agent who compared the row with the source. A writer who works alone enters their own role, for example "Agent that wrote the piece" |
 
 The columns are those of recipe 2.2 of the explainer videos cookbook
 (`cookbook/explainer-videos`).
@@ -21,7 +21,7 @@ The columns are those of recipe 2.2 of the explainer videos cookbook
 with its sheet.
 
 ```
-python3 studio/shared/facts/check_facts.py                  # every *.facts.csv under studio/
+python3 studio/shared/facts/check_facts.py                  # every facts.csv under studio/
 python3 studio/shared/facts/check_facts.py SHEET
 python3 studio/shared/facts/check_facts.py SHEET --text FILE   # compare another file
 ```
@@ -47,3 +47,7 @@ The check has two limits. It does not read text that a script of a stage
 page writes, so a figure drawn by a script is compared by the reviewer. It
 also cannot tell whether a value in the sheet agrees with the source. That
 comparison is the task recorded in `Checked by`.
+
+The entry of a writer in `Checked by` records the first comparison. Rule 4
+of `../../GUIDELINES.md` still asks for a comparison by a person who did
+not write the piece before it is published.

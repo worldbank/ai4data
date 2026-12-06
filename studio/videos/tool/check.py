@@ -2,14 +2,18 @@
 
 The script first checks the environment: the Python packages, ffmpeg and
 ffprobe on the PATH, the Kokoro model files, and Chromium. It then checks the
-record of each piece (piece.json), plays the steps of its script in Chromium
-without narration, and lists the files that the stage could not load, the
-errors that its page raised while loading, and the steps that could not run.
-For a site walkthrough it reports whether the site answers. The layout and
-the animations are checked with video.py review.
+record of each piece (piece.json), reports the texts of the templates that
+its files still have (templates/placeholders.txt), plays the steps of its
+script in Chromium without narration, and lists the files that the stage
+could not load, the errors that its page raised while loading, and the steps
+that could not run. For a site walkthrough it reports whether the site
+answers. The layout and the animations are checked with video.py review.
 
-A stage that reports missing files under /external/ needs the data of its
-example first. The "needs" field of its piece.json gives the commands.
+A stage whose missing files are all under /external/ needs the data of its
+example first. Such a piece is listed as "data" with the "needs" field of
+its piece.json, which gives the commands. It counts as a problem only when
+the piece was asked for by its id, so the check of every piece passes in a
+clone that has no data from outside git.
 
 Usage: .venv/bin/python video.py check              # every piece
        .venv/bin/python video.py check pcn-explainer  # one piece
@@ -36,7 +40,8 @@ def environment():
     uses = {"ffmpeg": "record, review and levels", "ffprobe": "review --recording and publish"}
     for tool, commands in uses.items():
         if shutil.which(tool) is None:
-            problems.append(f"{tool} is not on the PATH (used by {commands})")
+            problems.append(f"{tool} was not found (used by {commands}; README.md, section 2, "
+                            "gives three ways to install it, two of them without root)")
     for f in KOKORO:
         if not (HOME / f).exists():
             problems.append(f"{f} is missing (download commands in README.md, section 2)")
@@ -53,6 +58,9 @@ def record_problems(piece):
         problems.append(f"piece.json: \"status\" is {meta.get('status')!r} (statuses: {', '.join(pieces.STATUSES)})")
     if not piece.script.exists():
         problems.append("script.json is missing")
+    for path in [piece.record, piece.script, *sorted(piece.folder.glob("*.html"))]:
+        if path.exists():
+            problems += [f"{path.name}: template text \"{mark}\"" for mark in pieces.template_text(path)]
     return problems
 
 
@@ -102,6 +110,8 @@ def main(argv=None):
     ap.add_argument("pieces", nargs="*", help="pieces to check; every piece when none is given")
     ap.add_argument("--wait", type=float, default=0.3, help="seconds to wait after each step")
     args = ap.parse_args(argv)
+    # Each line is printed as it is found; the check of every piece takes a few minutes.
+    sys.stdout.reconfigure(line_buffering=True)
 
     print("Environment")
     problems = environment()
@@ -113,7 +123,7 @@ def main(argv=None):
     from playwright.sync_api import Error as PlaywrightError
     from playwright.sync_api import sync_playwright
     chosen = [pieces.find(name) for name in args.pieces] or pieces.find_all()
-    failed = 0
+    failed = waiting = 0
     print("Pieces")
     with serving(chosen) as base, sync_playwright() as p:
         try:
@@ -135,14 +145,26 @@ def main(argv=None):
                 print(f"  {'FAIL' if found else 'ok  '}  {piece.id}: site walkthrough of {first}")
             else:
                 missing, errors = play(browser, base, piece, args.wait)
+                # Data from outside git: the record and the template texts are in order, and
+                # the files not loaded are all under /external/.
+                if missing and not found and all(m.startswith("/external/") for m in missing):
+                    waiting += 1
+                    print(f"  data  {piece.id}: {first} needs data from outside git")
+                    print(f"        {len(missing)} file(s) not loaded, the first: {missing[0]}")
+                    needs = piece.meta().get("needs") or "piece.json has no \"needs\" field that says how the data is obtained"
+                    print(f"        {needs}")
+                    continue
                 found += [f"not loaded: {m}" for m in missing] + [f"page error: {e}" for e in errors]
                 print(f"  {'FAIL' if found else 'ok  '}  {piece.id}: {first}")
             for line in found:
                 print(f"        {line}")
             failed += bool(found)
         browser.close()
-    print(f"{len(chosen)} piece(s): {len(chosen) - failed} ready, {failed} with problems")
-    sys.exit(1 if problems or failed else 0)
+    print(f"{len(chosen)} piece(s): {len(chosen) - failed - waiting} ready, "
+          f"{waiting} that need data from outside git, {failed} with problems")
+    if waiting and not args.pieces:
+        print("A piece that needs data is checked again by its id after the data is built (README.md, section 2).")
+    sys.exit(1 if problems or failed or (waiting and args.pieces) else 0)
 
 
 if __name__ == "__main__":

@@ -24,10 +24,11 @@ HEAD = """# Pieces in this folder
 
 This file is written by `video.py list --write` from the `piece.json` and
 the `script.json` of each piece, so it is not edited by hand. The words are
-counted in the narration. The length, the date and the music level were
-measured on the last recording. A piece is recorded again with
-`video.py record <piece>`, and section 2 of the guide describes the other
-commands.
+counted in the narration. The length and the date were measured on the
+last recording. The music level is written by `video.py levels <piece>`,
+so the column is empty for a piece whose recording has not been measured
+with that command. A piece is recorded again with `video.py record <piece>`,
+and section 2 of the guide describes the other commands.
 """
 
 

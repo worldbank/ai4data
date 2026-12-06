@@ -33,6 +33,11 @@ The list of pieces of the utility (`videos/pieces/README.md`) then gives
 the reference piece, and the guide gives the command that builds it. A new piece is compared
 with the reference piece for look and sound.
 
+For a first video, `videos/QUICKSTART.md` goes through the setup and the
+steps in order, with the commands and the expected result of each one.
+The command `video.py steps <name>` of the video tool prints the steps of
+a piece that are done and the commands of the next one.
+
 For Claude Code, the skill in `.claude/skills/studio-video/` lists the same
 documents and the order of the work. An agent without skills is given the
 three documents above.

@@ -17,6 +17,7 @@ for every short in the plan, whether its piece exists and, if it does:
 
 Standard library only. Exits with status 1 when an error is found.
 """
+import argparse
 import json
 import re
 import sys
@@ -90,12 +91,15 @@ def check(path):
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else argv
+    ap = argparse.ArgumentParser(prog="video.py series")
+    ap.add_argument("series", nargs="*", help="ids of the series to check; every series when none is given")
+    args = ap.parse_args(argv)
     plans = pieces.series_plans()
-    if args and args[0] not in plans:
-        sys.exit(f"no series \"{args[0]}\" (series: {', '.join(plans) or 'none'})")
+    for sid in args.series:
+        if sid not in plans:
+            sys.exit(f"no series \"{sid}\" (series: {', '.join(plans) or 'none'})")
     status = 0
-    for sid in args or plans:
+    for sid in args.series or plans:
         print(sid)
         status |= check(plans[sid])
     return status

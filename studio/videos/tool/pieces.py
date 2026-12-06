@@ -9,12 +9,13 @@ short. Pieces are looked for in pieces/ and in the other pieces folders of
 the settings (README section 2), so that a team can keep videos outside this
 repository and record them with the same tool.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 import settings as recording
-from paths import shown
+from paths import TEMPLATES, shown
 
 KINDS = ["explainer", "short", "howto", "walkthrough"]
 STATUSES = ["draft", "recorded", "pilot", "accepted", "published"]
@@ -44,6 +45,47 @@ class Piece:
 
     def words(self):
         return sum(len(s["say"].split()) for s in self.spec()["steps"] if s.get("say"))
+
+    def stages(self):
+        """The stage pages of the piece. The thumbnail page is not played in a recording."""
+        return sorted(p for p in self.folder.glob("*.html") if p.name != "thumbnail.html")
+
+    def digest(self):
+        """A short hash of the script and the stage pages, to tell whether they changed after a review or a recording."""
+        sha = hashlib.sha256()
+        for path in [self.script, *self.stages()]:
+            if path.exists():
+                sha.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
+        return sha.hexdigest()[:16]
+
+
+def placeholders():
+    """The texts of templates/placeholders.txt."""
+    lines = (TEMPLATES / "placeholders.txt").read_text(encoding="utf-8").splitlines()
+    return [line for line in lines if line.strip() and not line.startswith("#")]
+
+
+def strings(value):
+    """The strings of a JSON value."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from strings(v)
+
+
+def template_text(path):
+    """The template texts that a file of a piece still has, in the order of placeholders.txt."""
+    text = path.read_text(encoding="utf-8")
+    if path.suffix == ".json":
+        try:
+            text = "\n".join(strings(json.loads(text)))
+        except json.JSONDecodeError:
+            pass
+    return [mark for mark in placeholders() if mark in text]
 
 
 def series_plans():

@@ -1,5 +1,6 @@
 # Local environment, models, and recordings
 .venv
+.ffmpeg
 voices
 out
 # One person's own recording defaults (tool/settings.py reads the file)

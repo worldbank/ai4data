@@ -30,18 +30,20 @@ feedback into `rounds.md` of the piece.
 
 The first pass follows the eight steps of section 3 of the production guide.
 For each of them, the table below adds the file that the step leaves behind
-and the check that closes it.
+and the check that closes it. `video.py steps <name>` reads these files and
+prints the steps that are done with the commands of the next one, and
+`QUICKSTART.md` goes through the first pass for a first video.
 
 | Step | Output | Check |
 |---|---|---|
-| 1. Study the source | Fact sheet: one row per fact with its place in the source | Values come from recorded outputs of the source. A claim about a library is compared with its code |
-| 2. Outline | List of scenes in the sequence of section 4, with the worked example and the audience | The author reads the outline (see below) |
+| 1. Study the source | `source` in `piece.json`, and the fact sheet `pieces/<name>/facts.csv`: one row per fact with its place in the source | Values come from recorded outputs of the source. A claim about a library is compared with its code |
+| 2. Outline | `pieces/<name>/outline.md`: the audience, the idea, the worked example, and the scenes in the sequence of section 4 | The author reads the outline, and its last line has the answer (see below) |
 | 3. Narration | `pieces/<name>/script.json` | The narration is read as a whole. `check_style.py` runs on the step script and on the stage. `video.py series` runs for a short in a series |
-| 4. Stage | `pieces/<name>/stage.html` | `video.py check <name>` reports the piece as ready |
-| 5. Stage review | `out/<name>/review-stage-N.png` | The agent reads each sheet. `video.py review` prints no page errors |
-| 6. Recording | `out/<name>.mp4`, `out/<name>.vtt` | |
-| 7. Video review | `out/<name>/review-video-N.png` | Each animation has finished by the end of its line. The length is within the range of the form. `video.py levels` reports the music level |
-| 8. Handover | MP4, VTT, and a note | The checklist of section 8 |
+| 4. Stage | `pieces/<name>/stage.html` | `video.py check <name>` reports the piece as ready, with no template text left |
+| 5. Stage review | `out/<name>/review-stage-N.png`, and the beats at full size in `out/<name>/stage/` | The agent reads each sheet and each layout note of `video.py review <name> --full`. The command prints no page errors |
+| 6. Recording | `out/<name>.mp4`, `out/<name>.vtt` | The subtitle line of `video.py record` reports no cue over a limit |
+| 7. Video review | `out/<name>/review-video-N.png` | Each animation has finished by the end of its line. The title card and the end screen are read. A motion to a computed position is looked at with `video.py review <name> --at <seconds>`. The length is within the range of the form. `video.py levels` reports the music level |
+| 8. Handover | MP4, VTT, and a note. The status `recorded` in `piece.json`, the first row of `rounds.md`, and the list of pieces written again | The checklist of section 8 |
 
 For the videos listed below, the agent ran the first pass without a stop and
 the author saw the recording first. Three videos were then rebuilt: a method
@@ -50,7 +52,16 @@ the reason and the steps, and the GISTEmbed explainer for the level of its
 audience. These three choices are already visible in an outline, before a
 stage is built, so a new video has one stop in the first pass. After step 2
 the agent sends the outline with the worked example and the audience, and it
-continues when the author has answered.
+continues when the author has answered. The outline is the file
+`outline.md` in the piece folder. Its last line is "Author: not confirmed"
+until the author answers, and the agent then changes it to "Author:
+confirmed, DATE".
+
+An agent that runs without a person at hand cannot wait for this answer.
+It then writes "Author: not available, DATE" as the last line, continues
+with step 3, and says in the note of the handover that the outline was not
+confirmed. The author reads the outline with the first recording in this
+case, and the acceptance before publication is still required.
 
 For the videos made so far, the facts of step 1 were not kept as a file.
 Their sources are recorded in the commit messages and in the `data/`
@@ -62,6 +73,12 @@ a reviewer can compare its rows with the source without reading the stage.
 `../shared/facts/check_facts.py` checks the columns of the sheet. It also
 lists each number of the narration and of the stage text that is in no row
 of the sheet.
+
+The column "Checked by" has the role of the one who compared the row with
+the source. A writer who works alone enters their own role, for example
+"Agent that wrote the piece". This entry records the first comparison. The
+comparison by a person who did not write the piece is still required
+before publication (`../GUIDELINES.md`, rule 4).
 
 ## A review round
 

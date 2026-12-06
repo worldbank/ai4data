@@ -17,6 +17,10 @@ before any other step, in this order, and follow them:
 3. `studio/videos/PROCESS.md`: the first pass, the review rounds and the
    acceptance.
 
+`studio/videos/QUICKSTART.md` goes through a first video on a computer
+where the tool is not set up yet. Read it when `studio/videos/.venv` does
+not exist.
+
 A video is one folder under `studio/videos/pieces/`, and
 `studio/videos/pieces/README.md` lists the videos made so far with their
 sources and status. The reference piece is `pieces/pcn-explainer/`
@@ -30,12 +34,19 @@ sources and status. The reference piece is `pieces/pcn-explainer/`
 
    ```
    .venv/bin/python video.py new <name> --kind explainer
+   .venv/bin/python video.py steps <name>
    ```
 
+   `video.py steps <name>` prints the steps that are done and the commands
+   of the next one. Run it after each step below, and when a piece is
+   taken over from an earlier session.
 2. Read the source and write the fact sheet `pieces/<name>/facts.csv`
    before any narration. Write the source into `piece.json`.
-3. Send the author the outline with the worked example and the audience,
-   and continue after the author has answered.
+3. Fill `pieces/<name>/outline.md` with the audience, the idea, the worked
+   example and the scenes. Send it to the author and continue after the
+   author has answered, then change its last line to "Author: confirmed,
+   DATE". When no person can answer during the session, write "Author: not
+   available, DATE", continue, and say so in the report of step 7.
 4. Write the narration in `pieces/<name>/script.json` and build the stage
    in `pieces/<name>/stage.html`.
 5. Run the checks before recording. The first two run from the root of the
@@ -50,14 +61,17 @@ sources and status. The reference piece is `pieces/pcn-explainer/`
 6. Review the stage, record, and review the recording:
 
    ```
-   .venv/bin/python video.py review <name>
+   .venv/bin/python video.py review <name> --full
    .venv/bin/python video.py record <name>
    .venv/bin/python video.py review <name> --recording
    .venv/bin/python video.py levels <name>
    ```
 
-   Look at the review sheets. A recording takes about as long as the
-   video, so wait for it as a background task.
+   Look at the review sheets and read the layout notes of `--full`. A
+   recording takes about as long as the video, so wait for it as a
+   background task. It prints one line on the subtitles, which has to
+   report no cue over a limit. `video.py review <name> --at <seconds>`
+   gives one frame of the recording, for a value or a card in motion.
 7. Report the length, the music level and the open points of the review
    checklist to the author. Set the status in `piece.json` and run
    `.venv/bin/python video.py list --write`, which writes the list of
