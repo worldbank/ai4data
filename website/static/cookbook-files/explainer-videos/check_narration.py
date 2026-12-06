@@ -15,8 +15,8 @@ previous_value columns). It reports:
 - each sentence of "say" longer than the word limit.
 
 The defaults (3.1 words per second and 1.0 s per step) are the measured
-rate of the Kokoro voice af_heart at speed 1.1 in the program's video
-tool. Exit status 1 when a figure is not in the table, digits are left
+rate of the Kokoro voice af_heart at speed 1.1 in the video tool of the
+AI for Data repository. Exit status 1 when a figure is not in the table, digits are left
 for the voice, a sentence is too long, or the estimate is outside the
 target range.
 

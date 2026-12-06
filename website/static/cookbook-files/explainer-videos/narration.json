@@ -5,11 +5,11 @@
     "document": "EX-REP-2025-02",
     "table": "release_table.csv"
   },
-  "_comment": "Step script for the running example, in the format of the program's video tool. The stage page stages/lfs-2025-q2.html is not part of this example. The script carries two planted errors for the check of chapter 3.",
+  "_comment": "Step script for the running example, in the format of the video tool of the AI for Data repository. The stage page of the piece (stage.html) is not part of this example. The script contains two planted errors for the check of chapter 3.",
   "steps": [
     {
       "do": "goto",
-      "url": "stages/lfs-2025-q2.html",
+      "url": "stage.html",
       "pause": 0.1
     },
     {

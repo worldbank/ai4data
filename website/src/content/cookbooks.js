@@ -187,7 +187,7 @@ export const allCookbooks = [
     audience: 'Dissemination and communication teams in national statistical organizations',
     title: 'Practical Guide to Explainer Videos Made with AI',
     description:
-      'A cookbook for dissemination and communication teams in national statistical organizations on short narrated, animated videos that explain a method, an indicator, or a data release, drafted with an AI agent and checked and signed off by people.',
+      'A cookbook for dissemination and communication teams in national statistical organizations on producing explainer and training videos with an AI agent. It covers four kinds of video, the production process with the work of the agent at each step, and the checks and the sign-off that remain with people.',
     chapters: 7,
     to: '/cookbook/explainer-videos/',
   },

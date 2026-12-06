@@ -3,7 +3,7 @@ id: index
 title: Practical Guide to Explainer Videos Made with AI
 sidebar_label: Overview
 sidebar_position: 0
-description: A cookbook for dissemination and communication teams in national statistical organizations on short narrated, animated videos that explain a method, an indicator, or a data release, drafted with an AI agent and checked and signed off by people.
+description: A cookbook for dissemination and communication teams in national statistical organizations on producing explainer and training videos with an AI agent. It covers four kinds of video, the production process with the work of the agent at each step, and the checks and the sign-off that remain with people.
 ---
 
 # Practical Guide to Explainer Videos Made with AI
@@ -21,57 +21,75 @@ Comments and corrections are welcome as
 [contributing](./contributing.md) page explains how to propose a recipe.
 :::
 
-A statistical organization explains its methods, indicators, and releases
-in methodology notes, release pages, and press briefings. A short
-narrated video can reach readers who do not open those documents, and it
-can show a calculation step by step in a way that a paragraph cannot.
-A video made in a studio needs a script writer, an animator, a narrator,
-and recording time, which a dissemination team does not always have. This guide
-describes a way of producing explainer videos with a small team. An AI
-agent drafts the narration and builds the animated scenes as a web page,
-a synthetic voice reads the narration, and a browser records the page.
-People in the organization collect the facts, check every figure, review
-the result, and sign it off.
+Statistical organizations explain their methods, indicators, and
+releases in methodology notes, release pages, and press briefings. A
+short narrated video can reach readers who do not open those documents,
+and it can show a calculation or a procedure step by step. Producing one
+in a studio needs a script writer, an animator, a narrator, and recording
+time, which a dissemination team does not always have. This guide
+describes how a small team produces such videos with an AI agent. Here
+the agent is a coding assistant with access to files and a terminal. It
+reads the sources, drafts the facts and the narration, and builds the
+screen as a web page or as a script that runs on the organization's
+website. It then records the video with a synthetic voice and runs the
+checks. People in the organization set the rules for the agent in a
+production guide, check the facts against the source, review the video,
+and sign it off.
 
-The guide is organized around seven questions that a dissemination team
-asks: which topics suit a video, how a video is planned from its source,
-how the narration is written, how the visuals are built, which voice reads
-the narration, how the video is reviewed and made accessible, and how it
-is published and kept current. Each chapter answers one question with
-recipes, and the scripts of the guide check the parts of the work that a
-script can check: the figures in the narration, the length, the caption
-file, and the catalogue record.
+The guide starts with the parts that all videos share and then treats
+the kinds of video separately. [Chapter 1](./kinds.mdx) describes four
+kinds: the long concept explainer, the short concept explainer, the site
+walkthrough, and the how-to video for training.
+[Chapter 2](./process.mdx) gives the production process in nine steps.
+For each step, it describes the work of the agent, the check by script,
+and the decision of a person. Chapters 3 and 4 show how the agent builds
+each kind, and chapters 5 to 7 return to the shared steps: the narration
+and the voice, the review, and the publication with the upkeep after a
+release. Some parts of this work can be checked by a script, and the
+guide provides scripts for them. They check the figures in the
+narration, the length, the caption file, and the catalogue record.
 
-The recipes build on published standards. The Web Content Accessibility
-Guidelines (WCAG) 2.2 set the requirements for captions, audio
-description, and media alternatives. The W3C WebVTT format carries the
-captions, and the schema.org VideoObject type describes the video in a
-catalogue. Subtitle guidelines of a public broadcaster set the limits for
-caption lines and reading speed. The [standards page](./standards.md)
-lists each source and the chapters that use it. The production practice
-follows the program's own explainer videos and the
-[video tool](https://github.com/worldbank/ai4data/tree/main/scripts/videos)
-with which they were made.
+| Kind of video | Chapters to read |
+|---|---|
+| Long or short concept explainer | 1, 2, 3, 5, 6, and 7 |
+| Site walkthrough or how-to video for training | 1, 2, 4, 5, 6, and 7 |
+
+The recipes build on published standards. For captions, audio
+description, and media alternatives, the requirements come from the Web
+Content Accessibility Guidelines (WCAG) 2.2. Captions are written in the
+W3C WebVTT format, and the schema.org VideoObject type describes the
+video in a catalogue. For caption lines and reading speed, the guide
+uses the limits in the subtitle guidelines of a public broadcaster. Each
+source is listed on the [standards page](./standards.md) with the
+chapters that use it. The production practice follows the videos of the
+AI for Data repository and the
+[video tool](https://github.com/worldbank/ai4data/tree/main/studio/videos)
+with which they were made. Examples from that repository appear in the
+chapters. They include the explainers of Proof-Carrying Numbers and
+Proof-Carrying Claims, the short version of the latter, a walkthrough of
+a page of the AI for Data site, and a how-to video on a data modelling
+guide.
 
 ## Prerequisites
 
-The recipes assume the following are in place or can be arranged:
+The recipes assume that the following are in place or can be arranged:
 
-- A published source for each video: a release table, a methodology note, or a documentation page, with a named owner who can answer questions about it.
-- A dissemination team with one person who writes the narration and one who reviews it, and access to an AI agent that can write and run code on a workstation (a coding assistant with file and terminal access).
-- A workstation where a browser, a text-to-speech model, and the video tool `ffmpeg` can be installed without administrator rights, as the program's tool requires.
+- A published source for each video, such as a release table, a methodology note, a guide, or a page of the website, with an owner who can answer questions about it.
+- Access to an AI agent that can read and write files and run commands on a workstation (a coding assistant with file and terminal access), under terms that allow the organization's unpublished material to be given to it.
+- A dissemination team with one person who briefs the agent and reviews its work, and a second person for the review of the finished video.
+- A workstation on which a browser, a text-to-speech model, and the media tool `ffmpeg` can be installed without administrator rights, as the video tool requires.
 - At the AI-ready level, a written production guide for the organization's videos and a catalogue in which each video has a record. At the AI-native level, the checks of this guide run as part of the production, and the catalogue record is generated from the same files as the video.
 
 ## First steps
 
-For a team with limited time, this sequence gives the most useful result first:
+A team with limited time can produce a first video in this sequence:
 
-1. Choose one topic with the test of [chapter 1](./topics.mdx), for example the latest labour force release. This takes an hour.
-2. Write the fact sheet and the scene outline of [chapter 2](./planning.mdx) from the release table and the methodology note. This takes half a day.
-3. Write the narration and run the check of [chapter 3](./narration.mdx). This takes a day for a first video.
-4. Build, record, and review the video with [chapters 4](./visuals.mdx), [5](./voice.mdx), and [6](./review.mdx). This takes two to three days for a first video.
+1. Choose one topic and its kind of video with the test of [chapter 1](./kinds.mdx), for example the latest labour force release as a long explainer. This takes an hour.
+2. Set up the video tool with the agent, and have the agent draft the fact sheet from the release table and the methodology note, with [chapter 2](./process.mdx). Checking the fact sheet takes half a day.
+3. Have the agent draft the outline and build the screen with [chapter 3](./explainers.mdx) or [chapter 4](./walkthroughs.mdx), and draft the narration with [chapter 5](./narration.mdx). The reviews at the four points of recipe 2.4 take one to two days for a first video.
+4. Review the recorded video and sign it off with [chapter 6](./review.mdx).
 
-After the first video, the production guide of chapter 4 and the catalogue record of [chapter 7](./publishing.mdx) let the team make the next videos in the same form.
+After the first video, the agent drafts the organization's production guide from it (recipe 2.3), and the catalogue record of [chapter 7](./publishing.mdx) links the video to its sources. Later videos then follow the same form.
 
 ## Self-assessment
 
@@ -82,58 +100,60 @@ a team's practice with explainer videos at a level in each chapter.
 
 | Chapter | Question | Practical topics |
 |---|---|---|
-| [1. Topics suited to an explainer video](./topics.mdx) | When does an explainer video help, and when is a page, a chart, or a table enough? | Concept explainers, site walkthroughs, topics that stay as text or charts, topic list |
-| [2. Facts and the scene outline](./planning.mdx) | How is a video planned from its source? | Fact sheet with sources, scene sequence, outline review by the owner of the source |
-| [3. Narration script](./narration.mdx) | How is the narration written for the voice and the captions? | One idea per sentence, spoken forms of figures, length at 3.1 words per second, narration check |
-| [4. Animated scenes built with an AI agent](./visuals.mdx) | How are the visuals built, and how are they kept consistent across videos? | Stage page in the organization's theme, real values, illustration labels, production guide, contact sheets |
-| [5. Narration voice](./voice.mdx) | Which voice reads the narration, and how is it set? | Open text-to-speech model and its licence, fixed voice and speed, loudness, disclosure, recorded voice-over |
-| [6. Review and accessibility](./review.mdx) | How is a video checked and made accessible before it is published? | Figure check, watching and listening, captions and transcript, caption check, sign-off |
-| [7. Publishing and upkeep](./publishing.mdx) | How is a video published, catalogued, and kept current? | Hosting, embedding on topic pages, VideoObject record, remaking after a data change |
+| [1. Kinds of video](./kinds.mdx) | Which kinds of video can a team produce with an AI agent, and which kind suits a topic? | Four kinds of video, test of a topic, screening of user questions by the agent, topic list |
+| [2. The production process with an AI agent](./process.mdx) | What are the steps of producing a video, and what does the AI agent do at each step? | Nine steps with the work of the agent, setup of the tool, fact sheet, production guide, brief and review points |
+| [3. Concept explainers](./explainers.mdx) | How does the agent build the scenes of a long or a short concept explainer, and how are they reviewed? | Scene sequence, stage page in the organization's theme, contact sheets, shorts and series |
+| [4. Training videos](./walkthroughs.mdx) | How does the agent produce a video that teaches the use of a website or the steps of a procedure? | Step script on the live website, recording again after a change of the site, procedure of a guide shown in a tool |
+| [5. Narration and voice](./narration.mdx) | How does the agent draft the narration, how is the draft checked, and which voice reads it? | Step script with spoken forms, narration check, open text-to-speech model and its licence, loudness, disclosure |
+| [6. Review and accessibility](./review.mdx) | How is a video checked and made accessible before it is published, and which checks can the agent do? | Figure check by script, agent, and person, viewing, captions and transcript, sign-off |
+| [7. Publishing and upkeep](./publishing.mdx) | How is a video published, catalogued, and kept current, and what does the agent do after the sign-off? | Hosting, pages that embed the video, VideoObject record, check of the videos at each release |
 
 ## Maturity levels
 
-Each chapter describes three levels. An organization can sit at different
-levels in different chapters, and the first level is a complete, useful
-state on its own.
+Each chapter describes three levels. An organization can be at different
+levels in different chapters. It can also stop at the first level, which
+is a complete and useful state.
 
 | Level | Meaning |
 |---|---|
-| **Foundational** | The organization has made one explainer video from a fact sheet, with captions, a transcript, a disclosure of the synthetic voice, and a named sign-off. |
-| **AI-ready** | Videos follow a written production guide, the narration and caption checks run on every video, and each video has a catalogue record linked to its sources. |
-| **AI-native** | The step script, the stage page, the captions, and the catalogue record come from one set of files, the checks run on every change, and a change in the source data marks the videos that need to be remade. |
+| **Foundational** | The organization has produced one video with an agent from a checked fact sheet, with captions, a transcript, a disclosure of the synthetic voice, and a sign-off by a named person. |
+| **AI-ready** | The agent works under a written production guide and a brief with review points. The narration and caption checks run on each video, and each video has a catalogue record linked to its sources. |
+| **AI-native** | The step script, the screen, the captions, and the catalogue record come from one set of files. The checks run on each change, and at a release the agent lists the videos that have to be made again. |
 
 ## Running example
 
 The example organization of this series, the National Statistics Office
-(example), makes an explainer video of its Labour Force Survey release for
-the second quarter of 2025 (survey round `EX-LFS-2025-Q2`, report
-`EX-REP-2025-02`). The release table gives four headline figures: the
-unemployment rate of 6.1 percent after 6.3 percent, which is provisional;
-youth unemployment of 16.8 percent after 17.5 percent; labour force
-participation of 61.2 percent after 60.9 percent; and 4,312 thousand
-employed persons after 4,268 thousand. The guide follows the team from the
-choice of the topic to the published video and its catalogue record. The
-figures are those of the shared example of this series. The narration,
-the captions, and the addresses under `stats.example` are invented for
-the example.
+(example), produces a video on its Labour Force Survey release for the
+second quarter of 2025 (survey round `EX-LFS-2025-Q2`, report
+`EX-REP-2025-02`). The release table gives four headline figures. The
+unemployment rate is 6.1 percent after 6.3 percent, and it is
+provisional. Youth unemployment is 16.8 percent after 17.5 percent,
+labour force participation is 61.2 percent after 60.9 percent, and there
+are 4,312 thousand employed persons after 4,268 thousand. The guide
+follows the team and its agent from the choice of the topic to the
+published video and its catalogue record. Chapter 4 adds a walkthrough of
+the download of the release table and a how-to video on the quarterly
+change. The figures are those of the shared example of this series, while
+the narration, the captions, and the addresses under `stats.example` were
+written for the example.
 
 ## Scope of the examples
 
-The examples are small on purpose: one release table, one narration
-script of 28 steps, one caption file, and one video card, so that a reader
-can run the checks in an hour and see what each one finds. They are
-starting points. Each recipe ends with a **What this does not do** note
-that says where the example stops and what the full version adds. The
-scripts compare figures, count words and characters, and fill a record.
-The decisions on the topic, the wording, the visuals, and the sign-off are
+The examples are small so that a reader can run the checks in an hour:
+one release table, one narration script of 28 steps, one caption file,
+and one video card. They are starting points, and each recipe ends with
+a **What this does not do** note that says where the example stops. In
+these examples the scripts compare figures, count words and characters,
+and fill a record, while the agent drafts, builds, and corrects.
+Decisions on the topic, the facts, the wording, and the publication are
 made by people.
 
 ## Files
 
 | File | Used in |
 |---|---|
-| [release_table.csv](pathname:///cookbook-files/explainer-videos/release_table.csv) | Chapters 2, 3, and 6: the source table of the running example |
-| [narration.json](pathname:///cookbook-files/explainer-videos/narration.json) and [check_narration.py](pathname:///cookbook-files/explainer-videos/check_narration.py) | Chapters 3 and 6: the step script with three planted problems and the narration check |
+| [release_table.csv](pathname:///cookbook-files/explainer-videos/release_table.csv) | Chapters 2, 4, 5, and 6: the source table of the running example |
+| [narration.json](pathname:///cookbook-files/explainer-videos/narration.json) and [check_narration.py](pathname:///cookbook-files/explainer-videos/check_narration.py) | Chapters 5 and 6: the step script with three planted problems and the narration check |
 | [captions.vtt](pathname:///cookbook-files/explainer-videos/captions.vtt) and [check_captions.py](pathname:///cookbook-files/explainer-videos/check_captions.py) | Chapter 6: the caption file with two planted problems and the caption check |
 | [video_card.json](pathname:///cookbook-files/explainer-videos/video_card.json) and [video_record.py](pathname:///cookbook-files/explainer-videos/video_record.py) | Chapter 7: the video card and the script that writes the catalogue record |
 
@@ -142,10 +162,10 @@ made by people.
 | Resource | Purpose |
 |---|---|
 | This guide | What an organization can do, and why, in a sequence of practical steps. |
-| [Video tool and production guide](https://github.com/worldbank/ai4data/tree/main/scripts/videos) | The program's recorder, stage kit, and guide for its own explainer videos. |
+| [Video tool and production guide](https://github.com/worldbank/ai4data/tree/main/studio/videos) | The recorder, the stage kit, and the production guide used for the explainer videos of the AI for Data repository. |
 | [AI-Ready Data Dissemination](/cookbook/ai-ready-dissemination/) | The release pages and catalogue records on which a video is embedded and described. |
 | [Small and Open Models](/cookbook/small-and-open-models/) | The choice of an open model and the reading of its licence, which apply to a text-to-speech model. |
-| [Documentation](/docs/introduction) | How each program method and tool works. |
+| [Documentation](/docs/introduction) | How each AI for Data method and tool works. |
 | [Code](https://github.com/worldbank/ai4data) | Open-source software to deploy or adapt. |
 
 ## Citation

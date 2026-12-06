@@ -1,0 +1,386 @@
+---
+id: process
+title: "2. The production process with an AI agent"
+sidebar_label: "2. Process"
+sidebar_position: 2
+description: The nine steps of producing a video of any kind, with the file produced at each step, the work of the AI agent, the check run by a script, and the decision taken by a person, followed by recipes for the setup of the video tool, the fact sheet, the production guide, and the brief given to the agent.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 2. The production process with an AI agent
+
+**Question:** What are the steps of producing a video, and what does the AI agent do at each step?
+
+## Rationale
+
+An AI agent can do the production work of a video because each part of
+the video is a text file or is generated from one. Its facts are a
+table, its narration and timing are a JSON file, and its scenes are a web
+page. Scripts generate the voice, the music, the captions, and the
+thumbnail from these files. With the ability to write files and run
+commands on a workstation, an agent can therefore produce a complete
+video without a camera, a microphone, or a video editor, and a person can
+review each part as text before anything is recorded.
+
+Drafts written by an agent are fluent, but they are sometimes wrong,
+because a language model can take a previous value for the current one,
+supply a definition from its training data, or change one digit of a
+figure. The running example of this cookbook shows each of these errors.
+This is why the process does not end with the agent. At each step a
+script checks what can be checked mechanically, such as a figure against
+the release table, and a person takes the decisions that remain. These
+decisions include whether a scene explains the idea and whether the video
+can be published in the organization's name.
+
+The agent also needs to be told how the organization's videos look and
+sound, because without written rules it chooses colours, layouts, and a
+tone afresh for each video. It gets these rules once from a production
+guide, and a brief for each video tells it where to stop and wait for a
+review.
+
+## The process step by step
+
+All four kinds of video follow the same steps. They differ in step 3 and
+step 5, which chapter 3 describes for concept explainers and chapter 4
+for walkthroughs and how-to videos.
+
+| Step | File | Work of the agent | Check by script | Decision of a person |
+|---|---|---|---|---|
+| 1. Topic | Row of the topic list | Groups the questions of users and proposes topics (recipe 1.2) | | Chooses the topic and the kind |
+| 2. Facts | Fact sheet | Reads the sources and writes one row per fact with its place in the source (recipe 2.2) | | Compares each row with the source |
+| 3. Outline | List of scenes or steps | Drafts the outline for the kind of video | | The owner of the source reads the fact sheet and the outline |
+| 4. Narration | Step script | Drafts the narration lines and their spoken forms from the fact sheet (recipe 5.1) | Figures, spoken forms, length, and wording | Reads the narration as a whole |
+| 5. Screen | Stage page, or the click steps of a walkthrough | Builds the scenes, or finds the elements of the website to click | Contact sheets of the beats | Reads the sheets after the agent has fixed the faults that it found |
+| 6. Recording | Video and caption files | Runs the recording, which synthesizes the voice and the music | Loudness, music level, and reading speed of the captions | |
+| 7. Review | Review record | Compares each frame with its narration line and lists the faults (chapter 6) | The checks of steps 4 and 6 on the final files | Watches the whole video and signs it off |
+| 8. Publishing | Upload file, thumbnail, catalogue record | Writes the title, the description, the chapter marks, the thumbnail page, and the record (chapter 7) | Check of the upload file | Approves the upload and the pages that embed the video |
+| 9. Upkeep | Topic list | Compares each release with the figures of the videos (recipes 1.3 and 7.4) | | Decides which videos are remade or withdrawn |
+
+The files have fixed formats: the fact sheet is a table with one row per
+fact, and the stage page is one HTML file with a section per scene. In
+the step script, which is a JSON file, each beat has one step. A beat is
+one change on screen with the narration line that goes with it. Because
+the formats are fixed, the scripts of the
+[video tool](https://github.com/worldbank/ai4data/tree/main/studio/videos)
+can record, review, and publish a video of any kind from the same files.
+
+## Target state
+
+- An AI agent with file and terminal access runs the video tool on a workstation of the team.
+- Each video has its facts in a fact sheet that the agent drafted and a person compared with the source, row by row.
+- For each video, the agent works from a written production guide and from a brief.
+- At four review points, the agent stops and hands over its files with the output of the checks.
+- Each draft of the agent is used in the next step only after its check.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | Set up the video tool with recipe 2.1. Have the agent draft the fact sheet with recipe 2.2 and compare each row with the source. |
+| **AI-ready** | Write the production guide of recipe 2.3 from the first accepted video, and brief the agent for each video with recipe 2.4. |
+| **AI-native** | Generate the figure rows of the fact sheet from the release table or the data API, and run the script checks on each change of a step script. When a release changes a figure, the agent prepares the remake up to the first review point. |
+
+:::info[Running example]
+The team's agent installs the video tool on the dissemination officer's
+workstation and records the reference video. It then drafts a fact sheet
+of twelve rows for the release video from
+[release_table.csv](pathname:///cookbook-files/explainer-videos/release_table.csv)
+and the methodology of the survey. When the officer compares the rows
+with the source, two are wrong, and the sheet goes to the head of the
+labour statistics unit with eleven rows. The team adapts the production
+guide to its website colours and briefs the agent with four review
+points.
+:::
+
+## Recipes
+
+<Recipe title="2.1 Set up the video tool with an agent that can run it" level="Foundational" skills="Dissemination officer with an AI agent" time="Half a day">
+
+**Result:** the agent has installed the video tool on a workstation and
+recorded the reference video, and the team has compared the recording
+with the published one.
+
+The work in this cookbook needs a coding agent, which is an AI assistant
+that can read and write files in a folder and run commands in a terminal.
+Without these two abilities, a chat assistant can draft a narration, but
+it cannot build a stage page, run a check, or record a video. By
+following section 2 of the
+[production guide](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md),
+the agent installs the tool itself. The tool needs Python 3.10, the
+`ffmpeg` program, a Chromium browser that the Playwright library
+installs, and the files of the Kokoro voice model. None of these steps
+needs administrator rights. Because the voice is synthesized on the
+workstation, the narration is not sent to a speech service. When the
+agent is a hosted service, however, the source files and the drafts are
+sent to its model. This matters for a video on a release, because such a
+video is prepared while its figures are under embargo.
+
+1. Choose the workstation and the agent. Check the organization's rules
+   on the material that may be given to the agent's service. Where
+   embargoed figures may not be given to it, the agent builds the video
+   with the table of the previous period, and the team replaces the
+   figures after the release.
+2. Ask the agent to clone the repository and to carry out the setup of
+   section 2 of the guide in the folder `studio/videos`.
+3. Ask the agent to record the reference video, the piece
+   `pcn-explainer`, with the command of the guide and to make the
+   contact sheets of the recording.
+4. Watch the recording beside the published video, and check that the
+   scenes, the voice, and the length are the same.
+5. Ask the agent to create a pieces folder for the organization's own
+   videos and to add it to the local settings of the tool. A new video
+   is then started in that folder from a template of the tool.
+
+**Worked example.** During the setup, the agent of the example team
+reported one failure: `ffmpeg` was not installed, and the officer's
+account could not install system packages. It installed the Python
+package `imageio-ffmpeg`, which contains a build of the program, and
+added its folder to the search path. After that, the recording of the
+reference video lasted 4 min 40 s, which is the length given in the
+guide.
+
+**What this does not do.** The setup reproduces the theme and the logos
+of the AI for Data videos, and recipe 2.3 replaces them with the
+organization's own. This recipe also does not choose the agent. Any
+coding agent with file and terminal access can follow the guide, and the
+guide does not depend on one product.
+
+</Recipe>
+
+<Recipe title="2.2 Draft the fact sheet with the agent and check each row" level="Foundational" skills="Dissemination officer with an AI agent; owner of the source" time="An hour for the draft, two hours for the check">
+
+**Result:** the team has a table of the figures, definitions, and dates
+that the video may state. The agent drafted the rows from the source
+files, and a person compared each row with the source and corrected or
+removed the rows that did not match.
+
+Because a video states facts in the organization's name to viewers who
+will not check them, each fact has to come from a published source that
+the team can show. The fact sheet is the list of these facts. It
+separates the research from the writing: the agent later drafts the
+narration from the sheet alone, and the review of chapter 6 checks the
+narration against the sheet and the sheet against the source. With access
+to the source files, an agent reads a release table and a methodology
+note quickly and writes the rows with their places. It can also misread a
+table or supply a definition from its training data, which is why the
+person's check is part of the recipe and the draft is not used before it.
+
+| Column | Content |
+|---|---|
+| Fact | The statement as the video will make it, in a full sentence. |
+| Value | The figure with its unit and reference period, where the fact has one. |
+| Source | The identifier of the dataset or document. |
+| Place | The table row, the paragraph, or the page where the fact appears. |
+| Checked by | The role of the person who compared the row with the source. |
+
+1. Give the agent the published versions of the sources (the release
+   table, the report, and the methodology note) and the column table
+   above. Instruct it to write only facts that appear in the files, to
+   give the place of each, and to copy a definition in the words of the
+   methodology.
+2. Ask the agent to mark the status of each figure where the source gives
+   one (provisional, revised, or final), because the narration has to say
+   it.
+3. Start a second run of the agent without the conversation of the first
+   run. Ask it to find each row in the source and to list the rows whose
+   value, period, or place it cannot confirm.
+4. Compare each row with the source: the value, the period, the status,
+   and the place. Write the role of the person who checked in the last
+   column.
+5. Remove the rows whose place cannot be found. Record a recurring error,
+   such as previous values taken as current, in the production guide of
+   recipe 2.3.
+6. Send the sheet to the owner of the source before the narration is
+   drafted.
+
+**Worked example.** From the release table and the methodology note, the
+agent drafted twelve rows. Four of them read as follows.
+
+| Fact | Value | Source | Place | Checked by |
+|---|---|---|---|---|
+| The unemployment rate in the second quarter of 2025 was 6.1 percent, after 6.3 percent in the first quarter. | 6.1; 6.3 | `EX-LFS-2025-Q2` release table | Row `LF_UNEMP_PCT` | Dissemination officer |
+| The second-quarter unemployment rate is provisional. | P | `EX-LFS-2025-Q2` release table | Column `status` | Dissemination officer |
+| Youth unemployment, for people aged 15 to 24, was 16.8 percent, after 17.5 percent. | 16.8; 17.5 | `EX-LFS-2025-Q2` release table | Row `LF_UNEMP_PCT_YOUTH` | Dissemination officer |
+| A person counts as unemployed when without work, having looked for work in the last four weeks, and able to start now. | | Survey methodology, after the ILO resolution | Paragraph 47 of the resolution | Labour statistics unit |
+
+In its second run, the agent flagged one row, which gave the
+participation rate as 60.9 percent for the second quarter. That figure is
+the first-quarter value in the column `previous_value`. In their own
+check, the officer found a second problem that the agent had not flagged:
+a row defined the labour force participation rate with an age limit of 15
+to 64. This limit is not in the organization's methodology, since the
+release table gives the rate for the population aged 15 and over. Once
+the officer had corrected the first row and removed the second, the sheet
+went to the owner with eleven rows.
+
+**What this does not do.** The check compares the rows with the source
+files that the agent read. If the agent left a fact out, it is found only
+when a person reads the source against the outline. Although the second
+run of the agent removes some errors before the person's check, it does
+not replace that check, because both runs use the same model and can make
+the same mistake.
+
+</Recipe>
+
+<Recipe title="2.3 Write the production guide that the agent follows" level="AI-ready" skills="Head of dissemination with the dissemination officer and an AI agent" time="Half a day, after the first video">
+
+**Result:** the organization has a written guide that an AI agent can
+follow to make a video that looks and sounds like the previous ones.
+
+A production guide is the organization's standard for its videos.
+Because the agent reads it at the start of each video, the guide has to
+contain the knowledge that a person on the team has without being told.
+This includes the colours, the order of the scenes, the tone of the
+narration, the voice, and the checks before a handover. It is written
+once, from the first accepted video, and extended after each review. One
+example is the guide of the video tool. It opens with the reference video
+and then describes the files and tools, the process, the scene sequence,
+the visual and narration rules, the voice and music settings, and the
+review checklist. It ends with a history of the decisions that reviews
+produced. From this guide alone, an agent built the second explainer made
+with the tool. Its review found that it matched the reference, and the
+agent's list of gaps in the guide became new rules.
+
+1. After the first accepted video, ask the agent to draft the guide from
+   the files of that video and the notes of its reviews, with the guide
+   of the video tool as the model.
+2. Check that the guide identifies the reference video and its files,
+   because the agent compares its later work with them.
+3. Check the theme: a table of colour tokens with the use of each, the
+   type sizes, and a rule that forbids colours outside the table.
+4. Check that the guide contains the scene sequences of chapters 3 and 4,
+   the narration rules and the voice settings of chapter 5, and the
+   review checklist of chapter 6, with the organization's own examples.
+5. Keep a history table with one row per review finding and the change
+   it produced. After each review, the agent adds the row and the new
+   rule, and a person reads the change.
+
+**Worked example.** The team's agent adapted the guide of the video tool.
+It replaced the colour table with the colours of the organization's
+website, set the kicker on the title scene to "Labour statistics", and
+set the closing scene to show the address of the release page at
+`stats.example`. After the first review, in which a reviewer had found
+an invented count on screen, the agent added a rule with this reason to
+the history. Under the rule, a scene that explains a rate shows the rate
+from the table and no counts that the table does not give.
+
+**What this does not do.** The guide keeps the videos alike, but it does
+not replace the review, and each video is still read on contact sheets
+and watched in full. The agent also does not follow all rules equally well.
+It follows a rule more reliably when the rule has a reason and a
+script checks it.
+
+</Recipe>
+
+<Recipe title="2.4 Brief the agent for a video and review its work at four points" level="AI-ready" skills="Dissemination officer with an AI agent" time="Half an hour for the brief">
+
+**Result:** the agent has a written brief for the video, and it stops at
+four points and hands over its files with the output of the checks.
+
+When an agent is asked for a whole video in one request, it produces one,
+and an error in its fact sheet is then in the narration, on screen, and
+in the voice by the time anyone sees it. Review points in the brief
+prevent this, because each point checks one file before the next file is
+built on it. The four points follow the files of the process: the fact
+sheet with the outline, the narration, the contact sheets of the screen,
+and the recorded video. At each point the agent writes a short handover
+note. This note lists the files, the checks that ran with their output,
+and the points that the agent could not verify, so that the reviewer
+knows where to look first.
+
+| Review point | Files handed over | Read by |
+|---|---|---|
+| 1. Facts and outline | Fact sheet, outline | Owner of the source |
+| 2. Narration | Step script, output of the narration check | Dissemination officer |
+| 3. Screen | Contact sheets of the beats | Dissemination officer |
+| 4. Video | Video, captions, video sheets, loudness report | Reviewer who signs off (chapter 6) |
+
+1. Write the brief: the topic sentence and the kind of video from the
+   topic list, the source files, the production guide, the reference
+   video, and the four review points.
+2. Instruct the agent to take figures only from the fact sheet and to
+   stop at each review point.
+3. Read the handover note at each point before the files. Return the work
+   with the findings, and let the agent continue only when the point is
+   passed.
+4. Keep the brief, the notes, and the findings in the folder of the
+   video, because the agent uses the findings for the history of the
+   guide (recipe 2.3) and the sign-off of chapter 6 refers to them.
+
+**Worked example.** The brief for the release video reads as follows.
+
+```text
+Topic: what the second-quarter 2025 Labour Force Survey release reports,
+  and how its rates are defined.
+Kind: long concept explainer, three to five minutes.
+Sources: release_table.csv (EX-LFS-2025-Q2); labour market report
+  EX-REP-2025-02; methodology of the survey.
+Guide: the production guide in this folder. Reference: the first accepted
+  video named in the guide.
+Figures: only from the fact sheet, after its check.
+Stop and hand over at: (1) fact sheet and outline, (2) step script with
+  the output of the narration check, (3) contact sheets of the stage,
+  (4) recorded video with captions, video sheets, and loudness report.
+Handover note: files, checks run with their output, points not verified.
+```
+
+At the second review point, the agent's note reported that the narration
+check had passed and that it could not verify the pronunciation of the
+organization's name by the voice, so the officer listened to that line
+first.
+
+**What this does not do.** The review points catch errors early, but they
+do not shorten the final review, because a video can be correct in each
+file and still be hard to follow when it is watched. For this reason, the
+reviewer of chapter 6 watches the whole video.
+
+</Recipe>
+
+## Implementation options
+
+- **Choice of agent.** Either a hosted coding agent or a model run on the organization's own servers can do the work, provided it can write files and run commands. With the second option, embargoed figures stay inside the organization.
+- **Fact sheet format.** Both the agent and the check scripts can read a CSV file kept with the files of the video. A spreadsheet or a table in the content system also works when the agent can export it.
+- **Separate runs for drafting and checking.** A check by the agent is more useful in a new run that has not seen the draft being written, as in step 3 of recipe 2.2.
+- **Checks on each change.** With its videos in version control, a team can run the script checks automatically when a step script changes, so that a failing draft does not reach a review point.
+
+## World Bank examples
+
+- Section 3 of the [production guide of the video tool](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md) lists the process for a concept explainer in eight steps, from the study of the source to the handover of the video and its captions. This guide is written for a person or an AI agent who is given a new topic.
+- The guide ends with a history of decisions, in which each rule has the review finding behind it. This is how the short form of the explainer, the music level, and the recording size of 1080p entered the guide.
+- The Proof-Carrying Numbers explainer uses internet use in Kenya and Rwanda from the World Development Indicators as its example, with the values that the notebook of the method returns. In the guide, such recorded values are preferred to values computed again for the video.
+
+## Resources
+
+- [Release table](pathname:///cookbook-files/explainer-videos/release_table.csv): the source of the figure rows of the fact sheet in the running example.
+- [Production guide of the video tool](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md): the setup in section 2, the process in section 3, and the history of decisions in section 11.
+- [Video tool](https://github.com/worldbank/ai4data/tree/main/studio/videos): the commands for recording, review, and publishing, and a template folder for each kind of video.
+
+## Common mistakes
+
+- **A whole video requested in one step.** Errors in the fact sheet then reach the narration, the screen, and the voice before anyone reads them.
+- **A draft used before its check.** Without the check, the agent builds the narration on a row that a person would have removed.
+- **Facts from memory.** A definition that the team or the agent knows without a source can differ from the organization's methodology, as the age limit of 15 to 64 did in the running example.
+- **A previous value taken as the current value.** Because a release table puts the two side by side, an agent or a tired reader takes the wrong column.
+- **A guide without reasons.** When the reason for a rule is missing, the agent applies the rule too widely or drops it.
+
+## Verification
+
+- **Setup check.** The recording of the reference video on the team's workstation has the scenes, the voice, and the length of the published one.
+- **Trace check.** Three facts picked from the narration are found in the fact sheet, and the place given in the sheet leads to the same fact in the source.
+- **Handover check.** Each of the four review points of the last video has a note with the output of the checks and the findings of the reviewer.
+- **Guide check.** A second video made by the agent from the guide alone matches the reference video in theme and sequence.
+
+## Checklist
+
+<Checklist id="explainer-videos-process" items={[
+  'Rules on material given to the agent\'s service checked',
+  'Video tool installed and the reference video recorded',
+  'Fact sheet drafted by the agent from published sources',
+  'Each row compared with the source by a person',
+  'Fact sheet and outline read by the owner of the source',
+  'Production guide written with a history of decisions',
+  'Brief with four review points given to the agent',
+  'Handover notes and findings kept with the files of the video',
+]} />
