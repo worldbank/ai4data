@@ -59,7 +59,8 @@ browser, the voice, the music and the subtitles.
 
 The recording takes about as long as the video and ends with the path of
 `out/how-search-ranks-passages.mp4`, which is about 87 seconds long.
-`video.py levels` reports the music about 24 dB under the voice. The flag
+`video.py levels` reports the music 24 to 25 dB under the voice, which is
+the level of section 7 of the guide. The flag
 `--trial` leaves the record of the piece unchanged. Playing the MP4 gives
 the look and the sound that a new short is compared with. The reference
 for a long explainer is `pieces/pcn-explainer/`.
@@ -87,7 +88,7 @@ python3 video.py steps land-tenure
 
 | File | Content |
 |---|---|
-| `piece.json` | The record: kind, status and source |
+| `piece.json` | The record: kind, status and source. `video.py record` adds the date and the length of the recording |
 | `outline.md` | The outline, to be filled and sent to the author |
 | `script.json` | The step script: one step per beat, with the narration line in `say` |
 | `stage.html` | The stage: one `<section>` per scene |
@@ -109,12 +110,12 @@ handover.
 |---|---|---|
 | 1. Source and fact sheet | Read the source. Write it into `"source"` of `piece.json`. Write `facts.csv` with one row per fact that the video shows or says | `piece.json` has the source and `facts.csv` exists |
 | 2. Outline | Fill `outline.md`: audience, idea, worked example with real values, one row per scene. Send it to the author | The last line reads "Author: confirmed, DATE" or "Author: not available, DATE" |
-| 3. Narration | Write the `say` lines in `script.json`, one step per beat (guide, section 6) | No template text is left, and a short has 150 to 230 words |
+| 3. Narration | Write the `say` lines in `script.json`, one step per beat (guide, section 6). Run `video.py timing <name>` | No template text is left, a short has 150 to 230 words, and the expected length is within the range of the kind |
 | 4. Stage | Build the scenes in `stage.html` (guide, sections 4 and 5) | No template text is left |
-| 5. Checks and stage review | Run the style check, the facts check and `video.py check <name>`. Run `video.py review <name> --full` and read the sheets | The checks report no error, and the sheets show no overlap, no wrapped identifier and no empty area |
+| 5. Checks and stage review | Run the style check, the facts check and `video.py check <name>`. Run `video.py timing <name>`, then `video.py review <name> --full`, and read the sheets | The checks report no error, and the sheets show no overlap, no wrapped identifier, no empty area and no unfinished animation |
 | 6. Recording | `video.py record <name>` | `out/<name>.mp4` exists, and the subtitle line reports no cue over a limit |
-| 7. Video review | `video.py review <name> --recording` and `video.py levels <name>` | Each animation has finished by the end of its line; length and music level are within the ranges of the guide |
-| 8. Handover | Set the status to `recorded`, fill the first row of `rounds.md`, run `video.py list --write`, send the MP4 and the VTT with a note | The author has the files |
+| 7. Video review | `video.py review <name> --recording` and `video.py levels <name>` | Each animation has finished in the frame at the end of its line; length and music level are within the ranges of the guide |
+| 8. Handover | Set the status to `recorded`, fill the first row of `rounds.md`, run `video.py list --write`, send the MP4 and the VTT with a note | `video.py steps` shows the step as done, and the author has the files |
 | Rounds and acceptance | Handle each round of feedback as `PROCESS.md` describes | The author has accepted the piece |
 
 The notes below add what a first piece needs for each step.
@@ -142,6 +143,15 @@ python3 studio/shared/style/check_style.py studio/videos/pieces/land-tenure
 python3 studio/shared/facts/check_facts.py studio/videos/pieces/land-tenure/facts.csv
 ```
 
+`video.py timing land-tenure` reads the lines with the voice, which takes
+about 20 seconds for a short. It prints the second at which each step
+starts, the time that the step stays on screen, the expected length of the
+video and the subtitle report. A narration outside the range of its kind is
+changed at this point, before the stage is built. The recorder divides each
+sentence into subtitle cues of two lines; a sentence under 60 characters
+stays in one cue, and a longer sentence is divided at a comma where it has
+one (guide, section 6).
+
 **Stage.** The template has the title card, one scene and the end screen.
 A new scene is a `<section>` with the next id and an entry in `HOOKS` for
 its animated beats. The functions for motion are in `kit/stage.js`, and
@@ -152,19 +162,31 @@ scene of a recorded piece with a similar picture is the fastest start;
 **Stage review.** `video.py review <name> --full` writes the sheets
 `out/<name>/review-stage-N.png` with all beats, saves each beat at
 1280x720 in `out/<name>/stage/`, and prints the elements that overlap or
-cross the edge of the frame. Changes to the stage are cheap at this point,
-because no recording exists yet.
+cross the edge of the frame. Each beat stays on screen for the time of its
+narration line, so the review takes about as long as the video, and the
+frame of a beat is the picture at the end of its line. An animation that
+is unfinished in the frame gets a shorter run, or the step gets a `min`.
+While the stage is built, `--wait 3` gives a fast pass on the layout. Changes
+to the stage are cheap at this point, because no recording exists yet.
 
 **Recording and video review.** `video.py record <name>` writes
-`out/<name>.mp4` and `out/<name>.vtt`. The sheets of
-`video.py review <name> --recording` show the frame at the end of each
-narration line, with the title card and the end screen.
+`out/<name>.mp4` and `out/<name>.vtt`, and prints the seconds of each
+narration line. The sheets of `video.py review <name> --recording` have
+one frame per subtitle cue, with the title card and the end screen. The
+label under a frame gives the second of the video, the step, and whether
+the frame is at the end of the narration line.
 `video.py review <name> --at 12.5 13.0` saves single frames, for a value
-or a card in the middle of a movement.
+or a card in the middle of a movement, and for a number that counts up
+beside a bar.
 
-**Handover.** The note to the author gives the length, the music level,
-the subtitle line of the recorder, and the open points of the checklist in
-section 8 of the guide. It also says whether the outline was confirmed.
+**Handover.** The first row of `rounds.md` gets the length, the music
+level and the subtitle line of the recorder in its second column, and the
+open points of the checklist in its third. The note to the author gives the
+same values and the open points of the checklist in section 8 of the guide.
+It also says whether the outline was confirmed, and whether a person has
+listened to the narration and watched the video at full speed. A
+stand-alone short has no series plan, so `video.py series` is not part of
+its checks.
 Files in `out/` are not committed. The piece folder and the list of pieces
 (`pieces/README.md`) are committed together.
 
@@ -188,9 +210,16 @@ An agent works with these points:
 - `video.py check` for all pieces and `video.py record` take longer than a
   short foreground command. They run as background tasks with their output
   in a log file, and the agent waits for the end.
+- `video.py review <name> --full` without `--wait` takes about as long as
+  the video and runs as a background task too. `video.py timing <name>`
+  takes about 20 seconds for a short.
 - The review sheets are PNG files. The agent opens each sheet as an image
   and reads it against the checklist; the layout notes of `--full` do not
   replace this reading.
+- An agent cannot hear the narration and does not see the video at its
+  pace. The handover note lists these two checks as open, so that a person
+  listens for the pronunciation of names and numbers and watches the video
+  once with the subtitles on.
 - The work stops once, after the outline. When no person can answer during
   the session, the agent writes "Author: not available, DATE" as the last
   line of `outline.md`, continues, and reports this at the handover.
@@ -208,4 +237,7 @@ An agent works with these points:
 | The recorder prints that it held a pause | The voice reads the line faster than 20 characters per second, and the subtitles need the time | No action is needed. A shorter line removes the longer pause |
 | A moving value passes its target in the recording but not in the stage review | The target was measured with `getClientRects()`, which the recorder does not correct for its zoom | Measure with `rectOf()` or `getBoundingClientRect()` (guide, section 7) |
 | `video.py steps` shows the recording as open after a change | The script or the stage changed after the recording | Run the checks and record again |
+| `video.py timing` gives an expected length outside the range of the kind | The narration has too many or too few words for the kind, or a `min` keeps steps longer than their lines | Change the narration, or the `min` that the notes of the command list |
+| A frame of the stage review shows an unfinished animation | The animation runs longer than the narration line of its beat | Shorten the animation, or give the step a `min` (guide, section 7) |
+| `video.py steps` shows the handover as open with the status `recorded` | The row of the first recording in `rounds.md` is empty, or the list of pieces was not written again | Fill the row, and run `video.py list --write` |
 | `git status` shows `pieces/README.md` as changed after `video.py list --write` | The list of pieces is a tracked file written from the records | Commit it with the piece |

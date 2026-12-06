@@ -38,12 +38,12 @@ prints the steps that are done with the commands of the next one, and
 |---|---|---|
 | 1. Study the source | `source` in `piece.json`, and the fact sheet `pieces/<name>/facts.csv`: one row per fact with its place in the source | Values come from recorded outputs of the source. A claim about a library is compared with its code |
 | 2. Outline | `pieces/<name>/outline.md`: the audience, the idea, the worked example, and the scenes in the sequence of section 4 | The author reads the outline, and its last line has the answer (see below) |
-| 3. Narration | `pieces/<name>/script.json` | The narration is read as a whole. `check_style.py` runs on the step script and on the stage. `video.py series` runs for a short in a series |
+| 3. Narration | `pieces/<name>/script.json` | The narration is read as a whole. `check_style.py` runs on the step script and on the stage. `video.py timing <name>` gives an expected length within the range of the form. `video.py series` runs for a short in a series |
 | 4. Stage | `pieces/<name>/stage.html` | `video.py check <name>` reports the piece as ready, with no template text left |
-| 5. Stage review | `out/<name>/review-stage-N.png`, and the beats at full size in `out/<name>/stage/` | The agent reads each sheet and each layout note of `video.py review <name> --full`. The command prints no page errors |
+| 5. Stage review | `out/<name>/review-stage-N.png`, and the beats at full size in `out/<name>/stage/` | The agent reads each sheet and each layout note of `video.py review <name> --full`, run without `--wait`, so that each frame is the picture at the end of its narration line. Each animation has finished in its frame. The command prints no page errors |
 | 6. Recording | `out/<name>.mp4`, `out/<name>.vtt` | The subtitle line of `video.py record` reports no cue over a limit |
-| 7. Video review | `out/<name>/review-video-N.png` | Each animation has finished by the end of its line. The title card and the end screen are read. A motion to a computed position is looked at with `video.py review <name> --at <seconds>`. The length is within the range of the form. `video.py levels` reports the music level |
-| 8. Handover | MP4, VTT, and a note. The status `recorded` in `piece.json`, the first row of `rounds.md`, and the list of pieces written again | The checklist of section 8 |
+| 7. Video review | `out/<name>/review-video-N.png`, with the second and the step under each frame | Each animation has finished in the frame at the end of its line. The title card and the end screen are read. A motion to a computed position, and a number that counts beside a bar, are looked at with `video.py review <name> --at <seconds>`. The length is within the range of the form. `video.py levels` reports the music level |
+| 8. Handover | MP4, VTT, and a note. The status `recorded` in `piece.json`, the first row of `rounds.md` (length, music level and subtitle line; open points of the checklist), and the list of pieces written again | The checklist of section 8. The note says whether a person has listened to the narration and watched the video at full speed |
 
 For the videos listed below, the agent ran the first pass without a stop and
 the author saw the recording first. Three videos were then rebuilt: a method
@@ -122,7 +122,8 @@ Some checks run again in each round, whatever the class of the feedback:
   changed;
 - `video.py review <name>` for the scenes that changed, and the same
   command with `--recording` for the whole recording;
-- the length against the range of the form, and `video.py series` for a
+- `video.py timing <name>` after a change of the narration, for the
+  length against the range of the form, and `video.py series` for a
   short in a series;
 - the subtitles, because a changed line moves the cues after it;
 - each changed figure against its source.

@@ -46,6 +46,7 @@ import wave
 from pathlib import Path
 
 import captions
+import narration
 import pieces
 import settings as recording
 from playwright.sync_api import Error as PlaywrightError
@@ -55,7 +56,7 @@ from paths import HOME, OUT, TOOL
 from serve import page_url, serving
 WIDTH, HEIGHT = 1280, 720
 ZOOM = 1.5  # stages are recorded at 1920x1080
-RATE = 24000
+RATE = narration.RATE
 
 # Zooms a stage and keeps its geometry in layout pixels: with CSS zoom, Chromium
 # reports element boxes in zoomed pixels, while the stages position elements and
@@ -82,31 +83,6 @@ ZOOM_JS = """z => {
 }"""
 
 OVERLAY_JS = (TOOL / "overlay.js").read_text()
-
-
-_kokoro = None
-
-
-def synthesise(text, voice, path, speed=1.0):
-    """Writes the narration for one step as 16-bit mono at RATE; returns its length in seconds."""
-    global _kokoro
-    if (HOME / "voices" / f"{voice}.onnx").exists():
-        raw = path.with_suffix(".piper.wav")
-        subprocess.run(
-            [str(HOME / ".venv/bin/piper"), "-m", str(HOME / "voices" / f"{voice}.onnx"),
-             "--length-scale", f"{1.05 / speed:.3f}", "-f", str(raw)],
-            input=text.encode(), check=True, capture_output=True)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-ar", str(RATE), "-ac", "1", str(path)], check=True)
-    else:
-        import soundfile
-        from kokoro_onnx import Kokoro
-        if _kokoro is None:
-            _kokoro = Kokoro(str(HOME / "voices/kokoro/kokoro-v1.0.onnx"), str(HOME / "voices/kokoro/voices-v1.0.bin"))
-        audio, sr = _kokoro.create(text, voice=voice, speed=speed, lang="en-us")
-        assert sr == RATE
-        soundfile.write(str(path), audio, sr, subtype="PCM_16")
-    with wave.open(str(path)) as w:
-        return w.getnframes() / w.getframerate()
 
 
 def wait(page, seconds):
@@ -203,17 +179,8 @@ def main(argv=None):
     # Narration first: its length sets the time each step stays on screen.
     # A line that the voice reads faster than the subtitle limit is held longer
     # after it, so that its cues stay on screen long enough to be read.
-    for i, step in enumerate(spec["steps"]):
-        step["audio"], step["length"] = None, 0.0
-        step["hold"] = step.get("pause", 0.6)
-        if step.get("say"):
-            step["audio"] = work / f"step{i:02d}.wav"
-            step["length"] = synthesise(step.get("speak", step["say"]), used["voice"], step["audio"], used["speed"])
-            step["hold"] = captions.hold(step["say"], step["length"], step["hold"])
-            if step["hold"] > step.get("pause", 0.6) + 0.005:
-                print(f"step {i}: pause {step.get('pause', 0.6):.2f} s held for {step['hold']:.2f} s, "
-                      f"so that the subtitles stay under {captions.SPEED:.0f} characters per second")
-
+    for note in narration.prepare(spec, used, work):
+        print(note)
     stage = all(step["do"] in ("goto", "eval") for step in spec["steps"])
     frames = work / "frames"
     if stage:
@@ -254,8 +221,7 @@ def main(argv=None):
         for step in spec["steps"]:
             def narrate(step=step):
                 step["at"] = time.time() - start
-                # "min" holds a step for a set time, for example to match an animation.
-                wait(page, max(step["length"] + step["hold"], step.get("min", 0)))
+                wait(page, step["stay"])
             run_step(page, step, narrate, lambda url: page_url(base, piece, url), ZOOM if stage else 1.0)
         end = time.time() - start
         if stage:
@@ -324,17 +290,22 @@ def main(argv=None):
         for f in frames.glob("*.jpg"):
             f.unlink()
 
-    cues = []
     for step in spec["steps"]:
-        if step.get("say"):
-            a = step["at"] - trim
-            cues += captions.cues(a, a + step["length"] + step["hold"], step["say"])
+        step["at"] -= trim
+    cues = narration.cues(spec, "at")
     (OUT / f"{name}.vtt").write_text(captions.vtt(cues))
+    # The times of the narration lines, for `video.py review <piece> --at` and for the labels of the review sheets.
+    lines = [{"step": i, "start": round(s["at"], 2), "voice": round(s["at"] + s["length"], 2),
+              "end": round(s["at"] + s["length"] + s["hold"], 2)}
+             for i, s in enumerate(spec["steps"]) if s.get("say")]
+    print("narration lines (step: start of the voice, end of the voice, end of the pause, in seconds of the video):")
+    for row in lines:
+        print(f"  step {row['step']:>2}: {row['start']:>6.1f}  {row['voice']:>6.1f}  {row['end']:>6.1f}")
     print("subtitles:", *captions.report(cues), sep="\n  ")
     # "inputs" lets video.py steps tell whether the script or the stage changed after the recording.
     recorded = {"date": datetime.date.today().isoformat(), "seconds": round(end - trim), "trial": args.trial,
-                "inputs": piece.digest()}
-    (work / "recording.json").write_text(json.dumps(recorded, indent=2) + "\n")
+                "inputs": piece.digest(), "lines": lines}
+    (work / "recording.json").write_text(json.dumps(recorded) + "\n")
     if not args.trial:
         pieces.update(piece, recorded={"date": recorded["date"], "seconds": recorded["seconds"]})
     print(f"{out} ({end - trim:.1f} s)")

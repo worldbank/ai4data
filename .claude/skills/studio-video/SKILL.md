@@ -47,8 +47,11 @@ sources and status. The reference piece is `pieces/pcn-explainer/`
    author has answered, then change its last line to "Author: confirmed,
    DATE". When no person can answer during the session, write "Author: not
    available, DATE", continue, and say so in the report of step 7.
-4. Write the narration in `pieces/<name>/script.json` and build the stage
-   in `pieces/<name>/stage.html`.
+4. Write the narration in `pieces/<name>/script.json`, and run
+   `.venv/bin/python video.py timing <name>`, which reads the lines with
+   the voice and prints the time of each step and the expected length.
+   Change the narration until the length is within the range of the kind,
+   then build the stage in `pieces/<name>/stage.html`.
 5. Run the checks before recording. The first two run from the root of the
    repository:
 
@@ -67,15 +70,23 @@ sources and status. The reference piece is `pieces/pcn-explainer/`
    .venv/bin/python video.py levels <name>
    ```
 
-   Look at the review sheets and read the layout notes of `--full`. A
-   recording takes about as long as the video, so wait for it as a
-   background task. It prints one line on the subtitles, which has to
-   report no cue over a limit. `video.py review <name> --at <seconds>`
-   gives one frame of the recording, for a value or a card in motion.
-7. Report the length, the music level and the open points of the review
-   checklist to the author. Set the status in `piece.json` and run
-   `.venv/bin/python video.py list --write`, which writes the list of
-   pieces again.
+   Look at the review sheets and read the layout notes of `--full`. The
+   stage review keeps each beat for the time of its narration line, so
+   its frame of a beat is the picture at the end of the line, and each
+   animation has to be finished in it (`--wait 3` gives a fast pass on
+   the layout while the stage is built). The stage review and the
+   recording take about as long as the video, so wait for them as
+   background tasks. The recording prints the seconds of each narration
+   line and one line on the subtitles, which has to report no cue over a
+   limit. The sheets of the recording have the second and the step under
+   each frame. `video.py review <name> --at <seconds>` gives one frame
+   of the recording, for a value or a card in motion.
+7. Set the status in `piece.json`, fill the row of the first recording
+   in `rounds.md`, and run `.venv/bin/python video.py list --write`,
+   which writes the list of pieces again. Report the length, the music
+   level and the open points of the review checklist to the author. Say
+   in the report that no person has listened to the narration or watched
+   the video at full speed, because these two checks need a person.
 
 ## After feedback
 

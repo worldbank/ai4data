@@ -6,6 +6,7 @@
     steps       show the steps of the process for a piece, and the next one
     list        list the pieces; --write writes the list of each pieces folder
     check       check the environment and play each piece without narration
+    timing      read the narration and print the time of each step and the expected length
     review      contact sheets of the stage; --recording for the finished video
     record      record a piece: narration, browser recording, music, subtitles
     levels      measure the music against the voice in a recording
@@ -31,7 +32,7 @@ from pathlib import Path
 
 PLAIN = ("new", "steps", "list", "series")
 
-COMMANDS = {"new": "newpiece", "steps": "steps", "list": "listing", "check": "check", "review": "review", "record": "record",
+COMMANDS = {"new": "newpiece", "steps": "steps", "list": "listing", "check": "check", "timing": "narration", "review": "review", "record": "record",
             "levels": "levels", "series": "series", "thumbnail": "thumbnail", "publish": "publish",
             "settings": "settings", "authorize": "authorize"}
 
@@ -58,6 +59,8 @@ def main():
     if sys.argv[1] not in COMMANDS:
         sys.exit(f"unknown command \"{sys.argv[1]}\" (commands: {', '.join(COMMANDS)})")
     home = Path(__file__).resolve().parent
+    # A line of output is written when it is printed, also into a log file or a pipe.
+    sys.stdout.reconfigure(line_buffering=True)
     if sys.argv[1] not in PLAIN:
         media(home)
     sys.path.insert(0, str(home / "tool"))

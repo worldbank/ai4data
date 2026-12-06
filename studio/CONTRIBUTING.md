@@ -62,7 +62,7 @@ needs no data from outside git. The commands run from `studio/videos/`:
 
 The `--trial` flag leaves the record of the piece unchanged. With the
 standard settings the recording is about 87 seconds long and
-`video.py levels` reports the music about 24 dB under the voice in speech. The
+`video.py levels` reports the music 24 to 25 dB under the voice in speech. The
 pull request gives both numbers before and after the change. A change that
 is meant to alter the picture also attaches the review sheets of the
 scenes that changed.

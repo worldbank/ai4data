@@ -2,13 +2,18 @@
 
 record.py calls cues() to write the subtitle file of a video. Each narration
 line is divided at sentence ends and between words into cues of at most two
-lines of 37 characters, the limits of the BBC Subtitle Guidelines that the
-explainer videos cookbook checks with check_captions.py. The time of the
-narration line, with the pause after it, is shared between its cues by
-character count, so the cues of a line have one reading speed. record.py
-calls hold() before it records: a line that the voice reads faster than 20
-characters per second gets a longer pause, and the recorder prints the
-change. problems() checks a list of cues against the three limits.
+lines of 37 characters, the limits that the explainer videos cookbook checks
+with check_captions.py. A sentence that needs more than one cue is divided
+into cues of similar length, and a cue of two lines into lines of similar
+length. A division after a comma is preferred, and a division after a word
+that belongs to the next one (an article, a preposition, a conjunction) is
+avoided. The time of the narration line, with the pause after it, is shared
+between its cues by character count, so the cues of a line have one reading
+speed. narration.py calls hold() before a recording: a line that the voice
+reads faster than 20 characters per second gets a longer pause, and the
+recorder prints the change. problems() checks a list of cues against the
+three limits, and uneven() lists the cues that a reader would find badly
+divided.
 
 Run as a script, it rewraps a subtitle file that record.py wrote before this
 division existed, with one cue per narration line ending when the voice stops:
@@ -22,6 +27,7 @@ With one file, the script checks its cues and prints those over a limit:
 
 Standard library only.
 """
+import math
 import re
 import sys
 from pathlib import Path
@@ -29,7 +35,11 @@ from pathlib import Path
 WIDTH, HEIGHT = 37, 2
 SPEED = 20.0  # characters per second, the reading speed limit of the guidelines
 TARGET = 19.5  # hold() aims under the limit, because cue times are rounded to milliseconds
-HOLD = 0.6  # the default pause of record.py after each narration line
+HOLD = 0.6  # the pause after a narration line whose step has no "pause"
+SHORT = 20  # characters; a sentence under this length shares its cues with the sentence before it
+# A line that ends on one of these words separates it from the word that it belongs to.
+LEADING = frozenset("""a an the of to in on at by for with from into over under between and or but nor as than
+    that which who whose is are was were be been its their this these those each every no not""".split())
 TIMING = re.compile(r"^((?:\d+:)?\d{2}:\d{2}\.\d{3})\s+-->\s+((?:\d+:)?\d{2}:\d{2}\.\d{3})")
 
 
@@ -55,28 +65,74 @@ def wrap(text, width=WIDTH):
     return lines
 
 
+def after(word):
+    """The cost of a division after this word; under zero where a division reads well."""
+    if word[-1] in ".!?":
+        return -12
+    if word[-1] in ",;:":
+        return -8
+    bare = word.lower().strip("\"'()")
+    if bare in LEADING:
+        return 10
+    if bare[:1].isdigit():
+        return 4  # a number stays with its unit
+    return 0
+
+
+def two_lines(words, width=WIDTH):
+    """The lines of one cue and their cost, or None when the words need more than two lines."""
+    text = " ".join(words)
+    if len(text) <= width:
+        return [text], 0.0
+    best = None
+    for k in range(1, len(words)):
+        a, b = " ".join(words[:k]), " ".join(words[k:])
+        if len(a) <= width and len(b) <= width:
+            cost = abs(len(a) - len(b)) / 2 + after(words[k - 1])
+            if best is None or cost < best[1]:
+                best = ([a, b], cost)
+    return best
+
+
 def split_sentence(sentence, width=WIDTH, height=HEIGHT):
-    """Fill lines word by word; a last cue of one short line shares words with the cue before it."""
+    """The cues of one sentence: as few as hold it, of similar length, each with lines of similar length."""
+    words = sentence.split()
+    total = len(" ".join(words))
+    for count in range(max(1, math.ceil(total / (width * height))), len(words) + 1):
+        target = total / count
+        # best[c][j]: the lowest cost of dividing the first j words into c cues, with the cues.
+        best = [{0: (0.0, [])}] + [{} for _ in range(count)]
+        for c in range(1, count + 1):
+            for j in range(c, len(words) + 1):
+                for i in best[c - 1]:
+                    laid = two_lines(words[i:j], width) if i < j else None
+                    if laid is None:
+                        continue
+                    cost = best[c - 1][i][0] + laid[1] + abs(len(" ".join(words[i:j])) - target)
+                    if j < len(words):
+                        cost += after(words[j - 1])
+                    if j not in best[c] or cost < best[c][j][0]:
+                        best[c][j] = (cost, best[c - 1][i][1] + [laid[0]])
+        if len(words) in best[count]:
+            return best[count][len(words)][1]
+    # A word longer than a line: the lines are filled word by word.
     lines = wrap(sentence, width)
-    chunks = [lines[i:i + height] for i in range(0, len(lines), height)]
-    if len(chunks) > 1 and len(chunks[-1]) == 1 and len(chunks[-1][0]) < width / 2:
-        words = " ".join(chunks[-2] + chunks[-1]).split()
-        half = len(" ".join(words)) / 2
-        used = 0
-        for cut, word in enumerate(words, 1):
-            used += len(word) + 1
-            if used >= half:
-                break
-        first, second = wrap(" ".join(words[:cut]), width), wrap(" ".join(words[cut:]), width)
-        if len(first) <= height and len(second) <= height and second:
-            chunks[-2:] = [first, second]
-    return chunks
+    return [lines[i:i + height] for i in range(0, len(lines), height)]
 
 
 def chunks_of(text):
-    chunks = []
+    sentences = []
     for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
-        chunks += split_sentence(sentence)
+        if sentences and len(sentence) < SHORT:
+            sentences[-1] += " " + sentence
+        elif len(sentences) == 1 and len(sentences[0]) < SHORT:
+            sentences[0] += " " + sentence
+        else:
+            sentences.append(sentence)
+    chunks = []
+    for sentence in sentences:
+        if sentence:
+            chunks += split_sentence(sentence)
     return chunks
 
 
@@ -125,6 +181,19 @@ def problems(items):
                 found.append(f"{where}: a line of {len(line)} characters (limit {WIDTH})")
         if speed(item) > SPEED:
             found.append(f"{where}: {speed(item):.1f} characters per second (limit {SPEED:.0f})")
+    return found
+
+
+def uneven(items):
+    """The cues that keep the limits and still read badly: a line of one word beside a longer line, or a line that ends on a leading word."""
+    found = []
+    for a, _, lines in items:
+        where = f"cue at {stamp(a)}"
+        text = " / ".join(lines)
+        if len(lines) == 2 and min(len(line.split()) for line in lines) == 1 and abs(len(lines[0]) - len(lines[1])) > WIDTH / 2:
+            found.append(f"{where}: a line of one word ({text})")
+        elif any(line.split()[-1].lower().strip("\"'()") in LEADING for line in lines[:-1]):
+            found.append(f"{where}: a line ends on a word that belongs to the next line ({text})")
     return found
 
 

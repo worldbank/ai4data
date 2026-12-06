@@ -9,7 +9,10 @@ steps are the eight of README.md, section 3, followed by the review rounds
 of PROCESS.md. The command runs no check and changes no file. A step counts
 as done from its files. A review of the stage and a recording count while
 the script and the stage are the files that they were made from, and a
-review of the recording counts when its sheets are newer than the MP4.
+review of the recording counts when its sheets are newer than the MP4 and
+the recording is current. The handover counts when the status is past
+"draft", the row of the first recording in rounds.md is filled, and the
+list of pieces has the piece as it is now.
 
 QUICKSTART.md goes through the same steps for a first video.
 
@@ -22,6 +25,7 @@ import json
 import captions
 import listing
 import pieces
+import settings as recording
 from paths import OUT, REPO, shown
 
 SECONDS = {"explainer": (180, 300), "short": (60, 90)}
@@ -134,7 +138,8 @@ def steps(piece):
     low, high = WORDS.get(meta.get("kind"), (0, 10 ** 6))
     todo = [f"Write the narration in {shown(piece.script)}, one step per beat (README.md, section 6),",
             "and read it through as a whole. Then, from the root of the repository:",
-            f"  {style}"]
+            f"  {style}",
+            f"`{PY} timing {name}` reads the lines with the voice and prints the expected length."]
     if piece.series:
         todo.append(f"`{PY} series {piece.series}` compares the short with the plan of its series.")
     if marks:
@@ -162,6 +167,7 @@ def steps(piece):
     if sheet.exists():
         checks.append(f"                                 {facts}")
     checks.append(f"From studio/videos:              {PY} check {name}")
+    checks.append(f"                                 {PY} timing {name}")
     if not stages:
         out.append(("Stage review", "none", "a site walkthrough has no stage; its checks run before the recording", []))
     elif sheets and not changed(piece, read(work / "review-stage.json"), newest(sheets)):
@@ -172,15 +178,20 @@ def steps(piece):
         detail = "the script or the stage changed after the review sheets were made" if sheets else "no review sheets of the stage"
         out.append(("Stage review", "open", detail, checks + [
             f"                                 {PY} review {name} --full",
+            "The timing gives the expected length and the time of each step. The review takes about as",
+            "long as the video, because each step stays for the time of its narration line; its frame",
+            "is the picture at the end of the line, so an animation has to be finished in it.",
             f"Read each sheet (out/{name}/review-stage-N.png), the frames at full size (out/{name}/stage/)",
             "and the notes on the layout: overlaps, wrapped identifiers, empty areas and text that",
             "crosses other text are corrected before the recording."]))
 
     # 6. Recording
+    stale = False
     record = ([] if stages else checks) + [
         f"{PY} record {name}",
         "The recording takes about as long as the video. The command prints the pauses that it",
-        "extended for the subtitles and one line on the subtitle cues (README.md, section 7)."]
+        "extended for the subtitles, the seconds of each narration line, and one line on the",
+        "subtitle cues (README.md, section 7)."]
     if mp4.exists():
         rec = read(work / "recording.json")
         detail = f"out/{name}.mp4" + (f", {listing.clock(rec['seconds'])}, {rec['date']}" if rec else "")
@@ -193,6 +204,7 @@ def steps(piece):
         if vtt.exists():
             detail += "; subtitles: " + captions.report(captions.read(vtt))[0]
         if changed(piece, rec, mp4.stat().st_mtime):
+            stale = True
             out.append(("Recording", "open", detail + "; the script or the stage changed after it", record))
         else:
             out.append(("Recording", "done", detail, []))
@@ -206,7 +218,10 @@ def steps(piece):
     # 7. Video review
     sheets = sorted(work.glob("review-video-*.png"))
     level = meta.get("recorded", {}).get("music_db")
-    if mp4.exists() and sheets and newest(sheets) >= mp4.stat().st_mtime:
+    if stale:
+        out.append(("Video review", "open", "the recording is older than the script or the stage; it is reviewed after the new recording",
+                    [f"{PY} review {name} --recording", f"{PY} levels {name}"]))
+    elif mp4.exists() and sheets and newest(sheets) >= mp4.stat().st_mtime:
         detail = f"{len(sheets)} review sheet(s) of the recording"
         detail += f"; music {level} dB under the voice" if level is not None else f"; `{PY} levels {name}` reports the music level"
         out.append(("Video review", "done", detail, []))
@@ -217,15 +232,36 @@ def steps(piece):
     else:
         out.append(("Video review", "open", "no review sheets of the last recording",
                     [f"{PY} review {name} --recording", f"{PY} levels {name}",
-                     "Read the sheets against the checklist of README.md, section 8. A frame in the middle of a",
-                     f"movement comes from `{PY} review {name} --at SECONDS`."]))
+                     "The sheets have one frame per subtitle cue, with the second of the video and the step under",
+                     "each frame. Read them against the checklist of README.md, section 8. A frame in the middle",
+                     f"of a movement comes from `{PY} review {name} --at SECONDS`; the recorder printed the",
+                     "seconds of each narration line. A person listens to the narration once and watches the",
+                     "video at full speed, and the handover note says so when no person has done it."]))
 
     # 8. Handover
+    rounds = folder / "rounds.md"
+    first = rounds.exists() and any(
+        [c.strip() for c in line.strip().strip("|").split("|")] == ["First recording", "", ""]
+        for line in rounds.read_text(encoding="utf-8").splitlines())
+    root = next((r for r in recording.folders()["pieces"] if r in folder.parents), None)
+    listed = root is None or ((root / "README.md").exists() and (root / "README.md").read_text(encoding="utf-8")
+                              == listing.markdown(root, [p for p in pieces.find_all() if root in p.folder.parents]))
+    send = "Send the author the MP4, the VTT, the length, the music level and the open points of the checklist."
     if status == "draft":
         out.append(("Handover", "open", "the status in piece.json is \"draft\"",
-                    [f"Set \"status\" to \"recorded\" in {shown(piece.record)} and fill the row of the first recording",
-                     f"in rounds.md. Then run `{PY} list --write`, which writes the list of pieces again.",
-                     "Send the author the MP4, the VTT, the length, the music level and the open points of the checklist."]))
+                    [f"Set \"status\" to \"recorded\" in {shown(piece.record)}. Fill the row of the first recording in",
+                     "rounds.md: the length, the music level and the subtitle line under \"Feedback or finding\", and",
+                     f"the open points of the checklist under \"Change\". Then run `{PY} list --write`, which writes",
+                     "the list of pieces again.", send,
+                     "The note also says which checks no person has made yet: listening to the narration, and",
+                     "watching the video at full speed."]))
+    elif first:
+        out.append(("Handover", "open", "rounds.md has an empty row for the first recording",
+                    ["Fill the row of the first recording in rounds.md: the length, the music level and the subtitle",
+                     "line under \"Feedback or finding\", and the open points of the checklist under \"Change\".", send]))
+    elif not listed:
+        out.append(("Handover", "open", f"{shown(root / 'README.md')} differs from the pieces",
+                    [f"{PY} list --write", send]))
     else:
         out.append(("Handover", "done", f"status \"{status}\"", []))
 
