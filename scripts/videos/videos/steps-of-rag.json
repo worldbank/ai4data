@@ -1,0 +1,134 @@
+{
+  "title": "The steps of retrieval-augmented generation",
+  "series": "ai-applications",
+  "next": "answering-from-a-document-collection",
+  "steps": [
+    {
+      "do": "goto",
+      "url": "stages/steps-of-rag.html",
+      "pause": 0.1
+    },
+    {
+      "do": "eval",
+      "js": "go(1,0)",
+      "min": 3.0,
+      "pause": 0.2
+    },
+    {
+      "do": "eval",
+      "js": "go(2,1)",
+      "settle": 0.8,
+      "pause": 0.35,
+      "say": "An application can answer questions from a document collection, here 13 World Bank economic updates on Kenya and Uganda.",
+      "speak": "An application can answer questions from a document collection, here thirteen World Bank economic updates on Kenya and Uganda."
+    },
+    {
+      "do": "eval",
+      "js": "go(2,2)",
+      "min": 3.0,
+      "pause": 0.35
+    },
+    {
+      "do": "eval",
+      "js": "go(3,1)",
+      "settle": 0.8,
+      "pause": 0.35,
+      "say": "Retrieval-augmented generation, or RAG, first prepares the collection, once.",
+      "speak": "Retrieval-augmented generation, or rag, first prepares the collection, once."
+    },
+    {
+      "do": "eval",
+      "js": "go(3,2)",
+      "min": 3.0,
+      "pause": 0.35,
+      "say": "A PDF records where text sits on the page, so the application first restores the reading order of columns and tables."
+    },
+    {
+      "do": "eval",
+      "js": "go(3,3)",
+      "min": 4.6,
+      "pause": 0.35,
+      "say": "It divides the text into short passages, each with its report, date and page, so the search can point to the paragraph that holds the answer."
+    },
+    {
+      "do": "eval",
+      "js": "go(3,4)",
+      "min": 2.4,
+      "pause": 0.35,
+      "say": "An embedding model turns each passage into a vector for its meaning, so a question on how the economy grew finds a passage on GDP growth."
+    },
+    {
+      "do": "eval",
+      "js": "go(3,5)",
+      "min": 2.4,
+      "pause": 0.35,
+      "say": "The passages and their vectors go into a store, ready for every question."
+    },
+    {
+      "do": "eval",
+      "js": "go(4,1)",
+      "settle": 0.8,
+      "min": 2.2,
+      "pause": 0.35,
+      "say": "The second stage runs for each question, such as how much Uganda's economy grew in FY25.",
+      "speak": "The second stage runs for each question, such as how much Uganda's economy grew in F Y twenty-five."
+    },
+    {
+      "do": "eval",
+      "js": "go(4,2)",
+      "pause": 0.35,
+      "say": "The same model turns the question into a vector."
+    },
+    {
+      "do": "eval",
+      "js": "go(4,3)",
+      "min": 3.0,
+      "pause": 0.35,
+      "say": "The search returns the three passages closest in meaning, because the whole collection would not fit in one prompt."
+    },
+    {
+      "do": "eval",
+      "js": "go(5,1)",
+      "settle": 0.8,
+      "min": 2.4,
+      "pause": 0.35,
+      "say": "The prompt holds instructions, these passages and the question. The instructions say to answer only from the passages and to cite each figure."
+    },
+    {
+      "do": "eval",
+      "js": "go(5,2)",
+      "pause": 0.35,
+      "say": "Without them, the model fills gaps from its training data, and no one can tell where a figure came from.",
+      "min": 6.5
+    },
+    {
+      "do": "eval",
+      "js": "go(6,1)",
+      "settle": 0.8,
+      "pause": 0.35,
+      "say": "The answer gives growth of 6.3 percent for FY25.",
+      "speak": "The answer gives growth of six point three percent for F Y twenty-five."
+    },
+    {
+      "do": "eval",
+      "js": "go(6,2)",
+      "pause": 0.35,
+      "say": "Its citation leads to page 12 of the December 2025 report.",
+      "speak": "Its citation leads to page twelve of the December twenty twenty-five report."
+    },
+    {
+      "do": "eval",
+      "js": "go(6,3)",
+      "min": 2.8,
+      "pause": 0.6,
+      "say": "There the reader checks the figure and its date."
+    },
+    {
+      "do": "eval",
+      "js": "go(7,0)",
+      "min": 4.0,
+      "settle": 0.9,
+      "pause": 1.0
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+ "title": "From a report table to machine-readable data",
+ "steps": [
+  {
+   "do": "goto",
+   "url": "stages/data-modelling.html",
+   "pause": 0.1
+  },
+  {
+   "do": "eval",
+   "js": "go(1,0)",
+   "min": 3.0,
+   "pause": 0.2
+  },
+  {
+   "do": "eval",
+   "js": "go(2,1)",
+   "say": "This table from a statistical report gives the number of learners in Rwanda's schools from 2017 to 2023. Its layout is designed for a person reading the report.",
+   "speak": "This table from a statistical report gives the number of learners in Rwanda's schools from twenty seventeen to twenty twenty-three. Its layout is designed for a person reading the report.",
+   "settle": 0.8,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(2,2)",
+   "say": "The country is named only in the title. A program that reads the cells finds no column for the country.",
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(2,3)",
+   "say": "The years are column headers, and four of them are school years such as 2020/21.",
+   "speak": "The years are column headers, and four of them are school years such as twenty twenty, twenty-one.",
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(2,4)",
+   "say": "Sex and type of school are part of the row labels, so the meaning of each number depends on the rows above it.",
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(2,5)",
+   "say": "Blank rows, thousands separators and percent signs serve the display only.",
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(2,6)",
+   "say": "The table also holds two indicators: the number of learners and the share of learners by sex. A data portal, an API or an AI assistant reading this table has to guess each of these points.",
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(3,1)",
+   "say": "The guide restructures such a table into a file with one row for each observation. Dimension columns identify the observation: the indicator, the area, the sex, the type of school and the year.",
+   "settle": 0.8,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(3,2)",
+   "say": "The value column holds the number, here 942,439 female learners in public schools in the 2023/24 school year.",
+   "speak": "The value column holds the number, here nine hundred and forty-two thousand, four hundred and thirty-nine female learners in public schools in the twenty twenty-three school year.",
+   "min": 1.6,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(3,3)",
+   "say": "Attribute columns describe the value with its unit, its frequency and its source.",
+   "min": 1.6,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(3,4)",
+   "say": "The dimensions together form the key of the file. Each combination of dimensions may appear in only one row, and software can check this rule.",
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(4,1)",
+   "say": "The worked example in the guide builds this file in Excel in eight steps. Step one removes the presentation formatting. First, delete the blank rows between the blocks of the table.",
+   "settle": 0.8,
+   "min": 2.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(4,2)",
+   "say": "Cut the title and the source line out of the data area. Their content returns as columns in step six.",
+   "min": 1.8,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(4,3)",
+   "say": "Set the number format of the counts to General, so that each count is stored as a plain number such as 3614004.",
+   "speak": "Set the number format of the counts to General, so that each count is stored as a plain number without separators.",
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(5,1)",
+   "say": "Step two fixes values and completes the dataset. The shares are stored as fractions such as 0.493 and displayed with a percent sign. Multiply them by 100, so that the stored value is 49.3. The unit goes into its own column later.",
+   "speak": "Step two fixes values and completes the dataset. The shares are stored as fractions such as zero point four nine three, and displayed with a percent sign. Multiply them by one hundred, so that the stored value is forty-nine point three. The unit goes into its own column later.",
+   "settle": 0.8,
+   "min": 3.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(5,2)",
+   "say": "The report gives the shares by sex only for all schools together. The guide adds the same shares for each type of school, computed from the counts. This addition is optional, and the documentation records how the shares were computed.",
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(6,1)",
+   "say": "Step three creates the core columns. Insert an INDICATOR column with one code for the number of learners and another code for the share.",
+   "speak": "Step three creates the core columns. Insert an indicator column with one code for the number of learners and another code for the share.",
+   "settle": 0.8,
+   "min": 2.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(6,2)",
+   "say": "Add INDICATOR_NAME with the readable name of each indicator, and REF_AREA with RWA, the ISO code for Rwanda, in every row.",
+   "speak": "Add an indicator name column with the readable name of each indicator, and a reference area column with R W A, the ISO code for Rwanda, in every row.",
+   "min": 2.4,
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(7,1)",
+   "say": "Step four extracts the breakdowns from the row labels. Insert a SEX column and fill it with codes from the sex code list: M for male, F for female and _T for the total.",
+   "speak": "Step four extracts the breakdowns from the row labels. Insert a sex column and fill it with codes from the sex code list: M for male, F for female and underscore T for the total.",
+   "settle": 0.8,
+   "min": 2.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(7,2)",
+   "say": "Insert a SCHOOL_TYPE column with codes for public, government-subsidized and private schools, and _T for all types.",
+   "speak": "Insert a school type column with codes for public, government-subsidized and private schools, and underscore T for all types.",
+   "min": 2.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(7,3)",
+   "say": "The codes now carry everything that the row labels said, so delete the label column.",
+   "min": 1.2,
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(8,1)",
+   "say": "Step five standardizes the year headers. In this example a school year is recorded by its starting year, so 2020/21 becomes 2020. The metadata states this rule.",
+   "speak": "Step five standardizes the year headers. In this example a school year is recorded by its starting year, so twenty twenty, twenty-one becomes twenty twenty. The metadata states this rule.",
+   "settle": 0.8,
+   "min": 2.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(8,2)",
+   "say": "Format the header cells as text. Excel then keeps each period as a label and does not convert it to a date.",
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(9,1)",
+   "say": "Step six adds attribute columns with the context from the title and the source line.",
+   "settle": 0.8,
+   "min": 1.5,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(9,1)",
+   "say": "DATA_DOMAIN is EDU for education, and FREQ is A for annual data. UNIT_MEASURE depends on the indicator: PERSON for the counts and PT_LEARNERS for the shares. SOURCE names the school census of the Ministry of Education.",
+   "speak": "The data domain is E D U for education, and the frequency is A for annual data. The unit of measure depends on the indicator: person for the counts, and percent of learners for the shares. The source column names the school census of the Ministry of Education.",
+   "min": 4.5,
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(10,1)",
+   "say": "Step seven checks the file. Each coded column may hold only codes from its code list, and each value cell must hold a number or stay empty.",
+   "settle": 0.8,
+   "min": 3.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(10,2)",
+   "say": "In Excel, Data Validation with a list of the codes restricts a column such as SEX to M, F and _T, and marks any other entry.",
+   "speak": "In Excel, data validation with a list of the codes restricts a column such as sex to M, F and underscore T, and marks any other entry.",
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(11,1)",
+   "say": "Step eight converts the file to long format. Select the table and open it in Power Query with Data, From Table/Range. Then select every column except the years.",
+   "speak": "Step eight converts the file to long format. Select the table and open it in Power Query with Data, From Table or Range. Then select every column except the years.",
+   "settle": 0.8,
+   "min": 3.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(11,2)",
+   "say": "Choose Unpivot Other Columns. Each year becomes a row, with the year in a column named Attribute and the number in a column named Value.",
+   "min": 3.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(11,3)",
+   "say": "Rename Attribute to TIME_PERIOD and Value to OBS_VALUE, then choose Close and Load.",
+   "speak": "Rename Attribute to time period and Value to obs value, then choose Close and Load.",
+   "min": 1.5,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(11,4)",
+   "say": "The file now has 140 rows: twenty series over seven years. Scripts in R, Stata or Python have a function for the same step.",
+   "speak": "The file now has one hundred and forty rows: twenty series over seven years. Scripts in R, Stata or Python have a function for the same step.",
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(11,5)",
+   "say": "Check the key with Remove Duplicates on the five dimension columns. Excel should report that no duplicate values were found.",
+   "min": 2.0,
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(12,1)",
+   "say": "Then document the structure in a data structure definition. On its own sheet, list each column of the data with its role, its code list and its type.",
+   "settle": 0.8,
+   "min": 2.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(12,2)",
+   "say": "Keep the code lists in the same workbook. With the definition and the code lists, a system can check each new file before it is published.",
+   "pause": 0.5
+  },
+  {
+   "do": "eval",
+   "js": "go(13,1)",
+   "say": "Save the data sheet as a CSV file in UTF-8 encoding.",
+   "speak": "Save the data sheet as a CSV file in U T F eight encoding.",
+   "settle": 0.8,
+   "min": 1.5,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(13,2)",
+   "say": "A Parquet copy loads faster in programs. Pandas in Python or the arrow package in R writes it from the CSV in two lines.",
+   "min": 2.0,
+   "pause": 0.35
+  },
+  {
+   "do": "eval",
+   "js": "go(13,3)",
+   "say": "Document the dataset in the Metadata Editor and publish it in a NADA catalog. Portals, APIs and AI assistants then read the numbers with their definitions.",
+   "pause": 0.6
+  },
+  {
+   "do": "eval",
+   "js": "go(14,0)",
+   "min": 4.0,
+   "settle": 0.9,
+   "pause": 1.0
+  }
+ ]
+}

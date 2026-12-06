@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From a report table to machine-readable data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/stage.css">
+<link rel="stylesheet" href="kit/collection.css">
+<script src="kit/stage.js"></script>
+<script src="../examples/data-modelling/table.js"></script>
+<style>
+  /* How-to on the data-modelling guide: the worked example (learners in Rwanda) carried out in a
+     spreadsheet, one step of the guide per scene, from the report table to a long, coded file
+     and its data structure definition. */
+  .srcline { position: absolute; left: 80px; right: 80px; bottom: 22px; font-size: 12px; color: var(--subtle); }
+  .dark .srcline { left: 110px; right: 110px; bottom: 34px; color: var(--block-soft); }
+  .lab { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--subtle); }
+  .rmap .st { font-size: 13.5px; padding: 5px 11px; }
+  .mono { font-family: var(--mono); }
+  .bad { color: var(--bad); }
+  .ok { color: var(--ok); }
+
+  /* the report table (scene 2) */
+  .sheet { position: absolute; border: 1px solid #c9d3e3; border-radius: 6px; background: #fff; overflow: hidden; font-size: 12.5px; }
+  .sheet table { border-collapse: collapse; width: 100%; }
+  .sheet td { border: 1px solid #e2e5e8; padding: 2px 6px; height: 18px; white-space: nowrap; text-align: right; transition: background .4s, color .4s, opacity .4s; }
+  .sheet td:first-child { text-align: left; }
+  .sheet tr.hd td { background: #e9f1fb; font-weight: 700; text-align: center; }
+  .sheet tr.ti td { font-weight: 700; border-color: transparent; }
+  .sheet tr.blank td { height: 19px; }
+  .sheet tr.b td:first-child { font-weight: 700; }
+  .sheet tr.sub td:first-child { padding-left: 22px; }
+  .sheet td.hit { background: #fff4cc; box-shadow: inset 0 0 0 2px #e0a800; }
+  .issue { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--bad); color: #fff; font-weight: 800; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(.4); transition: all .35s cubic-bezier(.2,.8,.2,1); z-index: 3; }
+  .issue.in2 { opacity: 1; transform: none; }
+  .ilist { position: absolute; left: 860px; top: 222px; width: 340px; }
+  .ilist div { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.35; margin-bottom: 14px; opacity: 0; transform: translateY(8px); transition: all .4s; }
+  .ilist div.in2 { opacity: 1; transform: none; }
+  .ilist b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--bad); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+
+  /* the observation (scene 3) */
+  .obs { position: absolute; left: 80px; top: 230px; width: 1120px; height: 300px; }
+  .chipcol { position: absolute; top: 0; display: flex; flex-direction: column; gap: 10px; }
+  .chipcol .chip { font-size: 17px; }
+  .chipcol .chip small { font-size: 11.5px; }
+  .glab { position: absolute; top: -34px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .val { position: absolute; left: 470px; top: 80px; width: 260px; height: 140px; border-radius: 16px; background: var(--block); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .val .v { font-size: 46px; font-weight: 800; letter-spacing: -.02em; font-family: var(--mono); }
+  .rule { position: absolute; left: 80px; top: 570px; width: 1120px; padding: 12px 18px; font-size: 19px; border-top: 4px solid var(--primary); }
+
+  /* a spreadsheet window: command line, formula bar, grid, sheet tabs */
+  .xl { position: absolute; top: 196px; height: 438px; background: #fff; border: 1px solid #c9d3e3; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(22,25,29,.07); }
+  .xl-bar { height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #f3f6fa; border-bottom: 1px solid #e2e5e8; font-size: 13px; }
+  .xl-bar .app { font-weight: 700; color: var(--ink); }
+  .xl-cmd { font-weight: 600; color: var(--primary); background: var(--primary-subtle); border-radius: 5px; padding: 2px 9px; opacity: 0; transition: opacity .3s; white-space: nowrap; }
+  .xl-cmd.in2 { opacity: 1; }
+  .xl-fx { height: 24px; display: flex; align-items: center; border-bottom: 1px solid #e2e5e8; font: 12px var(--mono); }
+  .xl-fx .nb { width: 64px; padding-left: 10px; color: var(--muted); border-right: 1px solid #e2e5e8; }
+  .xl-fx .fx { padding: 0 10px; color: var(--subtle); font-style: italic; border-right: 1px solid #e2e5e8; }
+  .xl-fx .fv { padding-left: 10px; transition: color .3s; }
+  .xl-grid { position: absolute; top: 55px; bottom: 25px; left: 0; right: 0; overflow: hidden; }
+  .xl-grid table { border-collapse: collapse; table-layout: fixed; }
+  .xl-grid td { height: 15px; padding: 0 5px; border: 1px solid #e6e8eb; font-size: 10.5px; line-height: 15px; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; text-align: right; transition: background .35s, color .35s, opacity .35s; }
+  .xl-grid td.m { font-family: var(--mono); font-size: 10px; text-align: left; }
+  .xl-grid td.l { text-align: left; }
+  .xl-grid td.rn, .xl-grid tr.cl td { background: #f3f6fa; color: #8a94a6; text-align: center; font-size: 9.5px; }
+  .xl-grid tr.hd td { font: 700 10px var(--mono); background: #e9f1fb; text-align: center; }
+  .xl-grid tr.ti td { font-weight: 700; text-align: left; }
+  .xl-grid tr.b td[data-k="label"] { font-weight: 700; }
+  .xl-grid tr.sub td[data-k="label"] { padding-left: 16px; }
+  .xl-grid tr.hd td.txt { text-align: left; color: var(--ok); }
+  .xl-grid td.nc { color: transparent; background: #fff8db; }
+  .xl-grid td.nc.fill { color: var(--ink); }
+  .xl-grid tr.hd td.nc.fill { color: var(--ink); }
+  .xl-grid td.flash { background: #fff4cc; }
+  .xl-grid td.okc { background: #e6f4ec; }
+  .xl-grid td.selc { background: #eaf0fd; }
+  .xl-grid td.gone, .xl-grid tr.gone td { opacity: 0; }
+  .xl-grid tr.nr td { background: #eaf0fd; }
+  .xl-tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 25px; display: flex; align-items: stretch; background: #f3f6fa; border-top: 1px solid #e2e5e8; font-size: 12px; }
+  .xl-tabs span { padding: 4px 14px; color: var(--muted); border-right: 1px solid #e2e5e8; }
+  .xl-tabs span.on { background: #fff; color: var(--primary); font-weight: 700; }
+  .xl-tabs i { margin-left: auto; padding: 4px 12px; font-style: normal; color: var(--muted); }
+
+  .side { position: absolute; padding: 16px 18px; font-size: 16px; line-height: 1.45; }
+  .side .lab { margin-bottom: 8px; }
+  .side .big { font: 600 20px var(--mono); line-height: 1.9; }
+  .dv { position: absolute; z-index: 5; background: #fff; border: 1px solid #9fb3d1; border-radius: 4px; box-shadow: 0 6px 16px rgba(22,25,29,.15);
+    font: 12px var(--mono); opacity: 0; transition: opacity .3s; }
+  .dv.in2 { opacity: 1; }
+  .dv div { padding: 3px 12px; }
+  .dv div.pick { background: var(--primary); color: #fff; }
+  .dlg { position: absolute; z-index: 6; width: 330px; padding: 16px 18px; font-size: 15px; line-height: 1.45; border-radius: 10px; background: #fff;
+    border: 1px solid #c9d3e3; box-shadow: 0 14px 34px rgba(22,25,29,.18); }
+  .dlg .lab { margin-bottom: 6px; }
+  .code { font: 13px/1.6 var(--mono); background: var(--surface-1); border-radius: 8px; padding: 10px 12px; margin-top: 10px; white-space: pre; }
+
+  /* outcome */
+  .out { position: absolute; top: 222px; width: 350px; padding: 18px 20px; font-size: 17px; line-height: 1.45; }
+  .out b { display: block; font-size: 20px; margin-bottom: 6px; }
+  .out .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--primary-subtle); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<!-- 1 title card -->
+<section class="scene dark" id="s1">
+  <img class="logo" src="../../../website/static/img/program-logo-dark.png" alt="">
+  <div class="floaters">
+    <span style="left:760px;top:420px;animation-delay:-2s">REF_AREA, SEX, TIME_PERIOD, OBS_VALUE</span>
+    <span style="left:880px;top:560px;animation-delay:-9s">RWA · F · PUB · 2023 · 942439</span>
+    <span style="left:640px;top:640px;animation-delay:-5s">CL_SEX: M, F, _T</span>
+    <span style="left:980px;top:300px;animation-delay:-13s">Unpivot Other Columns</span>
+  </div>
+  <div class="kicker">AI for Data – Data for AI · Documentation</div>
+  <h1>From a report table to machine&#8209;readable data</h1>
+  <div class="sub">Preparing an indicator table in a spreadsheet for SDMX-compatible dissemination</div>
+</section>
+
+<!-- 2 why it matters -->
+<section class="scene" id="s2">
+  <img class="mark-logo" src="../../../website/static/img/program-logo.png" alt="">
+  <div class="eyebrow">Why it matters</div>
+  <h2>A table laid out for reading</h2>
+  <div class="sheet" id="sh2" style="left:80px;top:196px;width:770px" data-b="1"></div>
+  <div class="ilist" id="il2">
+    <div id="i2-1"><b>1</b>Rwanda appears only in the title</div>
+    <div id="i2-2"><b>2</b>Years run across the columns, some as 2020/21</div>
+    <div id="i2-3"><b>3</b>Sex and type of school sit in row labels</div>
+    <div id="i2-4"><b>4</b>Blank rows, commas and percent signs for display</div>
+    <div id="i2-5"><b>5</b>Two indicators share one table: counts and percentages</div>
+  </div>
+  <div class="srcline"></div>
+</section>
+
+<!-- 3 one row per observation -->
+<section class="scene" id="s3">
+  <div class="eyebrow">The target</div>
+  <h2>One row for each observation</h2>
+  <div class="obs">
+    <div class="glab" style="left:0;color:var(--primary)" data-b="1">Dimensions identify it</div>
+    <div class="chipcol" style="left:0" data-b="1">
+      <div class="chip on">NISR_EDU_NBLRNR<small>indicator: number of learners</small></div>
+      <div class="chip on">RWA<small>reference area: Rwanda</small></div>
+      <div class="chip on">F<small>sex: female</small></div>
+      <div class="chip on">PUB<small>type of school: public</small></div>
+      <div class="chip on">2023<small>time period: school year 2023/24</small></div>
+    </div>
+    <svg class="wires" id="ws3" style="left:-80px;top:-230px"></svg>
+    <div class="glab" style="left:470px;color:var(--ink)" data-b="2">The value</div>
+    <div class="val" id="v3" data-b="2"><div class="lab" style="color:var(--block-soft)">OBS_VALUE</div><div class="v">942439</div></div>
+    <div class="glab" style="left:850px;color:var(--teal)" data-b="3">Attributes describe it</div>
+    <div class="chipcol" style="left:850px" data-b="3">
+      <div class="chip">PERSON<small>unit of measure</small></div>
+      <div class="chip">A<small>frequency: annual</small></div>
+      <div class="chip">School census<small>source: Ministry of Education</small></div>
+    </div>
+  </div>
+  <div class="rule" data-b="4"><b>The key:</b> the dimensions together identify one observation. No two rows may share the same combination.</div>
+  <div class="srcline"></div>
+</section>
+
+<!-- 4 to 11: the eight steps of the guide, one spreadsheet each -->
+<section class="scene" id="s4">
+  <div class="eyebrow">Step 1 of 8</div>
+  <h2>Remove empty rows and presentation formatting</h2>
+  <div class="rmap" id="map4"></div>
+  <div class="xl" id="xl4" style="left:80px;width:660px"></div>
+  <div class="card side" style="left:770px;top:196px;width:430px" data-b="2"><div class="lab">Kept for step 6</div>
+    <div id="keep4" style="font-size:15px;line-height:1.5"><div>Title: <i>Number of total learners in Rwanda education system</i></div><div style="margin-top:6px">Source: <i>School census, Ministry of Education</i></div></div></div>
+  <div class="card side" style="left:770px;top:400px;width:430px" data-b="3"><div class="lab">Counts as plain numbers</div>
+    <div class="big"><span class="bad">3,614,004</span> → <span class="ok">3614004</span></div></div>
+  <div class="srcline"></div>
+</section>
+
+<section class="scene" id="s5">
+  <div class="eyebrow">Step 2 of 8</div>
+  <h2>Complete the dataset and fix values</h2>
+  <div class="rmap" id="map5"></div>
+  <div class="xl" id="xl5" style="left:80px;width:660px"></div>
+  <div class="card side" style="left:770px;top:196px;width:430px" data-b="1"><div class="lab">Shares stored at face value</div>
+    <div class="big"><span class="bad">0.493</span> <span style="font-size:14px;color:var(--subtle)">shown as 49.30%</span><br>→ <span class="ok">49.3</span></div></div>
+  <div class="card side" style="left:770px;top:380px;width:430px" data-b="2"><div class="lab">Added rows (optional)</div>
+    Shares of male and female learners for public, government-subsidized and private schools, computed from the counts. The documentation records how they were computed.</div>
+  <div class="srcline"></div>
+</section>
+
+<section class="scene" id="s6">
+  <div class="eyebrow">Step 3 of 8</div>
+  <h2>Create the core structural columns</h2>
+  <div class="rmap" id="map6"></div>
+  <div class="xl" id="xl6" style="left:80px;width:1120px"></div>
+  <div class="srcline"></div>
+</section>
+
+<section class="scene" id="s7">
+  <div class="eyebrow">Step 4 of 8</div>
+  <h2>Extract disaggregations into separate columns</h2>
+  <div class="rmap" id="map7"></div>
+  <div class="xl" id="xl7" style="left:80px;width:1120px"></div>
+  <div class="srcline"></div>
+</section>
+
+<section class="scene" id="s8">
+  <div class="eyebrow">Step 5 of 8</div>
+  <h2>Standardize the time columns</h2>
+  <div class="rmap" id="map8"></div>
+  <div class="xl" id="xl8" style="left:80px;width:1120px"></div>
+  <div class="srcline"></div>
+</section>
+
+<section class="scene" id="s9">
+  <div class="eyebrow">Step 6 of 8</div>
+  <h2>Add the required attributes</h2>
+  <div class="rmap" id="map9"></div>
+  <div class="xl" id="xl9" style="left:80px;width:1120px"></div>
+  <div class="srcline"></div>
+</section>
+
+<section class="scene" id="s10">
+  <div class="eyebrow">Step 7 of 8</div>
+  <h2>Replace labels with codes and validate the file</h2>
+  <div class="rmap" id="map10"></div>
+  <div class="xl" id="xl10" style="left:80px;width:1120px"></div>
+  <div class="dlg" style="left:840px;top:330px" data-b="1"><div class="lab">Checks</div>
+    <div>✓ INDICATOR, REF_AREA, SEX and SCHOOL_TYPE hold codes from their code lists</div>
+    <div style="margin-top:6px">✓ The value cells hold numbers or stay empty</div></div>
+  <div class="dv" id="dv10"><div>M</div><div class="pick">F</div><div>_T</div></div>
+  <div class="srcline"></div>
+</section>
+
+<section class="scene" id="s11">
+  <div class="eyebrow">Step 8 of 8</div>
+  <h2>Convert the file to long format</h2>
+  <div class="rmap" id="map11"></div>
+  <div class="xl" id="xl11" style="left:80px;width:860px"></div>
+  <div class="card side" style="left:960px;top:196px;width:240px" data-b="4"><div class="lab">Result</div>
+    <div style="font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--ink)">140 rows</div>20 series × 7 years</div>
+  <div class="card side" style="left:960px;top:340px;width:240px;font-size:14px" data-b="4"><div class="lab">In code</div>
+    <div class="mono" style="line-height:1.7">R: pivot_longer()<br>Stata: reshape long<br>Python: pandas melt()</div></div>
+  <div class="dlg" style="left:420px;top:330px" data-b="5"><div class="lab">Remove Duplicates</div>
+    Columns: INDICATOR, REF_AREA, SEX, SCHOOL_TYPE, TIME_PERIOD<div style="margin-top:8px;font-weight:700;color:var(--ok)">No duplicate values found.</div></div>
+  <div class="srcline"></div>
+</section>
+
+<!-- 12 data structure definition -->
+<section class="scene" id="s12">
+  <div class="eyebrow">After the eight steps</div>
+  <h2>Document the structure in a DSD</h2>
+  <div class="xl" id="xl12" style="left:80px;width:640px;height:300px" data-b="1"></div>
+  <div class="xl" id="xl12b" style="left:750px;width:450px;height:300px" data-b="2"></div>
+  <div class="srcline"></div>
+</section>
+
+<!-- 13 formats and publication -->
+<section class="scene" id="s13">
+  <img class="mark-logo" src="../../../website/static/img/program-logo.png" alt="">
+  <div class="eyebrow">Publishing</div>
+  <h2>Formats and publication</h2>
+  <div class="card out" style="left:80px" data-b="1"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1558d6" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></div><b>CSV in UTF-8</b>File › Save As › CSV UTF-8 (Comma delimited), for the data sheet.</div>
+  <div class="card out" style="left:465px" data-b="2"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1558d6" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div><b>A Parquet copy</b>Written from the CSV with pandas in Python, or with the arrow package in R.
+    <div class="code">df = pd.read_csv("learners.csv")
+df.to_parquet("learners.parquet",
+              index=False)</div></div>
+  <div class="card out" style="left:850px" data-b="3"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1558d6" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><b>Metadata Editor and NADA</b>The dataset is documented with its structure and definitions in the Metadata Editor, and published in a NADA catalog.</div>
+</section>
+
+<!-- 14 closing -->
+<section class="scene dark" id="s14">
+  <img class="logo" src="../../../website/static/img/program-logo-dark.png" alt="">
+  <div class="kicker">AI for Data – Data for AI · Documentation</div>
+  <h1 style="font-size:56px">From a report table to machine&#8209;readable data</h1>
+  <div class="links">
+    <span>Guide</span><b>AI readiness of data and metadata (World Bank, 2026)</b>
+    <span>Program</span><b>worldbank.github.io/ai4data</b>
+  </div>
+  <div class="srcline"></div>
+</section>
+
+<script>
+  const SRC = 'Example: learners in the Rwanda education system, from the worked example of the guide “AI readiness of data and metadata” (World Bank, 2026, CC BY 4.0). Table source: School census, Ministry of Education.';
+  document.querySelectorAll('.srcline').forEach((e) => { e.textContent = SRC; });
+  const STEPS = [['', ['Clean', 'Fix values', 'Core columns', 'Breakdowns', 'Time', 'Attributes', 'Codes', 'Long format']]];
+  for (let i = 0; i < 8; i++) stepMap($('map' + (i + 4)), STEPS, i);
+  const fmt = (n) => n.toLocaleString('en-US');
+  const C = TABLE.counts, P = TABLE.shares, Y = TABLE.years;
+  const YK = Y.map((_, i) => 'y' + i);
+  const START = ['2017', '2018', '2019', '2020', '2021', '2022', '2023'];
+  const BLOCKS = [['_T', 'Total learners'], ['PUB', 'Public schools'], ['GSS', 'Government subsidized schools'], ['PRV', 'Private schools']];
+  const SEXL = { _T: '', M: 'Male', F: 'Female' };
+
+  // 2: the report table as published, rows as in the guide.
+  const REPORT = [
+    ['ti', 'Table 4.1: Number of total learners in Rwanda education system'],
+    ['hd', 'Indicator/Year', ...Y],
+    ['b', 'Total learners', ...C['_T|_T'].map(fmt)], ['sub', 'Male', ...C['_T|M'].map(fmt)], ['sub', 'Female', ...C['_T|F'].map(fmt)],
+    ['', '% of Male', ...P['_T|M'].map((v) => v.toFixed(2) + '%')], ['', '% of Female', ...P['_T|F'].map((v) => v.toFixed(2) + '%')],
+    ['blank', ''],
+    ['b', 'Public schools', ...C['PUB|_T'].map(fmt)], ['sub', 'Male', ...C['PUB|M'].map(fmt)], ['sub', 'Female', ...C['PUB|F'].map(fmt)],
+    ['blank', ''],
+    ['b', 'Government subsidized schools', ...C['GSS|_T'].map(fmt)], ['sub', 'Male', ...C['GSS|M'].map(fmt)], ['sub', 'Female', ...C['GSS|F'].map(fmt)],
+    ['blank', ''],
+    ['b', 'Private schools', ...C['PRV|_T'].map(fmt)], ['sub', 'Male', ...C['PRV|M'].map(fmt)], ['sub', 'Female', ...C['PRV|F'].map(fmt)],
+    ['blank', ''],
+    ['ti', 'Source: School census, Ministry of Education'],
+  ];
+  function sheet(el, rows) {
+    el.innerHTML = '<table>' + rows.map(([cls, ...cells], i) => {
+      const tds = cls === 'ti' ? `<td colspan="8" style="text-align:left">${cells[0]}</td>` :
+        cls === 'blank' ? '<td></td>'.repeat(8) : cells.map((c) => `<td>${c}</td>`).join('');
+      return `<tr class="${cls}" id="${el.id}-r${i}">${tds}</tr>`;
+    }).join('') + '</table>';
+  }
+  sheet($('sh2'), REPORT);
+  const cellOf = (el, r, c) => $(`${el.id}-r${r}`).children[c];
+  const pin = (el, r, c, n, dx) => {
+    const a = rectOf(cellOf(el, r, c)), s = current.getBoundingClientRect();
+    const d = document.createElement('div'); d.className = 'issue'; d.textContent = n;
+    d.style.left = (dx === undefined ? a.right - 12 : a.left + dx) - s.left + 'px'; d.style.top = a.top - s.top - 14 + 'px';
+    current.appendChild(d); later(30, () => d.classList.add('in2'));
+  };
+
+  // 4 to 11: a spreadsheet model. Each row carries what the report layout implied (indicator,
+  // sex, type of school), and the steps turn that into columns.
+  let rid = 0;
+  const row = (cls, v, meta = {}) => ({ id: 'r' + rid++, cls, v, ...meta });
+  function report() {
+    const rows = [row('ti', { label: REPORT[0][1] }, { drop: 'title' }), row('hd', Object.fromEntries([['label', 'Indicator/Year'], ...YK.map((k, i) => [k, Y[i]])]))];
+    const vals = (arr, f) => Object.fromEntries(YK.map((k, i) => [k, f(arr[i])]));
+    BLOCKS.forEach(([st, name], b) => {
+      ['_T', 'M', 'F'].forEach((sx) => rows.push(row(sx === '_T' ? 'b' : 'sub', { label: sx === '_T' ? name : SEXL[sx], ...vals(C[st + '|' + sx], fmt) }, { kind: 'count', st, sx })));
+      if (st === '_T') ['M', 'F'].forEach((sx) => rows.push(row('', { label: '% of ' + SEXL[sx], ...vals(P['_T|' + sx], (v) => v.toFixed(2) + '%') }, { kind: 'share', st, sx, raw: P['_T|' + sx] })));
+      rows.push(row('blank', {}, { drop: 'blank' }));
+    });
+    rows.push(row('ti', { label: REPORT[REPORT.length - 1][1] }, { drop: 'title' }));
+    return { cols: [{ k: 'label', w: 170, c: 'l' }, ...YK.map((k) => ({ k, w: 62 }))], rows };
+  }
+
+  class Sheet {
+    constructor(el, model, opts = {}) {
+      this.el = el; this.m = model; this.o = opts;
+      el.innerHTML = `<div class="xl-bar"><span class="app">${opts.app || 'Spreadsheet'}</span><span class="xl-cmd"></span></div>` +
+        '<div class="xl-fx"><span class="nb"></span><span class="fx">fx</span><span class="fv"></span></div><div class="xl-grid"></div>' +
+        `<div class="xl-tabs">${(opts.tabs || ['Data', 'Code lists', 'DSD']).map((t, i) => `<span class="${i === (opts.tab || 0) ? 'on' : ''}">${t}</span>`).join('')}<i></i></div>`;
+      this.render();
+    }
+    render() {
+      const { cols, rows } = this.m;
+      const w = 28 + cols.reduce((s, c) => s + c.w, 0);
+      const L = (i) => String.fromCharCode(65 + i);
+      this.el.querySelector('.xl-grid').innerHTML = `<table style="width:${w}px"><colgroup><col style="width:28px">${cols.map((c) => `<col style="width:${c.w}px">`).join('')}</colgroup>` +
+        `<tr class="cl"><td></td>${cols.map((c, i) => `<td data-k="${c.k}">${L(i)}</td>`).join('')}</tr>` +
+        rows.map((r, i) => `<tr class="${r.cls}" data-r="${r.id}"><td class="rn">${i + 1}</td>` +
+          (r.cls === 'ti' ? `<td class="l" colspan="${cols.length}">${r.v.label}</td>` :
+            cols.map((c) => `<td data-k="${c.k}" class="${r.cls === 'hd' ? (r.txt && c.yr ? 'txt' : '') : (c.c || '')}">${r.v[c.k] ?? ''}</td>`).join('')) + '</tr>').join('') + '</table>';
+    }
+    col(k, head = true) { return [...this.el.querySelectorAll(`tr:not(.cl)${head ? '' : ':not(.hd)'} td[data-k="${k}"]`)]; }
+    cell(r, k) { return this.el.querySelector(`tr[data-r="${r.id}"] td[data-k="${k}"]`); }
+    tr(r) { return this.el.querySelector(`tr[data-r="${r.id}"]`); }
+    cmdNow(t) { const c = this.el.querySelector('.xl-cmd'); c.textContent = t; c.classList.add('in2'); }
+    cmd(t) { const c = this.el.querySelector('.xl-cmd'); c.classList.remove('in2'); later(60, () => { c.textContent = t; c.classList.add('in2'); }); }
+    fx(ref, v) { this.el.querySelector('.nb').textContent = ref; this.el.querySelector('.fv').textContent = v; }
+    status(t) { this.el.querySelector('.xl-tabs i').textContent = t; }
+    data() { return this.m.rows.filter((r) => r.kind); }
+    ref(r, k) { return String.fromCharCode(65 + this.m.cols.findIndex((c) => c.k === k)) + (this.m.rows.indexOf(r) + 1); }
+  }
+  const stagger = (els, cls, ms) => els.forEach((e, i) => later(i * ms, () => e.classList.add(cls)));
+  const hdr = (m) => m.rows.find((r) => r.cls === 'hd');
+
+  // Each operation changes the model. With `s` (a Sheet) it also animates the change.
+  function delRows(m, pred, s) {
+    const go = () => { m.rows = m.rows.filter((r) => !pred(r)); };
+    if (!s) return go();
+    m.rows.filter(pred).forEach((r, i) => later(150 * i, () => s.tr(r).classList.add('gone')));
+    later(900, () => { go(); s.render(); });
+  }
+  function setVals(m, pred, f, s, ms = 30) {
+    const rs = m.rows.filter(pred);
+    rs.forEach((r) => YK.forEach((k) => { r.v[k] = f(r, k); }));
+    if (!s) return;
+    s.render();
+    rs.forEach((r, i) => later(i * ms * 3, () => YK.forEach((k) => s.cell(r, k).classList.add('flash'))));
+  }
+  function insertCol(m, at, col, head, f, s, ms = 35) {
+    m.cols.splice(typeof at === 'number' ? at : m.cols.findIndex((c) => c.k === at) + 1, 0, col);
+    m.rows.forEach((r) => { if (r.cls === 'hd') r.v[col.k] = head; else if (r.kind) r.v[col.k] = f(r); });
+    if (!s) return;
+    s.render();
+    const cells = s.col(col.k);
+    cells.forEach((c) => c.classList.add('nc'));
+    stagger(cells, 'fill', ms);
+    later(cells.length * ms + 1500, () => cells.forEach((c) => c.classList.remove('nc', 'fill')));
+  }
+  function delCol(m, k, s) {
+    const go = () => { m.cols = m.cols.filter((c) => c.k !== k); };
+    if (!s) return go();
+    s.el.querySelectorAll(`td[data-k="${k}"]`).forEach((c) => c.classList.add('gone'));
+    later(700, () => { go(); s.render(); });
+  }
+
+  const IND = { count: 'NISR_EDU_NBLRNR', share: 'NISR_EDU_PTLRNR' };
+  const INDN = { count: 'Number of learners by sex and type of school', share: 'Sex distribution of learners by type of school (%)' };
+  const UNIT = { count: 'PERSON', share: 'PT_LEARNERS' };
+  // The operations of steps 1 to 7, by beat.
+  const OPS = [
+    [ // 1: clean
+      (m, s) => { s && s.cmd('Home › Delete › Delete Sheet Rows'); delRows(m, (r) => r.drop === 'blank', s); },
+      (m, s) => {
+        if (s) { s.cmd('Cut: title and source rows'); m.rows.filter((r) => r.drop === 'title').forEach((r) => moveCard(s.tr(r).children[1], $('keep4'), '<span class="chip" style="font-size:13px">' + r.v.label.slice(0, 28) + '…</span>', 900)); }
+        delRows(m, (r) => r.drop === 'title', s);
+      },
+      (m, s) => {
+        if (s) { s.cmd('Home › Number Format › General'); later(400, () => s.fx(s.ref(m.rows[1], 'y0'), String(C['_T|_T'][0]))); }
+        setVals(m, (r) => r.kind === 'count', (r, k) => r.v[k].replace(/,/g, ''), s);
+      },
+    ],
+    [ // 2: fix values and complete
+      (m, s) => {
+        const sh = m.rows.find((r) => r.kind === 'share');
+        if (s) { s.fx(s.ref(sh, 'y0'), (sh.raw[0] / 100).toFixed(3)); s.cmd('Paste Special › Multiply by 100 · Number Format › General'); later(1600, () => s.fx(s.ref(sh, 'y0'), sh.raw[0].toFixed(1))); }
+        const f = () => setVals(m, (r) => r.kind === 'share', (r, k) => r.raw[YK.indexOf(k)].toFixed(1), s, 120);
+        s ? later(1400, f) : f();
+      },
+      (m, s) => {
+        const added = [];
+        BLOCKS.slice(1).forEach(([st]) => {
+          const at = m.rows.findIndex((r) => r.st === st && r.sx === 'F' && r.kind === 'count') + 1;
+          const nr = ['M', 'F'].map((sx) => row('', { label: '% of ' + SEXL[sx], ...Object.fromEntries(YK.map((k, i) => [k, P[st + '|' + sx][i].toFixed(1)])) }, { kind: 'share', st, sx, raw: P[st + '|' + sx] }));
+          m.rows.splice(at, 0, ...nr); added.push(...nr);
+        });
+        if (!s) return;
+        s.cmd('Insert rows: shares by sex for each type of school'); s.render();
+        added.forEach((r) => s.tr(r).classList.add('nr'));
+        s.status('20 data rows');
+      },
+    ],
+    [ // 3: core columns
+      (m, s) => { s && s.cmd('Insert column: INDICATOR'); insertCol(m, 0, { k: 'ind', w: 104, c: 'm' }, 'INDICATOR', (r) => IND[r.kind], s); },
+      (m, s) => {
+        s && s.cmd('Insert columns: INDICATOR_NAME, REF_AREA');
+        insertCol(m, 'ind', { k: 'name', w: 82, c: 'l' }, 'INDICATOR_NAME', (r) => INDN[r.kind], s);
+        const f = () => insertCol(m, 'name', { k: 'ref', w: 58, c: 'm' }, 'REF_AREA', () => 'RWA', s);
+        s ? later(1100, f) : f();
+      },
+    ],
+    [ // 4: breakdowns
+      (m, s) => { s && s.cmd('Insert column: SEX'); insertCol(m, 'ref', { k: 'sex', w: 36, c: 'm' }, 'SEX', (r) => r.sx, s, 60); },
+      (m, s) => { s && s.cmd('Insert column: SCHOOL_TYPE'); insertCol(m, 'sex', { k: 'st', w: 80, c: 'm' }, 'SCHOOL_TYPE', (r) => r.st, s, 60); },
+      (m, s) => { s && s.cmd('Delete column: row labels'); delCol(m, 'label', s); },
+    ],
+    [ // 5: time
+      (m, s) => {
+        const h = hdr(m);
+        YK.forEach((k, i) => { h.v[k] = START[i]; });
+        m.cols.forEach((c) => { if (YK.includes(c.k)) c.yr = true; });
+        if (!s) return;
+        s.cmd('Edit headers: a school year becomes its starting year'); s.render();
+        YK.slice(3).forEach((k, i) => later(300 * i, () => s.cell(h, k).classList.add('flash')));
+        s.fx(s.ref(h, 'y3'), '2020');
+      },
+      (m, s) => {
+        hdr(m).txt = true;
+        if (!s) return;
+        s.cmd('Format Cells › Text'); s.render();
+        YK.forEach((k, i) => later(120 * i, () => s.cell(hdr(m), k).classList.add('flash')));
+      },
+    ],
+    [ // 6: attributes
+      (m, s) => {
+        s && s.cmd('Insert columns: DATA_DOMAIN, FREQ, UNIT_MEASURE, SOURCE');
+        const add = [[{ k: 'dom', w: 82, c: 'm' }, 'DATA_DOMAIN', () => 'EDU'], [{ k: 'freq', w: 42, c: 'm' }, 'FREQ', () => 'A'],
+          [{ k: 'unit', w: 92, c: 'm' }, 'UNIT_MEASURE', (r) => UNIT[r.kind]], [{ k: 'src', w: 100, c: 'l' }, 'SOURCE', () => 'School census, Ministry of Education']];
+        let after = 'st';
+        add.forEach(([col, h, f], i) => { const a = after; const g = () => insertCol(m, a, col, h, f, s, 25); s ? later(i * 1500, g) : g(); after = col.k; });
+      },
+    ],
+    [ // 7: checks
+      (m, s) => {
+        if (!s) return;
+        s.cmd('Check codes against the code lists, and values as numbers');
+        ['ind', 'ref', 'sex', 'st'].forEach((k, i) => later(500 * i, () => stagger(s.col(k, false), 'okc', 12)));
+        later(2200, () => YK.forEach((k) => s.col(k, false).forEach((c) => c.classList.add('okc'))));
+      },
+      (m, s) => {
+        if (!s) return;
+        s.cmd('Data › Data Validation › List: M, F, _T');
+        const r = m.rows.find((x) => x.kind === 'count' && x.sx === 'F' && x.st === 'PUB');
+        const c = s.cell(r, 'sex'), a = rectOf(c), sb = current.getBoundingClientRect(), d = $('dv10');
+        c.classList.add('selc'); s.fx(s.ref(r, 'sex'), 'F');
+        d.style.left = a.left - sb.left + 'px'; d.style.top = a.bottom - sb.top + 'px';
+        later(300, () => d.classList.add('in2'));
+      },
+    ],
+  ];
+  function stateAt(step) {
+    const m = report();
+    OPS.slice(0, step).forEach((ops) => ops.forEach((op) => op(m)));
+    return m;
+  }
+  const SH = {};
+  for (let i = 0; i < 7; i++) SH[i + 4] = new Sheet($('xl' + (i + 4)), stateAt(i));
+  SH[4].fx('A1', ''); SH[5].status('14 data rows');
+
+  // 11: Power Query. The wide file of step 7 is unpivoted: every year column becomes a row.
+  const wide = stateAt(7);
+  const keep = wide.cols.filter((c) => !YK.includes(c.k));
+  function longModel(renamed) {
+    const rows = [row('hd', { ...Object.fromEntries(keep.map((c) => [c.k, hdr(wide).v[c.k]])), att: renamed ? 'TIME_PERIOD' : 'Attribute', val: renamed ? 'OBS_VALUE' : 'Value' })];
+    wide.rows.filter((r) => r.kind).forEach((r) => YK.forEach((k, i) => rows.push(row('', { ...r.v, att: START[i], val: r.v[k] }, { kind: r.kind, src: r.id, i }))));
+    return { cols: [...keep, { k: 'att', w: 84, c: 'm' }, { k: 'val', w: 74 }], rows };
+  }
+  const PQ = new Sheet($('xl11'), wide, { app: 'Power Query Editor', tabs: ['Data'] });
+  // 12: the data structure definition and a code list, each on its own sheet.
+  const DSD = [['Column', 'Role', 'Code list', 'Type'],
+    ['INDICATOR', 'Dimension', '', 'String'], ['REF_AREA', 'Dimension', 'CL_REF_AREA', 'String'], ['SEX', 'Dimension', 'CL_SEX', 'String'],
+    ['SCHOOL_TYPE', 'Dimension', 'CL_SCHOOL_TYPE', 'String'], ['TIME_PERIOD', 'Dimension', '', 'String (YYYY)'], ['OBS_VALUE', 'Observation value', '', 'Number'],
+    ['INDICATOR_NAME', 'Attribute', '', 'String'], ['DATA_DOMAIN', 'Attribute', 'CL_DATA_DOMAIN', 'String'], ['UNIT_MEASURE', 'Attribute', 'CL_UNIT_MEASURE', 'String'],
+    ['FREQ, SOURCE', 'Attribute', '', 'String']];
+  const table = (rows, ws) => ({ cols: ws.map((w, i) => ({ k: 'c' + i, w, c: i === 0 || i === 2 ? 'm' : 'l' })),
+    rows: rows.map((r, j) => row(j ? '' : 'hd', Object.fromEntries(r.map((v, i) => ['c' + i, v])), j ? { kind: 'x' } : {})) });
+  new Sheet($('xl12'), table(DSD, [118, 120, 128, 110]), { tab: 2 }).cmdNow('DSD sheet: one row per column of the data');
+  const CL = [['Code list', 'Code', 'Label'], ['CL_SEX', 'M', 'Male'], ['CL_SEX', 'F', 'Female'], ['CL_SEX', '_T', 'Total'],
+    ['CL_SCHOOL_TYPE', 'PUB', 'Public'], ['CL_SCHOOL_TYPE', 'GSS', 'Government-subsidized'], ['CL_SCHOOL_TYPE', 'PRV', 'Private'], ['CL_SCHOOL_TYPE', '_T', 'Total']];
+  const CLS = new Sheet($('xl12b'), table(CL, [118, 52, 150]), { tab: 1 });
+  CLS.m.cols[1].c = 'm'; CLS.m.cols[2].c = 'l'; CLS.render(); CLS.cmdNow('Code lists sheet');
+
+  const HOOKS = {
+    2: {
+      2: () => { pin($('sh2'), 0, 0, 1, 370); $('i2-1').classList.add('in2'); },
+      3: () => { [4, 5, 6, 7].forEach((c) => cellOf($('sh2'), 1, c).classList.add('hit')); pin($('sh2'), 1, 4, 2); $('i2-2').classList.add('in2'); },
+      4: () => { [2, 3, 4, 8, 9, 10].forEach((r) => cellOf($('sh2'), r, 0).classList.add('hit')); pin($('sh2'), 9, 0, 3); $('i2-3').classList.add('in2'); },
+      5: () => { [7, 11].forEach((r) => cellOf($('sh2'), r, 0).classList.add('hit')); cellOf($('sh2'), 2, 1).classList.add('hit'); cellOf($('sh2'), 5, 1).classList.add('hit'); pin($('sh2'), 11, 0, 4, 120); $('i2-4').classList.add('in2'); },
+      6: () => { [5, 6].forEach((r) => cellOf($('sh2'), r, 0).classList.add('hit')); pin($('sh2'), 5, 0, 5, 100); $('i2-5').classList.add('in2'); },
+    },
+    3: {
+      2: () => {
+        const s = $('ws3');
+        document.querySelectorAll('#s3 .chipcol')[0].querySelectorAll('.chip').forEach((c, k) => later(120 * k, () => wire(s, c, $('v3'), { hot: true, ms: 500 })));
+      },
+      3: () => {
+        const s = $('ws3');
+        document.querySelectorAll('#s3 .chipcol')[1].querySelectorAll('.chip').forEach((c, k) => later(120 * k, () => wire(s, $('v3'), c, { color: '#12a08a', ms: 500 })));
+      },
+    },
+    11: {
+      1: () => {
+        PQ.cmd('Data › From Table/Range');
+        later(1200, () => { PQ.cmd('Select the columns that are not years'); keep.forEach((c, i) => later(90 * i, () => PQ.col(c.k).forEach((e) => e.classList.add('selc')))); });
+      },
+      2: () => {
+        PQ.cmd('Transform › Unpivot Other Columns');
+        const first = wide.rows.find((r) => r.kind);
+        YK.forEach((k, i) => later(120 * i, () => PQ.cell(first, k).classList.add('flash')));
+        later(1300, () => {
+          PQ.m = longModel(false); PQ.render();
+          const rs = PQ.m.rows.slice(1, 24);
+          rs.forEach((r) => PQ.tr(r).classList.add('gone'));
+          rs.forEach((r, j) => later(60 * j, () => { PQ.tr(r).classList.remove('gone'); if (j < 7) ['att', 'val'].forEach((k) => PQ.cell(r, k).classList.add('flash')); }));
+          PQ.fx('', '= Table.UnpivotOtherColumns(…, "Attribute", "Value")');
+        });
+      },
+      3: () => {
+        PQ.cmd('Rename columns · Home › Close & Load');
+        hdr(PQ.m).v.att = 'TIME_PERIOD'; hdr(PQ.m).v.val = 'OBS_VALUE'; PQ.render();
+        ['att', 'val'].forEach((k) => PQ.cell(hdr(PQ.m), k).classList.add('flash'));
+        PQ.fx('', '');
+      },
+      4: () => { PQ.status('140 rows'); },
+      5: () => { PQ.cmd('Data › Remove Duplicates'); ['ind', 'ref', 'sex', 'st', 'att'].forEach((k) => PQ.col(k).forEach((e) => e.classList.add('selc'))); },
+    },
+  };
+  for (let i = 0; i < 7; i++) {
+    HOOKS[i + 4] = {};
+    OPS[i].forEach((op, b) => { HOOKS[i + 4][b + 1] = () => op(SH[i + 4].m, SH[i + 4]); });
+  }
+  go(1, 0);
+</script>
+</body>
+</html>
