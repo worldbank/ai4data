@@ -1,0 +1,6 @@
+# Local environment, models, and recordings
+.venv
+voices
+out
+# One person's own recording defaults (tool/settings.py reads the file)
+settings.local.json

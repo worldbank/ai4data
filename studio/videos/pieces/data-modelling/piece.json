@@ -1,0 +1,10 @@
+{
+  "kind": "howto",
+  "status": "recorded",
+  "note": "Acceptance not recorded",
+  "source": "The worked example of the data-modelling guide (learners in Rwanda by sex and type of school). `data/` has the transcribed table and a check of its sums",
+  "recorded": {
+    "date": "2026-10-26",
+    "seconds": 346
+  }
+}

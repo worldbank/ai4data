@@ -189,3 +189,7 @@ website/static/cookbook-files/**/wb-schemas/
 
 # Error output of the indicator MCP server started by the notebooks
 training/**/indicator_server.log
+
+# Agent files: only the project skills are tracked
+.claude/*
+!.claude/skills/

@@ -1,0 +1,12 @@
+{
+  "kind": "explainer",
+  "status": "published",
+  "youtube": "f-fsbT9q308",
+  "published": "October 2026",
+  "source": "The GISTEmbed paper (arXiv:2402.16829). `data/` has the example batch and the similarities computed with three embedding models. The report passage comes from the report pages",
+  "needs": "The report pages, built with the commands of `ai-applications/rag-public/README.md`",
+  "recorded": {
+    "date": "2026-10-26",
+    "seconds": 176
+  }
+}

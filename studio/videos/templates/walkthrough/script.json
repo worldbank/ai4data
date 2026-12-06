@@ -1,0 +1,43 @@
+{
+  "title": "Using the PAGE",
+  "steps": [
+    {
+      "do": "goto",
+      "url": "https://worldbank.github.io/ai4data/"
+    },
+    {
+      "do": "card",
+      "kicker": "AI for Data \u2013 Data for AI \u00b7 AREA",
+      "title": "Using the PAGE",
+      "subtitle": "One line that describes the page",
+      "say": "This video shows how to open and read the PAGE.",
+      "pause": 1.0
+    },
+    {
+      "do": "click",
+      "target": "nav.navbar a.navbar__link:has-text('Training')",
+      "caption": "Open Training in the top menu",
+      "say": "On the site, open Training in the top menu."
+    },
+    {
+      "do": "highlight",
+      "target": "main h1",
+      "caption": "The title of the page",
+      "say": "One sentence on the part of the page that the outline marks."
+    },
+    {
+      "do": "scroll",
+      "target": "main h2",
+      "caption": "The first section",
+      "say": "One sentence on the section that the page scrolls to."
+    },
+    {
+      "do": "card",
+      "kicker": "AI for Data \u2013 Data for AI",
+      "title": "worldbank.github.io/ai4data",
+      "subtitle": "The address of the page",
+      "say": "The page is on the AI for Data site.",
+      "pause": 2.0
+    }
+  ]
+}

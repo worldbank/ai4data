@@ -1,0 +1,30 @@
+{
+  "title": "GISTEmbed",
+  "steps": [
+    {"do": "goto", "url": "stage.html", "pause": 0.1},
+    {"do": "eval", "js": "go(1,0)", "min": 3.0, "pause": 0.2},
+    {"do": "eval", "js": "go(2,1)", "say": "People search in their own words. Someone asks how fast the economy expanded last year.", "settle": 0.8, "pause": 0.35},
+    {"do": "eval", "js": "go(2,2)", "say": "The report that answers says that real GDP growth accelerated to 6.3 percent. The two share no words, so a search for matching words misses it.", "speak": "The report that answers says that real G D P growth accelerated to six point three percent. The two share no words, so a search for matching words misses it.", "pause": 0.35},
+    {"do": "eval", "js": "go(2,3)", "say": "A search by meaning finds it, because both are about how much the economy grew.", "min": 2.0, "pause": 0.5},
+    {"do": "eval", "js": "go(3,1)", "say": "Search by meaning runs on an embedding model. The model reads each text and gives it a place on a map of meaning.", "settle": 0.8, "min": 2.0, "pause": 0.35},
+    {"do": "eval", "js": "go(3,2)", "say": "Texts about the same subject land close together, and texts about different subjects land far apart.", "min": 1.6, "pause": 0.35},
+    {"do": "eval", "js": "go(3,3)", "say": "The question gets a place too, and the search returns the texts nearest to it. Each place is stored as a list of numbers, called a vector.", "min": 3.0, "pause": 0.5},
+    {"do": "eval", "js": "go(4,1)", "say": "Large embedding models draw this map well, but they need powerful hardware for every search.", "settle": 0.8, "pause": 0.35},
+    {"do": "eval", "js": "go(4,2)", "say": "Small AI means models small enough to run on an ordinary computer. This one is about fifteen times smaller.", "pause": 0.35},
+    {"do": "eval", "js": "go(4,3)", "say": "A small model answers quickly and costs little to run. It can also keep documents on an organization's own machines, which matters for confidential data.", "min": 2.0, "pause": 0.35},
+    {"do": "eval", "js": "go(4,4)", "say": "GISTEmbed trains a small model to draw a better map, with a large model as its guide.", "speak": "Gist Embed trains a small model to draw a better map, with a large model as its guide.", "pause": 0.5},
+    {"do": "eval", "js": "go(5,1)", "say": "A model learns the map from pairs of a question and a text that answers it, a small group of pairs at a time.", "settle": 0.8, "min": 1.2, "pause": 0.35},
+    {"do": "eval", "js": "go(5,2)", "say": "For each question, training pulls its answer closer on the map.", "min": 2.2, "pause": 0.35},
+    {"do": "eval", "js": "go(5,3)", "say": "Every other text in the group is pushed away. This needs no extra labels, so training on millions of pairs works this way.", "min": 2.4, "pause": 0.35},
+    {"do": "eval", "js": "go(6,1)", "say": "Some of the pushed-away texts belong close. The question here is about capital cities, and another pair in the group holds a sentence on Canberra, the capital of Australia.", "settle": 0.8, "min": 2.4, "pause": 0.35},
+    {"do": "eval", "js": "go(6,2)", "say": "Pushing it away teaches the small model that capital cities and Canberra are unrelated. Training data is far too large to check by hand, so wrong lessons like this slip in.", "pause": 0.5},
+    {"do": "eval", "js": "go(7,1)", "say": "GISTEmbed adds a check. Before each push, a large model, the guide, scores how close each text is to the question.", "speak": "Gist Embed adds a check. Before each push, a large model, the guide, scores how close each text is to the question.", "settle": 0.8, "min": 1.4, "pause": 0.35},
+    {"do": "eval", "js": "go(7,2)", "say": "The question's own answer, Ottawa, sets the bar.", "pause": 0.35},
+    {"do": "eval", "js": "go(7,3)", "say": "A text that the guide scores above the answer is left out of the push. The sentence on Canberra and the question about Australia stay where they are.", "min": 2.0, "pause": 0.35},
+    {"do": "eval", "js": "go(7,4)", "say": "Every other text is still pushed away, so the small model keeps learning from the rest.", "pause": 0.5},
+    {"do": "eval", "js": "go(8,1)", "say": "The small model learns from the guide's sense of meaning, and the wrong lessons are filtered out.", "settle": 0.8, "pause": 0.35},
+    {"do": "eval", "js": "go(8,2)", "say": "The guide is needed only during training. Search then runs on the small model alone, with its speed and its low cost.", "min": 4.0, "pause": 0.35},
+    {"do": "eval", "js": "go(8,3)", "say": "The guide's own mistakes pass through, so the choice of guide matters. The training needs only pairs of a question and an answer, so an organization can use its own documents.", "pause": 0.6},
+    {"do": "eval", "js": "go(9,0)", "say": "GISTEmbed is open source, and Sentence Transformers includes it as GISTEmbedLoss.", "speak": "Gist Embed is open source, and Sentence Transformers includes it as Gist Embed Loss.", "min": 5.0, "settle": 0.9, "pause": 2.0}
+  ]
+}

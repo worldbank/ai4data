@@ -1,0 +1,8 @@
+{
+  "voice": "af_heart",
+  "speed": 1.1,
+  "music": true,
+  "music_level": 0.10,
+  "duck_threshold": 0.03,
+  "duck_ratio": 1.5
+}

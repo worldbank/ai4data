@@ -1,0 +1,10 @@
+# Findings of check_style.py that were read and kept. One entry per line:
+# file, rule and text, separated by tabs. Remove an entry when its text is rewritten.
+# The entries below are prompt text shown on a stage; a prompt addresses the model in the second person.
+studio/videos/pieces/ai-applications/answering-from-a-document-collection/stage.html	second-person	You are a research assistant for development data.
+studio/videos/pieces/model-to-application/stage.html	second-person	You are a research assistant for development data. Answer only from the supplied context. Cite the document id …
+studio/videos/pieces/model-to-application/stage.html	second-person	You are a research assistant. Answer the question.
+studio/videos/pieces/ai-applications/questions-outside-the-collection/stage.html	second-person	You are a research assistant for development data.
+studio/videos/pieces/rag-public-reports/stage.html	second-person	You are a research assistant for development data.
+studio/videos/pieces/retrieval-augmented-generation/stage.html	second-person	You are a research assistant for development data.
+studio/videos/pieces/ai-applications/steps-of-rag/stage.html	second-person	You are a research assistant for development data. Answer only from the supplied passages. After each figure, cite the passage in the square-bracket form given. If the passages do not contain what is needed, say so.
