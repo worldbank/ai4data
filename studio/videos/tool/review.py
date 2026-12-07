@@ -124,7 +124,7 @@ def stage(piece, work, tmp, wait, full=False):
         narration.prepare(spec, used, work)
         total = sum(s["stay"] for s in spec["steps"] if s["do"] == "eval")
         print(f"each step stays for the time of its narration line, {total:.0f} s in all (--wait 3 gives a fast pass on the layout)")
-    frames, labels = [], []
+    frames, labels, noted = [], [], 0
     if full:
         shutil.rmtree(work / "stage", ignore_errors=True)
         (work / "stage").mkdir()
@@ -155,9 +155,13 @@ def stage(piece, work, tmp, wait, full=False):
                     print(f"    line: {short(step['say'], 90)}")
                 for note in layout(page.evaluate(BOXES)):
                     print(f"    {note}")
+                    noted += 1
         browser.close()
     if errors:
         print("page errors:", *errors, sep="\n  ")
+    if full:
+        # A run without a note also says that the layout was compared.
+        print(f"layout: {noted} note(s) on overlaps and edges in {len(frames)} step(s); the sheets and the frames are read for the rest")
     return sheets(frames, work / "review-stage", labels)
 
 
@@ -191,6 +195,11 @@ def video(name, work, tmp):
             where = f"step {line['step']}, " + ("end of the line" if last else "within the line")
         labels.append(f"{times[-1]:.1f} s  {where}")
         texts.append(short(" ".join(rows)))
+        # A step that its "min" keeps after the pause of its line: the animation may end there.
+        if line and last and line.get("until", 0) - line["end"] > 0.5:
+            times.append(min(line["until"] - 0.1, duration - 0.5))
+            labels.append(f"{times[-1]:.1f} s  step {line['step']}, end of the step (min)")
+            texts.append("")
     # The title card and the end screen have no narration line, so no cue ends on them.
     # The scene after the title card comes in shortly before the first cue, so the
     # frame of the title card is taken halfway to that cue.
@@ -236,7 +245,8 @@ def main(argv=None):
         paths = video(name, work, tmp) if args.recording else stage(piece, work, tmp, args.wait, args.full)
     if not args.recording:
         # video.py steps compares this hash with the script and the stage as they are now.
-        (work / "review-stage.json").write_text(json.dumps({"inputs": piece.digest()}) + "\n")
+        # It also reads "wait": the sheets of a fast pass are not the review of step 5.
+        (work / "review-stage.json").write_text(json.dumps({"inputs": piece.digest(), "wait": args.wait}) + "\n")
     print(*map(shown, paths), sep="\n")
 
 

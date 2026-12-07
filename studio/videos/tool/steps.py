@@ -163,6 +163,7 @@ def steps(piece):
 
     # 5. Stage review, with the checks that run before a recording
     sheets = sorted(work.glob("review-stage-*.png"))
+    reviewed = read(work / "review-stage.json")
     checks = [f"From the root of the repository: {style}"]
     if sheet.exists():
         checks.append(f"                                 {facts}")
@@ -170,12 +171,14 @@ def steps(piece):
     checks.append(f"                                 {PY} timing {name}")
     if not stages:
         out.append(("Stage review", "none", "a site walkthrough has no stage; its checks run before the recording", []))
-    elif sheets and not changed(piece, read(work / "review-stage.json"), newest(sheets)):
+    elif sheets and not changed(piece, reviewed, newest(sheets)) and reviewed.get("wait") is None:
         out.append(("Stage review", "done", f"{len(sheets)} review sheet(s) of the stage as it is now", []))
     elif made and status != "draft" and not sheets:
         out.append(("Stage review", "none", "no review sheets on this computer", []))
     else:
         detail = "the script or the stage changed after the review sheets were made" if sheets else "no review sheets of the stage"
+        if sheets and not changed(piece, reviewed, newest(sheets)):
+            detail = "the review sheets are from a fast pass (--wait), which does not keep a step for the time of its line"
         out.append(("Stage review", "open", detail, checks + [
             f"                                 {PY} review {name} --full",
             "The timing gives the expected length and the time of each step. The review takes about as",

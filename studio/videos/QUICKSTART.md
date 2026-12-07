@@ -62,8 +62,15 @@ The recording takes about as long as the video and ends with the path of
 `video.py levels` reports the music 24 to 25 dB under the voice, which is
 the level of section 7 of the guide. The flag
 `--trial` leaves the record of the piece unchanged. Playing the MP4 gives
-the look and the sound that a new short is compared with. The reference
-for a long explainer is `pieces/pcn-explainer/`.
+the look and the sound that a new short is compared with. An agent reads
+the sheets of `video.py review how-search-ranks-passages --recording` for
+the look, since it cannot play the file. The reference for a long
+explainer is `pieces/pcn-explainer/`.
+
+`PRIMER.md` is an optional practice between this section and a piece of
+the writer's own. It takes a finished short through the stage review, the
+recording and the handover, and it gives the result of each command, so a
+first run can be compared with known values.
 
 ## 3. A new piece
 
@@ -134,7 +141,9 @@ not confirmed".
 **Narration.** A step of `script.json` has the action in `js`, the
 narration line in `say`, and the spoken form in `speak` where it differs
 (numbers written out in words). The call `go(2, 1)` shows beat 1 of the
-scene with the id `s2`. The fields `settle`, `pause` and `min` set the
+scene with the id `s2`. The commands count the steps from 0 in the order
+of the file: step 0 is the `goto` that opens the stage and step 1 the
+silent title card, so the first narration line is step 2. The fields `settle`, `pause` and `min` set the
 timing of a step (guide, section 7). The style check reads the `say` lines
 and the text of the stage; it runs from the root of the repository:
 
@@ -150,14 +159,19 @@ video and the subtitle report. A narration outside the range of its kind is
 changed at this point, before the stage is built. The recorder divides each
 sentence into subtitle cues of two lines; a sentence under 60 characters
 stays in one cue, and a longer sentence is divided at a comma where it has
-one (guide, section 6).
+one (guide, section 6). `video.py timing land-tenure --cues` also prints
+the text of each cue. The writer reads the cues at this point, because a
+cue that divides a name or an adjective from its noun is corrected by a
+small change of the sentence, and the recording is not needed to see it.
 
 **Stage.** The template has the title card, one scene and the end screen.
 A new scene is a `<section>` with the next id and an entry in `HOOKS` for
 its animated beats. The functions for motion are in `kit/stage.js`, and
 the table in section 5 of the guide lists them with their use. Copying a
 scene of a recorded piece with a similar picture is the fastest start;
-`pieces/README.md` lists the pieces.
+`pieces/README.md` lists the pieces. The shorts in that list are parts of
+a series. `primer/practice-short/` is a stand-alone short with six scenes
+that passes the checks, and no author has reviewed it.
 
 **Stage review.** `video.py review <name> --full` writes the sheets
 `out/<name>/review-stage-N.png` with all beats, saves each beat at
@@ -166,15 +180,21 @@ cross the edge of the frame. Each beat stays on screen for the time of its
 narration line, so the review takes about as long as the video, and the
 frame of a beat is the picture at the end of its line. An animation that
 is unfinished in the frame gets a shorter run, or the step gets a `min`.
-While the stage is built, `--wait 3` gives a fast pass on the layout. Changes
-to the stage are cheap at this point, because no recording exists yet.
+While the stage is built, `--wait 3` gives a fast pass on the layout;
+`video.py steps` keeps step 5 open until a review without `--wait` has
+run. A tile of a sheet is half the size of the frame, so small text such
+as a line of code is read in the frames of `out/<name>/stage/`. The last
+line of the output gives the number of layout notes, which is 0 when the
+command found no overlap and no element over the edge. Changes to the
+stage are cheap at this point, because no recording exists yet.
 
 **Recording and video review.** `video.py record <name>` writes
 `out/<name>.mp4` and `out/<name>.vtt`, and prints the seconds of each
 narration line. The sheets of `video.py review <name> --recording` have
 one frame per subtitle cue, with the title card and the end screen. The
 label under a frame gives the second of the video, the step, and whether
-the frame is at the end of the narration line.
+the frame is at the end of the narration line. A step with a `min` longer
+than its line has one more frame at the end of the step.
 `video.py review <name> --at 12.5 13.0` saves single frames, for a value
 or a card in the middle of a movement, and for a number that counts up
 beside a bar.
@@ -184,7 +204,9 @@ level and the subtitle line of the recorder in its second column, and the
 open points of the checklist in its third. The note to the author gives the
 same values and the open points of the checklist in section 8 of the guide.
 It also says whether the outline was confirmed, and whether a person has
-listened to the narration and watched the video at full speed. A
+listened to the narration and watched the video at full speed. An agent
+without a person at hand gives the note as its closing report; the row of
+`rounds.md` keeps the open points for the person who takes over. A
 stand-alone short has no series plan, so `video.py series` is not part of
 its checks.
 Files in `out/` are not committed. The piece folder and the list of pieces
@@ -237,6 +259,8 @@ An agent works with these points:
 | The recorder prints that it held a pause | The voice reads the line faster than 20 characters per second, and the subtitles need the time | No action is needed. A shorter line removes the longer pause |
 | A moving value passes its target in the recording but not in the stage review | The target was measured with `getClientRects()`, which the recorder does not correct for its zoom | Measure with `rectOf()` or `getBoundingClientRect()` (guide, section 7) |
 | `video.py steps` shows the recording as open after a change | The script or the stage changed after the recording | Run the checks and record again |
+| `video.py steps` shows the stage review as open after `video.py review <name> --wait 3` | A fast pass does not keep a beat for the time of its line | Run `video.py review <name> --full` without `--wait` |
+| `video.py check` counts one piece more than section 1 gives | The practice copy of `PRIMER.md` exists in `practice/` | `python3 video.py primer --remove` removes the copy and its outputs |
 | `video.py timing` gives an expected length outside the range of the kind | The narration has too many or too few words for the kind, or a `min` keeps steps longer than their lines | Change the narration, or the `min` that the notes of the command list |
 | A frame of the stage review shows an unfinished animation | The animation runs longer than the narration line of its beat | Shorten the animation, or give the step a `min` (guide, section 7) |
 | `video.py steps` shows the handover as open with the status `recorded` | The row of the first recording in `rounds.md` is empty, or the list of pieces was not written again | Fill the row, and run `video.py list --write` |

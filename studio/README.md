@@ -36,7 +36,8 @@ with the reference piece for look and sound.
 For a first video, `videos/QUICKSTART.md` goes through the setup and the
 steps in order, with the commands and the expected result of each one.
 The command `video.py steps <name>` of the video tool prints the steps of
-a piece that are done and the commands of the next one.
+a piece that are done and the commands of the next one. `videos/PRIMER.md`
+is a practice on a finished short, with the result of each command.
 
 For Claude Code, the skill in `.claude/skills/studio-video/` lists the same
 documents and the order of the work. An agent without skills is given the

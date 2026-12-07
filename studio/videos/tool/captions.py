@@ -39,7 +39,11 @@ HOLD = 0.6  # the pause after a narration line whose step has no "pause"
 SHORT = 20  # characters; a sentence under this length shares its cues with the sentence before it
 # A line that ends on one of these words separates it from the word that it belongs to.
 LEADING = frozenset("""a an the of to in on at by for with from into over under between and or but nor as than
-    that which who whose is are was were be been its their this these those each every no not""".split())
+    that which who whose is are was were be been its their this these those each every no not
+    can could will would shall should may might must has have had do does did
+    without within about after before through during against across toward towards upon via per onto since until among around
+    if when while because so where whether some any all both another other such own more less
+    one two three four five six seven eight nine ten""".split())
 TIMING = re.compile(r"^((?:\d+:)?\d{2}:\d{2}\.\d{3})\s+-->\s+((?:\d+:)?\d{2}:\d{2}\.\d{3})")
 
 

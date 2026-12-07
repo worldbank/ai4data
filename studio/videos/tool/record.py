@@ -296,7 +296,7 @@ def main(argv=None):
     (OUT / f"{name}.vtt").write_text(captions.vtt(cues))
     # The times of the narration lines, for `video.py review <piece> --at` and for the labels of the review sheets.
     lines = [{"step": i, "start": round(s["at"], 2), "voice": round(s["at"] + s["length"], 2),
-              "end": round(s["at"] + s["length"] + s["hold"], 2)}
+              "end": round(s["at"] + s["length"] + s["hold"], 2), "until": round(s["at"] + s["stay"], 2)}
              for i, s in enumerate(spec["steps"]) if s.get("say")]
     print("narration lines (step: start of the voice, end of the voice, end of the pause, in seconds of the video):")
     for row in lines:

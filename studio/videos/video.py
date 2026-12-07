@@ -2,6 +2,7 @@
 
     .venv/bin/python video.py <command> [piece] [options]
 
+    primer      copy the practice short of PRIMER.md to practice/
     new         start a piece from a template folder
     steps       show the steps of the process for a piece, and the next one
     list        list the pieces; --write writes the list of each pieces folder
@@ -17,12 +18,13 @@
     authorize   make the YouTube token, once
 
 A piece is given by its id (the name of its folder) or by the path of its
-folder. README.md is the guide and QUICKSTART.md goes through a first video;
-`video.py <command> --help` lists the options of a command. The commands
-list, new, steps and series need the standard library only; the others need
-the environment of README section 2. ffmpeg and ffprobe are taken from the
-folder .ffmpeg/bin next to this file when it exists, then from the PATH, and
-then from the package static-ffmpeg when it is installed in the environment.
+folder. README.md is the guide, QUICKSTART.md goes through a first video, and
+PRIMER.md is a practice on a finished short; `video.py <command> --help` lists
+the options of a command. The commands primer, list, new, steps and series
+need the standard library only; the others need the environment of README
+section 2. ffmpeg and ffprobe are taken from the folder .ffmpeg/bin next to
+this file when it exists, then from the PATH, and then from the package
+static-ffmpeg when it is installed in the environment.
 """
 import importlib
 import os
@@ -30,9 +32,9 @@ import shutil
 import sys
 from pathlib import Path
 
-PLAIN = ("new", "steps", "list", "series")
+PLAIN = ("primer", "new", "steps", "list", "series")
 
-COMMANDS = {"new": "newpiece", "steps": "steps", "list": "listing", "check": "check", "timing": "narration", "review": "review", "record": "record",
+COMMANDS = {"primer": "primer", "new": "newpiece", "steps": "steps", "list": "listing", "check": "check", "timing": "narration", "review": "review", "record": "record",
             "levels": "levels", "series": "series", "thumbnail": "thumbnail", "publish": "publish",
             "settings": "settings", "authorize": "authorize"}
 
@@ -65,7 +67,12 @@ def main():
         media(home)
     sys.path.insert(0, str(home / "tool"))
     module = importlib.import_module(COMMANDS[sys.argv[1]])
-    return module.main(sys.argv[2:])
+    try:
+        return module.main(sys.argv[2:])
+    except BrokenPipeError:
+        # The reader of the output closed it, as `| head` does.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
 
 
 if __name__ == "__main__":

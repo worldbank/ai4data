@@ -1,0 +1,18 @@
+{
+  "title": "The time of a step",
+  "steps": [
+    {"do": "goto", "url": "stage.html", "pause": 0.1},
+    {"do": "eval", "js": "go(1,0)", "min": 3.0, "pause": 0.2},
+    {"do": "eval", "js": "go(2,1)", "say": "A video of the tool is recorded from a step script. Each step has an action for the stage and a narration line.", "settle": 0.8, "pause": 0.35},
+    {"do": "eval", "js": "go(2,2)", "say": "The action shows the next beat of a scene. The voice reads the line, and the subtitles show the same text.", "pause": 0.35},
+    {"do": "eval", "js": "go(3,1)", "say": "The time of a step has three parts. The first is the settle, here 0.8 seconds, in which the new scene appears.", "speak": "The time of a step has three parts. The first is the settle, here zero point eight seconds, in which the new scene appears.", "settle": 0.8, "pause": 0.35},
+    {"do": "eval", "js": "go(3,2)", "say": "The second part is the voice, which reads the line of this example in about 6 seconds.", "speak": "The second part is the voice, which reads the line of this example in about six seconds.", "pause": 0.35},
+    {"do": "eval", "js": "go(3,3)", "say": "The third part is the pause after the line. It gives the viewer time to finish reading the subtitle.", "pause": 0.35},
+    {"do": "eval", "js": "go(4,1)", "say": "An animation sometimes needs more time than its narration line. The next step would then start before the animation has finished.", "settle": 0.8, "pause": 0.35},
+    {"do": "eval", "js": "go(4,2)", "say": "The field min gives the step a least time after the settle, here 7.5 seconds, so the animation can finish.", "speak": "The field min gives the step a least time after the settle, here seven point five seconds, so the animation can finish.", "pause": 0.35},
+    {"do": "eval", "js": "go(5,1)", "say": "The timing command reads each line with the voice and prints the start and the length of each step.", "settle": 0.8, "min": 7.5, "pause": 0.35},
+    {"do": "eval", "js": "go(5,2)", "say": "Its last line gives the expected length of the video, which the writer compares with the range for a short.", "pause": 0.35},
+    {"do": "eval", "js": "go(5,3)", "say": "A narration outside the range is changed at this point, because no stage has been built for it yet.", "pause": 0.7},
+    {"do": "eval", "js": "go(6,0)", "min": 4.0, "settle": 0.9, "pause": 1.0}
+  ]
+}

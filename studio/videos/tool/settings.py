@@ -20,7 +20,9 @@ relative path starts at the folder of the tool:
   "img"        the folder served at /img/ (default: website/static/img)
 
 The environment variable STUDIO_VIDEO_PIECES adds pieces folders for one
-command, separated like the entries of PATH.
+command, separated like the entries of PATH. The folder practice/ of the
+tool is a pieces folder while it exists; `video.py primer` makes it for
+the practice of PRIMER.md.
 
     .venv/bin/python video.py settings pcn-explainer    # the settings of a piece and the source of each
 """
@@ -44,6 +46,9 @@ def _files():
 def folders():
     """The pieces folders, and the folders served at /external/ and /img/."""
     found = {"pieces": [HOME / "pieces"], "external": REPO / "local", "img": REPO / "website/static/img"}
+    if (HOME / "practice").is_dir():
+        # The copy of the practice short (video.py primer); the folder is not in git.
+        found["pieces"].append(HOME / "practice")
     for name, layer in _files():
         for key in FOLDERS:
             value = layer.get(key)

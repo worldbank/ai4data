@@ -142,6 +142,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="video.py timing",
                                  description="Read the narration of a piece and print the time of each step, before a recording.")
     ap.add_argument("piece", help="id of the piece, or the path of its folder")
+    ap.add_argument("--cues", action="store_true", help="also print the subtitle cues, to read their division before a recording")
     args = ap.parse_args(argv)
     piece = pieces.find(args.piece)
     spec, meta = piece.spec(), piece.meta()
@@ -166,6 +167,9 @@ def main(argv=None):
     print(line)
     items = cues(spec)
     print("Subtitles:", *captions.report(items), sep="\n  ")
+    if args.cues:
+        for a, _, lines in items:
+            print(f"  {a:>6.1f}   {' / '.join(lines)}")
     for i, step in enumerate(spec["steps"]):
         if step.get("say") and step.get("min", 0) > step["length"] + step["hold"] + 0.05:
             notes.append(f"step {i}: \"min\" keeps the step for {step['min']:.1f} s, "
@@ -175,6 +179,9 @@ def main(argv=None):
         print("Notes:", *notes, sep="\n  ")
     print("An animation of a step has the time in \"stays\" to finish. The review of the stage "
           f"(video.py review {piece.id} --full) takes its frame of each step after that time.")
+    if not args.cues:
+        print(f"`video.py timing {piece.id} --cues` also prints the subtitle cues. A cue that divides a name, "
+              "or an adjective from its noun, is found by reading them.")
     return 0 if low <= total <= high + 15 else 1
 
 

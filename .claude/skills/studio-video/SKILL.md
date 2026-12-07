@@ -19,7 +19,9 @@ before any other step, in this order, and follow them:
 
 `studio/videos/QUICKSTART.md` goes through a first video on a computer
 where the tool is not set up yet. Read it when `studio/videos/.venv` does
-not exist.
+not exist. `studio/videos/PRIMER.md` is a practice on a finished short
+with the result of each command. Use it to test a new setup, or when the
+user asks to try the tool before a piece of their own.
 
 A video is one folder under `studio/videos/pieces/`, and
 `studio/videos/pieces/README.md` lists the videos made so far with their
@@ -50,8 +52,10 @@ sources and status. The reference piece is `pieces/pcn-explainer/`
 4. Write the narration in `pieces/<name>/script.json`, and run
    `.venv/bin/python video.py timing <name>`, which reads the lines with
    the voice and prints the time of each step and the expected length.
-   Change the narration until the length is within the range of the kind,
-   then build the stage in `pieces/<name>/stage.html`.
+   Change the narration until the length is within the range of the kind.
+   Read the subtitle cues that `video.py timing <name> --cues` prints, and
+   change a sentence whose cue divides a name or an adjective from its
+   noun. Then build the stage in `pieces/<name>/stage.html`.
 5. Run the checks before recording. The first two run from the root of the
    repository:
 
@@ -74,7 +78,8 @@ sources and status. The reference piece is `pieces/pcn-explainer/`
    stage review keeps each beat for the time of its narration line, so
    its frame of a beat is the picture at the end of the line, and each
    animation has to be finished in it (`--wait 3` gives a fast pass on
-   the layout while the stage is built). The stage review and the
+   the layout while the stage is built, and `video.py steps` keeps the
+   stage review open after it). The stage review and the
    recording take about as long as the video, so wait for them as
    background tasks. The recording prints the seconds of each narration
    line and one line on the subtitles, which has to report no cue over a

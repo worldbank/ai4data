@@ -23,7 +23,10 @@ environment, the voice models and the recordings stay out of git
 `QUICKSTART.md` goes through a first video from the setup to the handover,
 for a person and for an agent. `video.py steps <name>` prints the steps of
 the process for a piece: those that are done, and the commands of the next
-one.
+one. `PRIMER.md` is a practice on a finished short. `video.py primer`
+copies the short into `practice/`, and the document gives the result of
+each command for it, so a new writer can compare a first run with known
+values before starting a piece.
 
 ## 1. Kinds of video
 
@@ -32,6 +35,7 @@ one.
 | Concept explainer | A method or idea: its definition, its mechanism and its use | A stage page of animated scenes (`pieces/<name>/stage.html`) | `pcn-explainer` |
 | Site walkthrough | How to use a feature of the AI for Data site | The live site, driven by Playwright with an overlay pointer and captions | `document-collection` |
 | How-to on a guide | A procedure from a guide or manual: a short reason, then each step as it is carried out in a tool | A stage page that shows the tool (for example a spreadsheet) changing step by step, with the command for each action | `data-modelling` |
+| Short explainer | One idea on one example, in 60 to 90 seconds, alone or as a part of a series | A stage page of a few scenes, with a silent title card and end screen (section 4, "Short explainers in a series") | `how-search-ranks-passages` |
 
 The program team's direction for methods and notebooks is a concept explainer with
 its own visuals. A walkthrough of a notebook page was tried for PCN and
@@ -48,6 +52,7 @@ embeds the video carries those links.
 studio/videos/
   README.md               this guide
   QUICKSTART.md           a first video, from the setup to the handover
+  PRIMER.md               a practice on a finished short, with the result of each command
   PROCESS.md              the first pass, the review rounds, acceptance and publication
   video.py                the command of the tool (see "Commands" below)
   settings.json           voice, speed and music settings of the standard recording
@@ -64,6 +69,7 @@ studio/videos/
     overlay.js            pointer, ring, caption and title cards for site walkthroughs
     serve.py              the local web server that the stages are loaded from
     settings.py           reads the settings of a recording and the folders of the tool
+    primer.py             copies the practice short into practice/
     pieces.py, listing.py, newpiece.py, series.py, thumbnail.py, publish.py, authorize.py
   kit/stage.css           shared components for every stage; imports the colours from studio/shared/brand/tokens.css
   kit/stage.js            go(), later(), wire(), flow(), carry(), fly(), typeText(), stream(), mapAt(), moveCard()
@@ -71,6 +77,8 @@ studio/videos/
   templates/              one folder per kind of video: explainer, short, howto, walkthrough
     outline.md            the outline that video.py new copies into a piece folder
     placeholders.txt      the texts of the templates that a finished piece does not contain
+  primer/practice-short/  the practice short of PRIMER.md, complete up to the stage
+  practice/               the copy that video.py primer makes (not in git); a pieces folder while it exists
   pieces/                 the videos, one folder each
     README.md             the list of the pieces, written by video.py list --write
     pcn-explainer/        the reference piece
@@ -149,6 +157,7 @@ applies.
 .venv/bin/python video.py steps <name>               # the steps that are done, and the commands of the next one
 .venv/bin/python video.py check <name>               # template text that is left, and files that the stage cannot load
 .venv/bin/python video.py timing <name>              # the narration read by the voice: time of each step, expected length, subtitles
+.venv/bin/python video.py timing <name> --cues       # the same, with the text of each subtitle cue
 .venv/bin/python video.py review <name> --full       # sheets of every beat of the stage, no audio, with layout notes
 .venv/bin/python video.py record <name>              # standard settings from settings.json
 .venv/bin/python video.py review <name> --recording  # sheets of the finished video, one frame per subtitle cue
@@ -156,10 +165,10 @@ applies.
 .venv/bin/python video.py levels <name>              # music level against the voice
 ```
 
-The other commands are `series` (section 4), `thumbnail`, `publish` and
-`authorize` (section 10), and `settings`.
+The other commands are `primer` (`PRIMER.md`), `series` (section 4),
+`thumbnail`, `publish` and `authorize` (section 10), and `settings`.
 `video.py <command> --help` lists the options of a command. The commands
-`list`, `new`, `steps` and `series` need the Python standard library only,
+`primer`, `list`, `new`, `steps` and `series` need the Python standard library only,
 so they also run with `python3` before the recording environment exists.
 
 `video.py record` reads the voice, the speed and the music settings from
@@ -334,10 +343,14 @@ takes over a piece where the work stopped.
    line. An animation that is unfinished in that frame is unfinished in
    the video; it gets a shorter run or a `min` before the recording.
    `--wait 3` gives each beat three seconds, for a fast pass on the layout
-   while the stage is built. A sheet shows each beat at 640x360 with the
+   while the stage is built. `video.py steps` keeps this step open after a
+   fast pass, because its frames do not show whether an animation ends
+   within its line. A sheet shows each beat at 640x360 with the
    step and its call under the frame. With `--full` the command also saves
-   each beat at 1280x720 in `out/<name>/stage/` and prints the elements
-   that overlap or cross the edge of the frame. Fix overlaps, wrapped
+   each beat at 1280x720 in `out/<name>/stage/`, where small text such as
+   a line of code is read, and prints the elements that overlap or cross
+   the edge of the frame. Its last line gives the number of these notes,
+   which is 0 for a layout without such a fault. Fix overlaps, wrapped
    identifiers, empty areas and text that crosses other text before
    recording.
 6. **Record** with `video.py record <name>`.
@@ -347,8 +360,11 @@ takes over a piece where the work stopped.
    and whether the frame is at the end of the narration line or within
    it; the command prints the same labels with the text of each cue. In
    the frames at the end of a line, check that the animation of the line
-   has finished. The sheets also have one frame of the title card and one
-   of the end screen. A frame in the middle of a movement comes from
+   has finished. A step that its `min` keeps on screen after the pause of
+   its line has a second frame with the label "end of the step (min)",
+   and the animation has to be finished in that one. The sheets also have
+   one frame of the title card and one of the end screen. A frame in the
+   middle of a movement comes from
    `video.py review <name> --at <seconds>`, which is the way to look at a
    value or a card on its way to a computed position; the recorder prints
    the seconds of each narration line. Check the length, the subtitle
@@ -364,7 +380,10 @@ takes over a piece where the work stopped.
    for review, with the length, the music level, the open points of the
    checklist in section 8 and a short note of what changed. When an agent
    made the video and no person has listened to it or watched it at full
-   speed, the note says so, because these two checks need a person.
+   speed, the note says so, because these two checks need a person. When
+   no person is at hand to receive the note, it is the closing report of
+   the session, and the row of `rounds.md` keeps the same open points for
+   the person who takes the piece over.
    Feedback goes into `rounds.md`. A
    decision that changes the tool or a rule also gets a row in the history
    of section 11.
@@ -693,10 +712,14 @@ each sentence under 60 characters. A longer sentence is divided into
 cues of similar length, at a comma where it has one, and a sentence under
 20 characters shares a cue with the sentence before it. A writer who
 wants a clause to stay together on screen therefore keeps it under 60
-characters and sets it off with a comma. `video.py timing <name>` lists
-the cues whose division still separates a word from the word after it
-("the number of / cues"); a small change of the sentence moves the
-division.
+characters and sets it off with a comma. The division avoids a line that
+ends on an article, a preposition, a conjunction, an auxiliary verb or a
+number word, because such a word belongs to the word after it.
+`video.py timing <name>` lists the cues in which a line still ends on one
+of these words ("the number of / cues"). A list of words cannot find a
+divided name or an adjective divided from its noun ("an old / link"), so
+the writer reads the cues that `video.py timing <name> --cues` prints
+before the recording. A small change of the sentence moves the division.
 
 Length: Kokoro `af_heart` at speed 1.1 reads about 3.1 words per second.
 Each step also adds about 1 second of settle and pause. PCN has 763 spoken
@@ -766,7 +789,9 @@ load at their own speed.
   line and its pause between them. The division works sentence by
   sentence. It uses the smallest number of cues for a sentence, gives the
   cues and the two lines of a cue similar lengths, and prefers a division
-  after a comma to one after an article or a preposition. An earlier
+  after a comma to one after a word of the list `LEADING` in
+  `tool/captions.py` (articles, prepositions, conjunctions, auxiliary
+  verbs and number words). An earlier
   version filled each line word by word, which left a single word on the
   second line of about one cue in four. The limits are those of
   `check_captions.py` in the explainer videos cookbook: 37 characters, two
@@ -923,3 +948,4 @@ phone.
 | 2026-12-05 | Three videos on a method that has no public repository had their scripts, stages and figures in the pieces folder of this repository | The three pieces moved to a pieces folder outside the repository, together with their review rounds. The rows above keep their findings in general terms. The regression piece of `CONTRIBUTING.md` is now the short `how-search-ranks-passages` |
 | 2026-12-06 | An agent without knowledge of the tool made a stand-alone short from a clean clone with these documents and recorded 21 points of friction. The setup gave no way to get `ffmpeg` without root. A short outside a series had no template, and the outline had no file and no rule for an author who cannot answer. The subtitles of fast lines were over the reading speed. The review sheets were too small to judge a layout and left out the title card and the end screen. The style and facts checks passed on a piece that was still the template. The guide gave the wrong file for `mapAt()` and `moveCard()`, and the row of 2026-11-25 mentions `VIDEOS.md` and `check_setup.py`, which are now `pieces/README.md` and `video.py check` | `QUICKSTART.md` and `video.py steps`; `ffmpeg` from `.ffmpeg/bin` or from the package `static-ffmpeg`; `outline.md` in each new piece, with the answer of the author in its last line; a template for the stand-alone short; `templates/placeholders.txt`, which `video.py check` and `video.py steps` compare a piece with; a longer pause for a fast line and a subtitle report in `video.py record`; `review --full` and `review --at`; frames of the title card and the end screen in `review --recording`; a hash of the script and the stage in the record of a review and of a recording, so that `steps` can tell whether they are current |
 | 2026-12-06 | A second agent without knowledge of the tool made a stand-alone short from a clean clone after the changes of the row above, with no blocker, and recorded 18 points. The subtitle division left a single word on the second line of a cue in 227 of the 968 cues of the existing pieces. The stage review waited three seconds per beat, so an animation longer than its line was found after the recording. The length of a piece was known after the recording only. The frames of the recording review had no time and no step. `video.py steps` showed the video review as done for a recording older than the script, and the handover as done with an empty row in `rounds.md` | A division of each sentence into cues and lines of similar length, with no single word on a second line in the 969 cues of the same pieces; `video.py timing`, which reads the narration with the voice and prints the time of each step and the expected length; a stage review that keeps each beat for the time of its line, with `--wait` for a fast pass; labels under each frame of the review sheets, and the seconds of each narration line in the output of the recorder; the two marks of `video.py steps` corrected; the checks that need a person (listening, watching at full speed) written into the handover |
+| 2026-12-07 | A third agent without knowledge of the tool made a stand-alone short from a clean clone after the changes of the row above. It went through the eight steps with one recording in 29 minutes and recorded 12 points. `video.py steps` showed the stage review as done after a fast pass with `--wait 3`. In 7 of the 21 cues of its video a line ended on a word that belongs to the next one, `video.py timing` listed none of them, and no command printed the cues before the recording. A stage review without a layout note printed no line on the layout. Section 1 of this guide listed three kinds of video and the quickstart four. A new writer had no finished piece to take through the steps with known results | The record of a stage review has its wait, and `video.py steps` keeps step 5 open after a fast pass; a longer list of words that a subtitle line does not end on (auxiliary verbs, conjunctions, further prepositions and number words), with which 34 lines end on such a word in the 971 cues of 435 narration lines, against 68 before, and no cue is over a limit; `video.py timing --cues`, which prints the cues before a recording; a closing line of `review --full` with the number of layout notes; in `review --recording`, a frame at the end of a step that its `min` keeps after its line; the short explainer in the table of section 1; `PRIMER.md` with `video.py primer` and the practice short in `primer/` |

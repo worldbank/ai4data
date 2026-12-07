@@ -32,7 +32,8 @@ The first pass follows the eight steps of section 3 of the production guide.
 For each of them, the table below adds the file that the step leaves behind
 and the check that closes it. `video.py steps <name>` reads these files and
 prints the steps that are done with the commands of the next one, and
-`QUICKSTART.md` goes through the first pass for a first video.
+`QUICKSTART.md` goes through the first pass for a first video, and
+`PRIMER.md` is a practice of steps 5 to 8 on a finished short.
 
 | Step | Output | Check |
 |---|---|---|
