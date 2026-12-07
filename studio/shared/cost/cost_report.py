@@ -174,7 +174,9 @@ def main():
     print(f"Sessions         {len(sessions)}")
     print(f"Responses        {total['n']} ({sum(r['sub'] for r in rs)} by subagents), "
           f"{rs[0]['ts'][:16]} to {rs[-1]['ts'][:16]} UTC")
-    print(f"Rates            USD per million tokens, {price_file['source']}\n")
+    days = sorted({(rates_for(r["model"], prices) or {}).get("read_on", "") for r in rs} - {""})
+    read_on = f", read on {' and '.join(days)}" if days else ""
+    print(f"Rates            USD per million tokens, {price_file['source']}{read_on}\n")
     width = max(len(m) for m in list(by_model) + ["Model"])
     head = (f"{'Model':<{width}} {'calls':>6} {'input':>10} {'write 5m':>11} {'write 1h':>11} "
             f"{'cache read':>13} {'output':>10} {'USD':>10}")
@@ -184,7 +186,7 @@ def main():
     print(row("Total", total, width))
     if total["unpriced"]:
         print(f"\n* {total['unpriced']} response(s) have no price: the model is not in {Path(args.prices).name}, "
-              "or the response ran in fast mode, which has other rates.")
+              "or the response ran in fast mode, which has other rates. update_prices.py reads the current rates.")
     searches = sum(r["searches"] for r in rs)
     if searches:
         print(f"\nWeb searches by the API: {searches}. They are billed per search and are not in the total.")

@@ -38,8 +38,39 @@ the cost in US dollars.
 
 ## Rates
 
-`prices.json` has the rates in US dollars per million tokens and a `source`
-line with the pricing page and the date on which the rates were read. The
-rates are not updated by the script. When a model is added or a rate
-changes, the rates are read again from the pricing page, and the date in
-the `source` line is changed with them.
+`prices.json` has the rates in US dollars per million tokens. The file is a
+snapshot, so the report prices the same sessions at the same cost until the
+file is written again. Each model in the file has a `read_on` date, which is
+the day of the last reading of its rates, and the report prints this date
+with the source of the rates.
+
+`update_prices.py` reads the current rates and compares them with the file.
+
+```
+python3 studio/shared/cost/update_prices.py            # compare, no file is changed
+python3 studio/shared/cost/update_prices.py --write    # compare and write prices.json
+```
+
+The Claude API has no endpoint for prices. The script therefore reads two
+public sources that need no key. The first is the
+[pricing page](https://platform.claude.com/docs/en/about-claude/pricing) of
+the Claude documentation, which is also served as Markdown. The second is
+the [model list of OpenRouter](https://openrouter.ai/api/v1/models), a JSON
+API that has the same five rates for each Claude model. The script takes the
+rates of a model when both sources have the model and the five rates are
+equal. This comparison catches a change in the format of the page, because
+a table that is read wrongly no longer agrees with the list.
+
+- When the two sources differ on a model, the script prints both values and
+  the model keeps the rates already in the file. The pricing page is the
+  reference in this case.
+- A model whose rate depends on the size of the prompt is left out, because
+  the report prices a model with one set of rates. Its responses are
+  counted without a price.
+- The rates are the standard rates. Fast mode and batch processing have
+  other rates, and the file does not have them.
+- A model that is no longer in the sources stays in the file with its
+  earlier rates and its earlier date.
+- The comparison ends with exit code 0 when the file has the current rates,
+  1 when a rate differs or a model is new, and 2 when a source cannot be
+  read. A scheduled job can therefore run it as a check.
