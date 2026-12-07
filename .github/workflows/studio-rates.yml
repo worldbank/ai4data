@@ -1,0 +1,44 @@
+name: Studio rates
+
+# Compares the rates in studio/shared/cost/prices.json with the pricing page
+# of the Claude documentation and the public model list of OpenRouter. The
+# comparison runs once a week, on request, and on a pull request that changes
+# the cost files or this workflow. It needs network access, so it is separate
+# from the Studio checks, which run without it.
+#
+# The run fails when a rate differs, when a model is new, when the two sources
+# differ on a model, or when a source cannot be read. After a failure,
+# `python3 studio/shared/cost/update_prices.py --write` writes the file again,
+# and the change goes into a pull request. The summary of the run has the
+# table of the comparison.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "studio/shared/cost/**"
+      - ".github/workflows/studio-rates.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    # The weekly run belongs to the main repository; a fork does not repeat it.
+    if: github.event_name != 'schedule' || github.repository == 'worldbank/ai4data'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rates in prices.json match the two public sources
+        run: |
+          set +e
+          python studio/shared/cost/update_prices.py > rates.txt
+          code=$?
+          cat rates.txt
+          { echo '```'; cat rates.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code

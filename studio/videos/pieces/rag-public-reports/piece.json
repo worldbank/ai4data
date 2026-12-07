@@ -1,0 +1,10 @@
+{
+  "kind": "explainer",
+  "status": "recorded",
+  "note": "Found too technical and dense, and the shorts cover its content",
+  "source": "Thirteen published World Bank economic updates for Kenya and Uganda. `ai-applications/rag-public` has the list of sources with checksums, the retrieval runs and the recorded answers",
+  "recorded": {
+    "date": "2026-10-25",
+    "seconds": 290
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "walkthrough",
+  "status": "recorded",
+  "note": "Acceptance not recorded",
+  "source": "The Document collection page of the published site on the day of the recording",
+  "needs": "The published site has to answer. A new recording shows the site as it is on that day, so the script is checked against the page first",
+  "recorded": {
+    "date": "2026-10-24",
+    "seconds": 79
+  }
+}

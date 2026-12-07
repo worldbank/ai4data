@@ -1,0 +1,368 @@
+---
+id: publishing
+title: "7. Publishing and upkeep"
+sidebar_label: "7. Publishing"
+sidebar_position: 7
+description: How a video is published and kept current with an AI agent. The chapter covers hosting on the organization's own site or on a video platform with a privacy-enhanced embed, the pages that embed the video, the catalogue record as a schema.org VideoObject written from a video card, and the agent's check of the published videos at each release, after which affected videos are made again or withdrawn.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 7. Publishing and upkeep
+
+**Question:** How is a video published, catalogued, and kept current, and what does the agent do after the sign-off?
+
+## Rationale
+
+A video helps the reader of a release when it is placed beside the
+figures that it explains. On a platform channel alone, it is found by
+the visitors of the platform, but a reader of the release page does not
+see it. It is therefore embedded on the pages that discuss its topic,
+with its transcript, its sources, and the disclosure of its voice, and it
+is described in the organization's catalogue like any other product.
+
+A catalogue record makes the video findable by software. When the record
+is written in the schema.org vocabulary and embedded in the page, search
+engines and catalogues can read what the video is, how long it lasts,
+which data it uses, under which licence it is published, and that it has
+captions and a transcript. It also links the video to its sources by
+their identifiers, and this link is what makes upkeep possible.
+
+Upkeep is needed because a video gives the figures of one release. After
+a revision of that release, the video says something that is no longer
+true. With a few videos, an organization can remember which release each
+one uses, but this stops working as the number grows. At each release, an
+agent can do the comparison, because the figures of a video are in its
+step script and the sources are in its catalogue record. It can also make
+the video again from the same files. This takes less work than the first
+production, because the outline, the stage, and the unchanged lines of
+the narration stay as they are.
+
+## Target state
+
+- Each video is hosted where the organization controls its availability, and the master files are in the organization's archive.
+- Each video is embedded on the pages that discuss its topic, with its transcript, its sources, and its disclosure.
+- Each video has a catalogue record with its duration, its sources, its captions, its licence, and its narration disclosure.
+- At each release or revision, the agent lists the videos that use the changed data, and a person decides whether each one is kept, made again, or withdrawn.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | Host the video with recipe 7.1 and embed it on the release page with recipe 7.2. |
+| **AI-ready** | Have the agent write the catalogue record of recipe 7.3 for each video, and run the upkeep of recipe 7.4 at each release. |
+| **AI-native** | Generate the catalogue record from the video card at each recording. Start the agent's upkeep run from the release process, so that the list of affected videos is ready on the day of the release. |
+
+:::info[Running example]
+The team publishes the release video on the organization's own site and
+embeds it on the release page and on the methodology page of the survey.
+Its catalogue record is written by the agent from
+[video_card.json](pathname:///cookbook-files/explainer-videos/video_card.json),
+and it lists the survey round `EX-LFS-2025-Q2` and the report
+`EX-REP-2025-02` as sources. When the final figures for the second
+quarter are published, the agent's upkeep run reports that the video
+depends on them, and the team has it made again.
+:::
+
+## Recipes
+
+<Recipe title="7.1 Host the video on the organization's site or with a privacy-enhanced embed" level="Foundational" skills="Web team with the dissemination officer; an AI agent for the files" time="Half a day to set up, then minutes per video">
+
+**Result:** the video plays from a host that the organization controls,
+or from a platform whose privacy terms it has read, and the captions are
+available in the player.
+
+A video is commonly hosted on the organization's own website or on a
+video platform. On its own website, the organization can serve the MP4
+file with the HTML `video` element, which takes a caption file through a
+`track` element of kind `captions`. It then keeps full control of the
+file and of the data that the page records about its viewers. A video
+platform provides streaming at several
+qualities and a large audience, and its embed loads the platform's player
+on the organization's page. YouTube offers a privacy-enhanced mode, which
+is used by changing the embed address from `www.youtube.com` to
+`www.youtube-nocookie.com`. For that mode, the platform says that views
+of the embedded video are not used to personalize the viewer's browsing
+experience or the advertising shown outside the organization's site.
+
+For either host, the agent prepares the files of the publication after
+the sign-off. These are the MP4, the caption file, a poster image, and
+the embed code. For a platform, the agent also writes the title, the
+description, the chapter titles, and the lines on sources and on the
+voice in a text file beside the step script. This text is then reviewed
+with the narration, and it is the same after the video is made again.
+Uploading the video or publishing it on the website is then done by a
+person.
+
+1. Keep the master files (the MP4, the caption file, the step script, and
+   the stage page) in the organization's archive, whatever the host.
+2. On the organization's site, publish the video with the `video`
+   element, the caption file, and no automatic start. WCAG 2.2 requires a
+   way to pause or stop audio that plays automatically for more than
+   three seconds (success criterion 1.4.2), and a video that does not
+   start by itself avoids the question.
+3. On a platform, upload the caption file with the video and the text
+   that the agent prepared, and embed the video in the privacy-enhanced
+   mode where the platform offers one.
+4. Check that the captions can be turned on in the player on a phone and
+   in a desktop browser.
+
+With the addresses of the running example, a page on the organization's
+site embeds the video as follows.
+
+```html
+<video controls preload="metadata" width="1280" height="720"
+       poster="https://stats.example/videos/lfs-2025-q2.jpg">
+  <source src="https://stats.example/videos/lfs-2025-q2.mp4" type="video/mp4">
+  <track kind="captions" srclang="en" label="English"
+         src="https://stats.example/videos/lfs-2025-q2.vtt" default>
+</video>
+```
+
+**Worked example.** The team hosts the release video on the
+organization's site with the element above and keeps the files in the
+archive folder of the release, and the organization's video channel has
+a copy for its subscribers. For that copy, the agent took the start time of
+each chapter from the caption file, and the officer uploaded the video
+with the same captions.
+
+**What this does not do.** The recipe chooses a host, but it does not
+assess the platform's terms. These terms are read by the organization's
+data protection officer before a platform's player is embedded on its
+pages.
+
+</Recipe>
+
+<Recipe title="7.2 Embed the video on the pages that discuss its topic" level="Foundational" skills="Dissemination officer with an AI agent; web team" time="An hour per video">
+
+**Result:** the video appears on the pages where a reader meets its
+topic, with the transcript, the sources, the date of the figures, and the
+disclosure of the voice beside it.
+
+The video was made for a reader of the release page who sees a figure and
+does not know what it means. It therefore goes on the pages where that
+reader is, which are the release page, the methodology page, and the
+glossary entry of the concept. By reading the site for the terms of the
+topic, the agent can find these pages, and it proposes a place on each
+page near the figures or the definitions that the video explains. Around
+the video, the page gives what the video cannot give: the transcript for
+searching and quoting, links to the sources, the release of the figures,
+and the line on how the narration was made.
+
+1. Ask the agent to list the public pages that discuss the topic and to
+   propose where the video goes on each.
+2. Read the list and remove the pages on which the video would distract,
+   such as a table page that users open for a download.
+3. Have the agent draft the block below the video: the transcript or a
+   link to it, the sources with links, the sentence "The figures are
+   those of the release of" with the release date, and the disclosure
+   line of chapter 5.
+4. Have the web team embed the video and the block, and link to the
+   video from the catalogue record of recipe 7.3.
+
+**Worked example.** The agent listed five pages that mention the
+unemployment rate. Of these, the team kept the release page, where the
+video is placed under the release table, and the methodology page of the
+survey, where it is placed beside the definitions. It left out three
+table pages.
+Under the video, each page shows the transcript in an expandable section,
+the links to `EX-LFS-2025-Q2` and `EX-REP-2025-02`, the line "The figures
+are those of the release of 20 August 2025", and the disclosure.
+
+**What this does not do.** The recipe places the video on the
+organization's own pages. Whether the video is shared on social media or
+in newsletters is a decision of the communication plan, which this guide
+does not cover.
+
+</Recipe>
+
+<Recipe title="7.3 Have the agent write the catalogue record of the video" level="AI-ready" skills="Dissemination officer or metadata officer with an AI agent" time="Fifteen minutes per video">
+
+**Result:** the video has a schema.org VideoObject record, which is
+embedded in the page that hosts the video and kept in the organization's
+catalogue.
+
+schema.org is a vocabulary that search engines agree on for describing
+things on web pages, and VideoObject is its type for a video. Such a
+record is written in JSON-LD, which is JSON with the vocabulary attached,
+and it is embedded in the page in a `script` element of type
+`application/ld+json`. The script `video_record.py` writes the record
+from a video card, which is a short JSON file. When the video is signed
+off, the agent fills the card with the title and the sources from the
+fact sheet, the disclosure from the production guide, and the duration
+from the recorded file. Its fields correspond to the record as follows.
+
+| Card field | Record property | Content |
+|---|---|---|
+| `title`, `description` | `name`, `description` | The title and a description of the content; the disclosure is added at the end of the description. |
+| `duration_seconds` | `duration` | The length measured on the MP4 file, written as an ISO 8601 duration. |
+| `sources` | `isBasedOn` | The datasets and documents the video uses, with their identifiers. |
+| `captions`, `captions_url` | `caption`, `transcript` | The caption file, and the transcript taken from its text. |
+| `license` | `license` | The licence under which the video is published. |
+| `narration` | `digitalSourceType` | For a synthetic narration, `CompositeSyntheticDigitalSource`, the IPTC code for a composite of elements of which at least one is generated by AI. |
+
+In addition to the fields of the table, the record lists the
+accessibility features `closedCaptions` and `transcript` and the access
+modes `auditory` and `visual`, from the vocabulary that schema.org uses
+for these properties.
+
+1. Have the agent fill the video card after the sign-off. It measures the
+   duration on the MP4 file, for example with `ffprobe`.
+2. Have the agent run the script, which fails when a required field is
+   missing or when a synthetic narration has no disclosure with the word
+   "synthetic".
+3. Read the card against the fact sheet: the title, the sources, and the
+   licence are decisions of the organization.
+4. Embed the record in the page that hosts the video, add it to the
+   organization's catalogue, and test the published page with the
+   schema.org validator.
+
+```bash
+python video_record.py video_card.json --out video_record.jsonld
+```
+
+```text
+wrote video_record.jsonld: VideoObject 'Labour Force Survey, second quarter 2025: headline figures and definitions'
+duration PT3M31S, 2 sources, transcript of 517 words, narration synthetic
+note: duration taken from the last caption cue; measure the MP4 and put it in the card
+result: PASS
+```
+
+For the running example, the record begins as follows (abridged).
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "identifier": "lfs-2025-q2-explainer",
+  "name": "Labour Force Survey, second quarter 2025: headline figures and definitions",
+  "inLanguage": "en",
+  "duration": "PT3M31S",
+  "uploadDate": "2025-08-20",
+  "isBasedOn": [
+    {"@type": "Dataset", "identifier": "EX-LFS-2025-Q2", "name": "Labour Force Survey, second quarter 2025", "url": "https://stats.example/data/EX-LFS-2025-Q2"},
+    {"@type": "Report", "identifier": "EX-REP-2025-02", "name": "Labour market report 2025 Q2", "url": "https://stats.example/reports/EX-REP-2025-02"}
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "accessibilityFeature": ["closedCaptions", "transcript"],
+  "digitalSourceType": "https://schema.org/CompositeSyntheticDigitalSource"
+}
+```
+
+**Worked example.** The agent's first card had no measured duration, so
+the script took the duration from the last caption cue and reported this
+in a note. Because the video continues for the closing pause after the
+last cue, the agent measured the MP4, entered the duration in the card,
+and ran the script again before the record was published.
+
+**What this does not do.** The script writes the record from the card. It
+does not check that the addresses resolve or that a particular search
+engine shows the video. These are shown by the validator and by a search
+after publication.
+
+</Recipe>
+
+<Recipe title="7.4 Have the agent check the videos at each release" level="AI-ready" skills="Head of dissemination and the owner of the source, with an AI agent" time="An hour per release, plus the new recording">
+
+**Result:** at each release and each revision, the agent has listed the
+videos that use the changed data with a proposal for each, and each
+affected video has been kept with its label, made again, or withdrawn by
+a decision of a person.
+
+A video gives figures for a reference period. When a new release
+concerns a later period, the video is not wrong, because it still
+explains the earlier release correctly, and its title and its page say
+which release that is. It becomes wrong after a revision of the same
+period, and also after the publication of final figures that the video
+calls provisional. To find the affected videos, the agent searches the
+catalogue records for the identifiers of the changed datasets, and it
+compares the figures in the step script of each video found with the new
+table, as in recipe 1.3. A person then decides, since a withdrawal or a
+new version of a published video is a decision of the organization.
+
+1. At each release and revision, give the agent the new table and the
+   identifiers of the changed datasets. Ask for the list of videos that
+   use them, with the changed figures and a proposal for each video.
+2. Decide for each video. It is kept when the release concerns a later
+   period and its title and page show its release. It is made again after
+   a revision or a change of status. It is withdrawn when the method has
+   changed and the video no longer describes it.
+3. To make a video again, the agent updates the fact sheet, the step
+   script, and the stage and runs the checks of chapters 5 and 6. The
+   review points of recipe 2.4 and the sign-off of recipe 6.4 apply as
+   for a new video, but the reviewers can concentrate on the changed
+   lines, which the agent lists.
+4. Publish the new version at the same address, and have the agent
+   update the record with the new duration, a `dateModified`, and a
+   `version`.
+5. Keep the previous version in the archive with its sign-off record.
+
+**Worked example.** When the office publishes the final figures for the
+second quarter of 2025, the agent's search for `EX-LFS-2025-Q2` returns
+the release video. Its report lists the steps in which the video calls the
+unemployment rate of 6.1 percent provisional. This statement is out of
+date once the final figure is published, whatever its value, so the
+report proposes a new version. After the head of dissemination agrees,
+the agent updates the fact sheet and the affected steps with the final
+figures and their status and records the video. The team then reviews
+the changed lines, signs the new version off, and archives the first
+one.
+
+**What this does not do.** The search finds the videos that list the
+changed dataset as a source. When a video uses a figure without listing
+its source, it is found by reading alone, which is why the fact sheet and
+the card of a video list all of its sources.
+
+</Recipe>
+
+## Implementation options
+
+- **Hosting.** Videos can be on the organization's own web server or content delivery network, on a video platform with a privacy-enhanced embed, or on both, with the organization's site as the address in the catalogue record.
+- **Platform text in a file.** For a platform upload, the title, the description, the chapters, the tags, and the thumbnail can be kept in one file per video and checked by a script before the upload. Chapter times can be taken from the caption file, so that they follow the recording after a new version.
+- **Streaming formats.** For long or popular videos, an adaptive streaming format such as HLS or DASH serves a suitable quality to each device. A single MP4 file suits an explainer of five minutes.
+- **Catalogue.** Records can be kept in the organization's data catalogue beside the dataset records or in the content system of the website, provided that they have the source identifiers.
+- **Metadata schema.** Where an organization documents its products with the World Bank metadata schemas, it can describe a video with the schema for videos, which the Metadata Editor supports, and generate the schema.org record from it.
+
+## World Bank examples
+
+- In the [AI-Ready Data Dissemination](/cookbook/ai-ready-dissemination/find) cookbook, schema.org Dataset records are embedded in series pages, and recipe 7.3 extends this practice to videos.
+- Videos of the AI for Data repository are produced with its [video tool](https://github.com/worldbank/ai4data/tree/main/studio/videos). For review, the tool's guide requires the MP4 and the caption file to be sent together.
+- A published video of the tool has an upload file beside its step script, such as [`pieces/pcn-explainer-v2/youtube.json`](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/pcn-explainer-v2/youtube.json). For the Proof-Carrying Claims short, this file contains the title, the description, four chapters, the links, the tags, the platform settings, the thumbnail page, and the entry for the website's video list. Its lines under "About this video" give the two Data360 indicators with their licence, say that the answers shown were recorded from a model and are shortened on screen, and disclose the synthetic voice.
+- The tool's command `video.py publish` checks an upload file and writes the description that it would send, and it uploads only with the option `--upload`. It takes the start of each chapter from the first caption cue that begins with the chapter's phrase. With `video.py thumbnail`, the tool renders a thumbnail page to a PNG of 1280 by 720 pixels.
+- Section 10 of the tool's guide records a limit of the platform. When a video is uploaded through an API project that has not passed the platform's audit, it is locked as private, so until the audit the upload is made by hand with the files and the text that the check prepares.
+
+## Resources
+
+- [schema.org VideoObject](https://schema.org/VideoObject): the type of the catalogue record of recipe 7.3 and its properties.
+- [IPTC digital source type](https://cv.iptc.org/newscodes/digitalsourcetype/): the controlled vocabulary behind `digitalSourceType`, with the definition of a composite with synthetic elements.
+- [Schema.org Accessibility Properties for Discoverability Vocabulary](https://w3c-cg.github.io/a11y-discov-vocab/latest/): the values `closedCaptions`, `transcript`, `auditory`, and `visual` used in the record.
+- [HTML Living Standard, the track element](https://html.spec.whatwg.org/multipage/media.html#the-track-element): the element that attaches the caption file to the video in recipe 7.1.
+- [YouTube privacy-enhanced mode](https://support.google.com/youtube/answer/171780): the platform's description of the embed address used in recipe 7.1.
+- [video_card.json](pathname:///cookbook-files/explainer-videos/video_card.json) and [video_record.py](pathname:///cookbook-files/explainer-videos/video_record.py): the card of the running example and the script that writes its record.
+
+## Common mistakes
+
+- **A video on a platform channel alone.** Readers of the release page, who need it, do not see it.
+- **A record without sources.** Without them, the agent's search cannot find the video when its data change.
+- **A duration taken from the captions.** Because the video continues after the last caption, the record gives a length that is too short.
+- **A provisional figure left in a video after the final release.** Viewers are told that a figure may change after it has been finalized.
+- **A new version published without review.** The agent changes a few lines quickly, but a changed figure needs the same comparison with the source as in the first version.
+
+## Verification
+
+- **Embed check.** On the pages listed in recipe 7.2, the video plays with captions on a phone and in a desktop browser.
+- **Record check.** The schema.org validator reads the record on the published page without errors, and the record lists the sources of the fact sheet.
+- **Upkeep check.** At the last release, the agent's run of recipe 7.4 was made and its result recorded with the decisions.
+
+## Checklist
+
+<Checklist id="explainer-videos-publishing" items={[
+  'Master files kept in the organization\'s archive',
+  'Video hosted with captions in the player and no automatic start',
+  'Pages for the video listed by the agent and chosen by the team',
+  'Transcript, sources, release date, and disclosure beside the video',
+  'Catalogue record written from the video card and embedded',
+  'Videos checked by the agent against each release and revision',
+  'Decision on each affected video made by a person',
+]} />

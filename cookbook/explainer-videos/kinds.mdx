@@ -1,0 +1,303 @@
+---
+id: kinds
+title: "1. Kinds of video"
+sidebar_label: "1. Kinds"
+sidebar_position: 1
+description: The four kinds of video covered by this cookbook (long concept explainers, short explainers, site walkthroughs, and how-to videos for training), the material an AI agent produces for each kind, the test of whether a topic needs a video, and the topic list that records the decisions.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 1. Kinds of video
+
+**Question:** Which kinds of video can a team produce with an AI agent, and which kind suits a topic?
+
+## Rationale
+
+Because the kind of a video decides how it is built, it is chosen before
+any other work starts. For a concept explainer, the AI agent writes a web
+page of animated scenes. For a site walkthrough, it writes a list of pages
+and clicks that an automated browser plays on the live website. A how-to
+video for training needs a page that shows a tool, such as a spreadsheet,
+as it changes at each step of a procedure. These are different pieces of
+work, and the agent needs to know which one it has been asked for. When
+the first explainer was made with the video tool of the AI for Data
+repository, a walkthrough of a notebook page was tried for a method and
+rejected, because it showed the page but did not explain the method.
+
+In all four kinds the agent drafts the facts and the narration, builds
+what appears on screen, and runs the recording, while people decide which
+videos to make, check the facts against the source, and sign off the
+result. Chapter 2 describes this division of work step by step. Before
+production starts, the agent can also read the questions that the user
+service receives and propose the topics that a video would answer, which
+is the subject of recipe 1.2.
+
+Even when an agent does the production work, a video still costs more to
+keep current than a page. It has to be remade when its figures or its
+method change, and a reader cannot search it or copy a figure from it.
+The decision to make a video is therefore taken per topic and recorded,
+together with the topics that stay as a page, a chart, or a table.
+
+## The four kinds
+
+The table lists the kinds with one video of each kind made with the
+[video tool](https://github.com/worldbank/ai4data/tree/main/studio/videos).
+Chapters 3 and 4 show how each kind is produced.
+
+| Kind | Used for | Length | On screen | Built by the agent as | Example |
+|---|---|---|---|---|---|
+| Long concept explainer | A method or an idea with its steps and its failure cases | Three to five minutes | Animated scenes in a fixed sequence, with real values from the source | A stage page (one HTML file) and a step script | Proof-Carrying Claims explainer, 4 min 58 s |
+| Short concept explainer | One idea, alone or as one part of a series | 60 to 90 seconds, 150 to 230 words | Three to five scenes on one example | A stage page from the short template and a step script | Proof-Carrying Claims short, 91 seconds, 215 spoken words |
+| Site walkthrough | Finding or using a feature of a website | One to two minutes | The live website with a pointer, a highlight ring, and captions | A step script of pages, clicks, and highlights | "Using the Document collection", 1 min 19 s, 11 steps |
+| How-to video for training | A procedure from a guide or a manual, carried out in a tool | As long as the procedure needs | The tool, for example a spreadsheet, as it changes at each step, with the command for the step | A stage page that shows the tool, and a step script | "From a report table to machine-readable data", 5 min 46 s, 39 steps |
+
+A stage page is a web page with one section per scene, and a step script
+is a JSON file that lists what happens on screen and what the voice says
+at each moment. Chapter 2 introduces both files.
+
+## Target state
+
+- The team knows the four kinds of video and what the agent builds for each.
+- Each proposed video has passed a written test of why a video serves the topic better than a page, a chart, or a table.
+- The agent screens the recurring questions of users and proposes topics with the evidence for each, and a person takes the decision.
+- A topic list records the kind, the sources, the owner, and the status of each video, and it includes the topics that stay as text, charts, or tables.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | Test the topic of the first video and choose its kind with recipe 1.1. |
+| **AI-ready** | Have the agent screen the user questions with recipe 1.2, and keep the topic list of recipe 1.3. |
+| **AI-native** | Link the topic list to the identifiers of the source datasets, so that the agent lists the affected videos when a release is published. |
+
+:::info[Running example]
+The dissemination team of the example organization considers four
+topics: the second-quarter 2025 Labour Force Survey release, the youth
+unemployment rate, the download of the release table from the data
+portal, and the calculation of a quarterly change in a spreadsheet.
+Because the definitions of employment and unemployment and the
+calculation of the rates proceed in steps, the release becomes a long
+concept explainer. The youth rate stays as a chart on the release page,
+while the download becomes a site walkthrough and the calculation a
+how-to video. Chapter 4 produces these two videos.
+:::
+
+## Recipes
+
+<Recipe title="1.1 Test a topic and choose its kind of video" level="Foundational" skills="Dissemination officer with the owner of the source" time="An hour per topic">
+
+**Result:** the team has a written decision for the topic. This decision
+is a video of one of the four kinds, or a page, a chart, or a table, and
+it has a reason of one or two sentences.
+
+A video presents information in a fixed order and at a fixed pace. This
+suits content in which each step depends on the one before, and it suits
+readers who would not read a methodology note. It does not suit content
+that a reader wants to look up or compare, because a table or a chart
+shows all of it at once. With the four conditions below, this judgement
+is made explicit, so that two people on the team reach the same decision
+for the same topic. Once a video is chosen, its kind follows from what
+the viewer needs to do after watching: understand a method, find
+something on a website, or carry out a procedure.
+
+1. Write the topic as one sentence about what the viewer will understand
+   or be able to do after the video, for example "how the unemployment
+   rate is calculated from the survey".
+2. Check the four conditions. The topic has a sequence, such as steps, a
+   classification, or a calculation. It has a published source with an
+   owner. Users ask about it repeatedly. Its method or definitions change
+   less often than its figures, so that the video stays valid across
+   several releases or can be remade with new figures.
+3. Choose a video when all four conditions are met. Otherwise choose a
+   chart when the point is a change over time or a comparison, a table
+   when readers need to look up values, and a page of text when the topic
+   is a list of facts without an order.
+4. Choose a concept explainer when the viewer needs to understand a
+   definition, a calculation, or a method. Use the long form when the
+   viewer needs the steps of the method, and the short form when the
+   topic is one idea or the viewer is a general reader.
+5. Choose a site walkthrough when the viewer needs to find, filter, or
+   download something on the organization's website.
+6. Choose a how-to video when the viewer needs to carry out a procedure
+   from a guide or a manual in a tool. This is the kind used for
+   training.
+7. Where a topic has both a concept and a website feature, make two
+   videos. Because the website changes more often than the method, a
+   concept explainer that also shows the website dates quickly.
+
+**Worked example.** The team wrote the release topic as "what the
+second-quarter 2025 Labour Force Survey release reports, and how its
+rates are defined". This topic has a sequence, because the survey first
+classifies each person and the rates are then calculated from the groups.
+Its source is the release table and the labour market report
+`EX-REP-2025-02`, owned by the labour statistics unit. The user service
+had received repeated questions about the difference between the
+unemployment rate and the share of adults without a job. Its definitions
+follow the international standard and change rarely. All four conditions
+were met, and the viewer needs the steps of the calculation, so the team
+chose a long concept explainer. The youth rate failed the first
+condition, because it is one figure with a previous value, and it stays
+as a chart.
+
+**What this does not do.** The test does not estimate the audience or the
+cost of a video. When a team can keep only a few videos current, it ranks
+the topics that pass the test by the number of questions that the user
+service receives about each. The recipe also covers only four kinds of
+video, and an interview, a recorded presentation, or a clip for social
+media follows other practices.
+
+</Recipe>
+
+<Recipe title="1.2 Screen user questions for topics with an AI agent" level="AI-ready" skills="Dissemination officer with an AI agent" time="Half a day for a quarter of questions">
+
+**Result:** the agent has grouped the questions that users asked into
+candidate topics. For each candidate it has written the evidence for the
+four conditions and a proposed decision, and a person has accepted or
+changed each proposal.
+
+The third condition of recipe 1.1 asks whether users return to a topic,
+and the evidence for it is in records that nobody has time to read in
+full: the log of the user service and the search terms of the website. An
+agent can read a quarter of these records in one pass and group the
+questions by the concept behind them. When several users ask about the
+meaning of the same figure, the question is about a concept, and a
+concept can be explained once in a video. Because the agent can search
+the catalogue for the source of each candidate topic, it also checks the
+other three conditions against the organization's published material.
+Since its proposals depend on how it grouped the questions, the decision
+stays with a person.
+
+1. Export the questions of the user service for a period and the search
+   terms of the website, and remove names, addresses, and other personal
+   details before the agent reads them.
+2. Give the agent the export, the four conditions and the kinds of recipe
+   1.1, and access to the organization's catalogue or website.
+3. Ask the agent to group the questions by concept and to write one row
+   per group. Each row gives the topic sentence, the number of questions,
+   three example questions, the source that the agent found, the result
+   of each condition, and a proposed decision and kind.
+4. Read the rows with the owner of each source. Open the example
+   questions of a group before accepting it, because a group can mix two
+   concepts.
+5. Enter the accepted and the rejected proposals in the topic list of
+   recipe 1.3.
+
+**Worked example.** The team exported the user service log of the second
+quarter and gave it to the agent with the four conditions. For the
+largest group, which contained the questions on the difference between
+the unemployment rate and the share of adults without a job, the agent
+proposed a long concept explainer with the release table and the report
+`EX-REP-2025-02` as sources. A second group asked where the release table
+can be downloaded, for which the agent proposed a site walkthrough. The
+officer opened the example questions of a third group, on the youth rate,
+and found that it mixed questions about the definition of youth with
+requests for the latest figure. As a result, the team kept the chart for
+the figure and added the definition of the age group to the explainer.
+
+**What this does not do.** The agent counts the questions that reached
+the user service. It has no information about the users who did not ask.
+Its grouping is a proposal, and a different run can draw the groups
+differently, which is why step 4 reads the example questions.
+
+</Recipe>
+
+<Recipe title="1.3 Keep a topic list that the agent reads at each release" level="AI-ready" skills="Head of dissemination with an AI agent" time="An hour to set up, then minutes per release">
+
+**Result:** the team has one table of the proposed, made, and rejected
+videos with the kind, the sources, the owner, and the status of each. At
+a release, the agent reports which videos the release affects.
+
+The topic list is the register of the organization's videos. It records
+the decision of recipe 1.1 for each topic, including the topics that stay
+as text or charts, so that a rejected topic is not proposed again without
+a new reason. It also records the sources of each video by their
+identifiers. These identifiers are what the agent searches when a dataset
+is released: it finds the videos that use the dataset, compares the
+figures in their step scripts with the new release table, and reports the
+videos in which a spoken or displayed figure has changed. The list has
+one row per topic and the following columns.
+
+| Column | Content |
+|---|---|
+| Topic | The sentence of recipe 1.1 step 1. |
+| Decision | Video, chart, table, or page, with the reason. |
+| Kind | Long explainer, short explainer, site walkthrough, or how-to. |
+| Sources | Identifiers of the datasets and documents the video uses. |
+| Owner | The role that answers for the facts. |
+| Status | Proposed, in production, published, to be remade, or withdrawn. |
+
+1. Create the list as a file that the agent can read and edit, such as a
+   CSV file or a Markdown table in the folder of the videos.
+2. Add the topics tested with recipes 1.1 and 1.2, including the rejected
+   ones.
+3. At each release, ask the agent to find the videos whose sources
+   include the released dataset and to compare their figures with the new
+   table. Where a figure has changed, the agent marks the video
+   "to be remade" and gives the old and the new value.
+4. Read the agent's report with the owner of the source and decide which
+   videos are remade or withdrawn (chapter 7).
+
+**Worked example.** After the first review, the team's list has four rows.
+
+| Topic | Decision | Kind | Sources | Owner | Status |
+|---|---|---|---|---|---|
+| The second-quarter 2025 release and the definitions of its rates | Video: the definitions and the calculation proceed in steps | Long explainer | `EX-LFS-2025-Q2`, `EX-REP-2025-02` | Labour statistics unit | In production |
+| The youth unemployment rate | Chart: one figure with a previous value | | `EX-LFS-2025-Q2` | Labour statistics unit | Published as a chart |
+| Downloading the release table from the data portal | Video: users ask where the table is | Site walkthrough | | Web team | Proposed |
+| Calculating a quarterly change from the release table in a spreadsheet | Video: a procedure of the portal's user guide | How-to | `EX-LFS-2025-Q2` | Web team | Proposed |
+
+**What this does not do.** The agent finds a changed figure only when the
+video's sources are listed by identifier and the figures are in the step
+script. When a change of method leaves the figures as they were, it is
+not found this way, so the owner of the source reads the list at each
+release as well.
+
+</Recipe>
+
+## Implementation options
+
+- **A short beside a long explainer.** One method can have both forms. For Proof-Carrying Claims, the explainer shows the steps of the method in 4 min 58 s, and the short shows two wrong answers of a current model and the idea of the method for a viewer who does not need the steps.
+- **A series of shorts.** A topic with several ideas becomes a series of shorts with one idea in each. Such a short can then be embedded on the page about its idea and remade on its own. Recipe 3.4 covers the plan of a series.
+- **A page with an embedded video.** Here the video is one element of the release page or the methodology page. This page keeps the table and the text, and the video explains the concept beside them (chapter 7).
+- **A topic list in the content system.** When a team plans its releases in a content system, it can keep the list there, provided the agent can export it and the source identifiers are a field of their own.
+
+## World Bank examples
+
+- The [production guide of the video tool](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md) in the AI for Data repository defines the kinds of video and the short form. It also records the decision to use concept explainers for methods.
+- Long concept explainers made with the tool include the [Proof-Carrying Numbers](/docs/pcn/) explainer (3 min 25 s in its published version), an explainer on preparing documents for retrieval (4 min 46 s), and the Proof-Carrying Claims explainer (4 min 58 s).
+- The short on Proof-Carrying Claims has 215 spoken words and lasts 91 seconds. In the file [`pieces/ai-applications/series.json`](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/ai-applications/series.json), a series of shorts is planned in six parts that use one example.
+- The site walkthrough [`pieces/document-collection/script.json`](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/document-collection/script.json) shows how to open and read the document collection of a training session. The how-to [`pieces/data-modelling/script.json`](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/data-modelling/script.json) turns a table of a statistical report into machine-readable data and applies one spreadsheet command at a time.
+
+## Resources
+
+- [Release table](pathname:///cookbook-files/explainer-videos/release_table.csv): the four headline figures of the running example, used to test the topic.
+- [Video tool](https://github.com/worldbank/ai4data/tree/main/studio/videos): the step scripts of the explainers, the shorts, the walkthrough, and the how-to show the content of each kind of video.
+
+## Common mistakes
+
+- **A video for every release.** When a video repeats the figures of a table, it explains nothing more than the table, and it has to be remade each quarter.
+- **A concept explainer that tours the website.** Websites change more often than methods, so the video is out of date after the first redesign.
+- **A topic without an owner.** Nobody can check the facts of the video or say when it is out of date.
+- **An agent's grouping accepted unread.** One group of questions can mix two concepts, and the video then answers neither.
+- **Rejected topics left unrecorded.** The same topic returns at the next planning meeting without a new reason.
+
+## Verification
+
+- **Decision check.** A second member of the team reads the topic sentence and the reason of each video in the topic list and reaches the same decision and the same kind.
+- **Evidence check.** For each topic that the agent proposed, the three example questions are about the concept in the topic sentence.
+- **Source check.** Each video in the topic list has at least one source identifier and an owner.
+- **Release check.** The agent's report for the last release lists the videos that use the released dataset, and the status column reflects the decisions taken on it.
+
+## Checklist
+
+<Checklist id="explainer-videos-kinds" items={[
+  'Topic written as one sentence',
+  'Four conditions checked and the decision recorded',
+  'Kind of video chosen',
+  'Agent\'s topic proposals read with their example questions',
+  'Topics that stay as text, charts, or tables recorded with the reason',
+  'Topic list with kinds, sources, owners, and status',
+  'Agent\'s release report read with the owner of the source',
+]} />

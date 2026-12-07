@@ -1,0 +1,9 @@
+# Local environment, models, and recordings
+.venv
+.ffmpeg
+voices
+out
+# The copy of the practice short (video.py primer)
+practice
+# One person's own recording defaults (tool/settings.py reads the file)
+settings.local.json

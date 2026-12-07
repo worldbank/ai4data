@@ -1,0 +1,356 @@
+---
+id: review
+title: "6. Review and accessibility"
+sidebar_label: "6. Review"
+sidebar_position: 6
+description: How a video produced with an AI agent is checked before publication. The chapter covers the comparison of the figures with the source by script, by a second run of the agent, and by a person, the viewing of the whole video with and without sound, the caption check and the transcript, and the sign-off by a named person on a record that the agent prepares.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 6. Review and accessibility
+
+**Question:** How is a video checked and made accessible before it is published, and which checks can the agent do?
+
+## Rationale
+
+A video is harder to check than a page, because its figures pass at the
+speed of the voice, its text appears for a few seconds, and a fault in
+one beat can be hidden by the motion of the next. In the earlier
+chapters, the checks cover the parts of the video, which are the fact
+sheet, the narration, and the screen. The review covers the finished
+video as a viewer meets it.
+
+Since the agent produced the video, its own statement that the video is
+correct has little value as evidence. For this reason the review uses
+three kinds of check that do not depend on that statement. Scripts
+compare the narration and the captions with the source and with fixed
+limits. Next, a second run of the agent, which has not seen the
+conversation of the first, reads the frames of the video against the
+fact sheet. People then watch and listen to the whole video, and a named
+person takes responsibility for its publication. The agent still does
+much of the work of the review, because it runs the scripts, prepares
+the material for the reviewers, fixes the faults, and assembles the
+record of the sign-off. It does not make the decision to publish.
+
+Accessibility is part of the same review. The Web Content Accessibility
+Guidelines (WCAG) 2.2 require captions for the audio of prerecorded
+video at level A (success criterion 1.2.2). They also require audio
+description of the video content, or a media alternative such as a full
+transcript, at level A (1.2.3), and audio description at level AA
+(1.2.5). According to the W3C's explanation of these criteria, no
+additional audio description is necessary where the existing audio
+already provides all of the video information. When the narration
+describes what is on screen, as chapter 5 requires, it therefore serves
+viewers who cannot see the screen. Publishing a transcript with the
+video meets the media alternative of level AAA (1.2.8), and it lets a
+reader search and quote the video.
+
+## Target state
+
+- The figures of the narration, the captions, and the screen have been compared with the source by script, by a second run of the agent, and by a person.
+- Reviewers have watched the whole video once with sound and once with captions and no sound.
+- Captions pass the caption check, and they are published with the video together with a transcript.
+- A named person has signed off the video on a record that lists the checks and the versions of the files.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | Run the four recipes of this chapter on each video before publication. |
+| **AI-ready** | Have the agent run the script checks on each version and prepare the review sheet and the sign-off record. Keep the record with the files of the video and the catalogue record. |
+| **AI-native** | Run the checks of chapters 5 and 6 automatically on each change of the step script or the captions, and block publication until they pass and the sign-off is recorded. |
+
+:::info[Running example]
+The team reviews the recorded release video. After the corrections of
+chapter 5, the narration check passes. A second run of the agent then
+finds that the status of the figures is missing on one card, and the
+viewing finds that the captions cover a line of text on screen. In
+[captions.vtt](pathname:///cookbook-files/explainer-videos/captions.vtt),
+the caption check finds the two planted problems, which are a line of 68
+characters and a cue that starts before the previous one ends. Once
+these are corrected, the head of dissemination signs the video off.
+:::
+
+## Recipes
+
+<Recipe title="6.1 Compare the figures of the video with the source" level="Foundational" skills="Dissemination officer with an AI agent; a reviewer from the unit of the source" time="An hour per video">
+
+**Result:** the figures of the narration, the captions, and the screen
+have been compared with the release table by the narration check, by a
+second run of the agent, and by a person who did not review the
+narration.
+
+In chapter 5, the narration check compares the figures of the captions
+with the table, but it does not see the screen and it does not hear the
+voice. For the screen, a second run of the agent can read the video
+sheets, which are the frames at the end of each narration line. It lists
+the figures that it sees on each frame with the row of the fact sheet
+for each, and it compares each `speak` text with its `say` text. This
+run starts without the conversation in which the video was built,
+because an agent that remembers why it wrote a value tends to accept the
+value. A person then reads the agent's list against the frames and
+listens to the figures. These three checks find different faults. The
+script finds a changed digit in a caption, and the agent's reading finds
+a figure on a card that has no row in the fact sheet. Neither of them
+can hear, so a spoken figure that differs from the caption is found only
+by the person.
+
+1. Have the agent run the narration check on the final step script. It
+   has to pass.
+2. Start a second run of the agent with the fact sheet, the step script,
+   and the video sheets. Ask for a table of the figures on each frame
+   and in each line, with the row of the fact sheet or the note "no
+   row".
+3. Give the table, the fact sheet, and the video to a person who did not
+   review the narration. This person can ask the owner of the source
+   questions.
+4. Have this reviewer check the table against the frames and listen to
+   each figure in the narration while reading its caption.
+5. Have the agent correct the findings. After a change of the step
+   script, the narration check runs again.
+
+**Worked example.** After the corrections of chapter 5, the narration
+check found eleven figures in the table and no problem. On the frames,
+the second run of the agent listed 23 figures, each with its row. It
+added one note: the card of the unemployment rate did not show the
+status "provisional", although the release table marks this figure with
+the status P and the narration says it. The agent that built the stage
+added the status to the card. Afterwards, the reviewer from the labour
+statistics unit compared the four result cards with the release table
+and heard "sixteen point eight" for the corrected youth rate.
+
+**What this does not do.** The review compares figures with the source.
+Whether the video says the right things about the figures is a judgement
+of the owner of the source, and the sign-off of recipe 6.4 records it.
+Because the second run of the agent reads frames at the end of each
+line, a figure that is on screen only during an animation is seen only
+in the viewing of recipe 6.2.
+
+</Recipe>
+
+<Recipe title="6.2 Watch and listen to the whole video" level="Foundational" skills="Dissemination officer and a second reviewer; an AI agent for the corrections" time="Twenty minutes per video, plus the corrections">
+
+**Result:** two people have watched the whole video, once with sound on
+headphones and once without sound with the captions shown, and the agent
+has fixed the faults that they found.
+
+Contact sheets show the state at the end of each beat. The viewing shows
+what happens between the beats: a transition that flashes, an animation
+that is too fast to read, a figure that the voice reads before it
+appears, or music that competes with the voice. An agent cannot judge
+these faults, because it does not experience the video in time or hear
+it. For motion, WCAG 2.2 sets one limit, which is that nothing in the
+video flashes more than three times in any one second (success criterion
+2.3.1, level A). Viewing without sound tests the captions as a deaf
+viewer meets them. To support the viewing, the agent prepares a review
+sheet, which is a list of the steps with their start times and captions,
+so that a reviewer can write a finding beside the step to which it
+belongs.
+
+1. Ask the agent for the review sheet of the recording.
+2. Watch the video with sound on headphones. Note a figure that is read
+   before it appears, a line that is hard to hear over the music, and a
+   word that the voice mispronounces. Where the video has music, listen
+   to a part of it on a laptop or a phone speaker as well, because small
+   speakers make the music seem louder against the voice.
+3. Watch it again without sound and with the captions on. Note a caption
+   that disappears before it can be read and a caption that covers text
+   on screen.
+4. Compare the length with the estimate of chapter 5, and read the
+   loudness and the music level that the agent measured.
+5. Give the review sheet to the agent. It fixes the faults in the stage,
+   the step script, or the captions and records again where the stage or
+   the narration changed. Watch the changed scenes again.
+
+**Worked example.** In the viewing with sound, the voice read the
+abbreviation of the organization's name as a word, while staff say it
+letter by letter. This pronunciation had been marked as not verified in
+the agent's handover note, and the agent now spaced the letters in the
+`speak` text of the two steps. Without sound, the reviewers saw that the
+captions covered the source line at the bottom of the result scene, so
+the agent moved the source line up. After these corrections, the second
+recording ran within a few seconds of the estimate.
+
+**What this does not do.** Two viewers from the team can miss faults
+that a viewer who relies on captions or on a screen reader would find.
+Where the organization has a user panel, one of its members is asked to
+watch the video before publication.
+
+</Recipe>
+
+<Recipe title="6.3 Check the captions and publish them with a transcript" level="Foundational" skills="Dissemination officer with an AI agent" time="An hour per video">
+
+**Result:** the caption file passes the caption check, and the captions
+and a transcript are ready to be published with the video.
+
+Captions are the text of the audio, timed to it and shown on request by
+the video player. On the web, captions are written in WebVTT, a W3C text
+format in which each cue has a start time, an end time, and one or more
+lines of text. The video tool of the AI for Data repository writes the
+caption file from the `say` fields and divides each narration step into
+cues of at most two lines of 37 characters. Other tools write one cue
+per narration step, with the whole step on one line. Since a player
+shows such a cue as a block that covers much of the frame, those cues
+are divided into shorter cues before publication.
+
+The limits of the check come from published subtitle guidelines. In the
+BBC Subtitle Guidelines (version 1.2.5, March 2026), a line is limited
+to 37 characters where subtitles are shown in Teletext. For online video
+they express the limit as a share of the frame width, and they recommend
+at most two lines for landscape video. The Netflix English (USA) Timed
+Text Style Guide sets 42 characters per line, two lines, and a reading
+speed of up to 20 characters per second for adult programmes. By
+default, the script uses 37 characters, two lines, and 20 characters per
+second. It also checks the timing rules of the WebVTT format, under
+which a cue ends after it starts and no cue starts before the start of
+the previous one. WebVTT allows a cue that starts before the previous
+one ends, but the player then shows two captions at once, and the script
+reports it.
+
+1. If the tool wrote one cue per narration step, have the agent divide
+   the cues. With the option `--rewrap`, each cue is divided at the ends
+   of sentences and between words into cues of at most two lines of 37
+   characters, and the time of the original cue is shared among them by
+   the number of characters.
+2. Have the agent run the caption check and correct each problem. It
+   shortens or breaks a line, divides a cue, or moves a start time, and
+   it lists the changed cues.
+3. Read the captions once against the narration, because a line can
+   break at an awkward point after these changes.
+4. Have the agent write the transcript from the caption text. Since the
+   catalogue record of chapter 7 uses the same file, the transcript and
+   the captions have the same words.
+
+```bash
+python check_captions.py captions.vtt
+```
+
+```text
+captions.vtt: 59 cues, last cue ends at 00:03:30.881
+reading speed: highest 17.5 characters per second; median 172 words per minute
+problem: cue 46 (00:02:39.370): line of 68 characters (limit 37)
+problem: cue 47 (00:02:43.000): starts before the previous cue ends at 00:02:43.256
+result: FAIL
+```
+
+**Worked example.** After the rewrap, the team's caption file had 59
+cues. One hand edit had joined the two lines of the participation cue
+into one line of 68 characters. Another edit had moved the start of the
+employed persons cue one second earlier, so that it overlapped the
+participation cue by a quarter of a second. To correct them, the agent
+broke the line after "rose to" and moved the start back, and the second
+run passed.
+
+The Proof-Carrying Numbers explainer shows why the tool divides the
+steps. It was first published with one cue per narration step, and all
+34 cues had a line longer than 37 characters, with one cue read at 20.2
+characters per second. The tool now divides the steps and keeps each
+caption on screen through the pause after it, and the new file has 79
+cues and passes, with a highest reading speed of 17.7 characters per
+second. For the Proof-Carrying Claims explainer (79 cues) and its short
+(22 cues), the caption files were also divided by the tool and pass,
+with highest reading speeds of 18.1 and 18.5 characters per second.
+
+**What this does not do.** The check measures lines, cues, and timing.
+It does not check that a caption matches the words of the voice, that a
+line breaks at a natural point, or that the captions are clear of text
+on screen. These points are checked in the viewing of recipe 6.2.
+
+</Recipe>
+
+<Recipe title="6.4 Record the sign-off by a named person" level="Foundational" skills="Head of dissemination and the owner of the source; an AI agent for the record" time="Fifteen minutes per video">
+
+**Result:** one named person has decided that the video may be
+published, and a record says who decided, on which version of the files,
+and after which checks.
+
+A sign-off is the organization's decision to publish, and it is made by
+a person who can be asked about it later. Since the agent cannot answer
+for the organization, it cannot take this role, but it can prepare the
+record on which the person decides. This record lists the checks of this
+chapter with their results, and it has the confirmation of the owner of
+the source that the video gives the facts correctly. It also identifies
+the version of the files, because a video can be recorded again after
+the sign-off, and the record then shows whether the published file is
+the approved one. The version is identified by a checksum, which is a
+short code computed from the content of a file. When the file changes,
+its checksum changes too.
+
+1. Have the agent assemble the record. It contains the output of the
+   narration check and the caption check, the table of recipe 6.1, the
+   review sheet with the findings and their corrections, and the
+   loudness. It also contains the checksums of the video file and the
+   caption file (for example from `sha256sum`).
+2. Ask the owner of the source to confirm the fact sheet and the final
+   video.
+3. The person who signs reads the record and decides. Their name and
+   role and the date are then added to the record.
+4. Keep the record with the files of the video and link it from the
+   catalogue record. Before publication, the agent computes the
+   checksums again and compares them with the record.
+
+**Worked example.** In the sign-off record of the release video, the
+head of dissemination is the person who decided to publish on the day of
+the release, with the confirmation of the head of the labour statistics
+unit. The record has the checksums of the video and caption files, the
+passing runs of the two checks, the agent's table of 23 figures, and the
+findings of the review with their corrections. This guide shows roles
+where the organization's record has names.
+
+**What this does not do.** The sign-off records a decision, and the
+record makes the checks behind it traceable. It does not make the video
+correct, since that depends on the checks themselves.
+
+</Recipe>
+
+## Implementation options
+
+- **Transcription of the recording.** Speech recognition models can transcribe the audio of the recording, and the agent can then compare the transcript with the `speak` text to find a figure that the voice read differently. This step is not part of the video tool, and a person still listens to the video.
+- **Caption files.** WebVTT is used on the web and by video platforms. Broadcasters may ask for EBU-TT-D, the delivery format of the BBC guidelines.
+- **Caption editors.** Cues can be divided and retimed by hand in an open caption editor, in place of the rewrap of recipe 6.3 or after it.
+- **Transcript on the web page.** The transcript can be placed below the video on the release page, or in an expandable section, so that it can be searched and quoted.
+- **Sign-off in a workflow tool.** The record of recipe 6.4 can be an approval in the organization's content system, provided that it keeps the checksums and the results.
+
+## World Bank examples
+
+- Section 8 of the [production guide](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md) of the video tool gives the review checklist for its videos: contact sheets, motion, the greps of the writing rules on the narration, figures against the source, length, the levels of voice and music, and the MP4 and caption file sent together.
+- For each video, the video tool writes the WebVTT caption file from the `say` fields of the step script and divides each step into cues of at most two lines of 37 characters.
+
+## Resources
+
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/): success criteria 1.2.2, 1.2.3, 1.2.5, and 1.2.8 for captions, audio description, and media alternatives, and 2.3.1 for flashes.
+- [Understanding success criterion 1.2.5](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html): the W3C explanation that a narration with all of the video information needs no additional audio description.
+- [WebVTT: The Web Video Text Tracks Format](https://www.w3.org/TR/webvtt1/): the W3C caption format and its rules for cue timings, checked in recipe 6.3.
+- [BBC Subtitle Guidelines](https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/): the line length, the number of lines, and the rate in words per minute used in recipe 6.3.
+- [Netflix English (USA) Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide): the reading speed in characters per second used in recipe 6.3.
+- [captions.vtt](pathname:///cookbook-files/explainer-videos/captions.vtt) and [check_captions.py](pathname:///cookbook-files/explainer-videos/check_captions.py): the caption file with two planted problems and the check.
+
+## Common mistakes
+
+- **The agent's own report taken as the review.** Since the agent that built the video tends to confirm its own work, the review uses scripts, a second run, and people.
+- **Captions as one cue per narration step.** With such cues, the player covers a large part of the frame with a block of text that changes at intervals of a few seconds.
+- **Figures checked by the script alone.** Figures on a card or in the voice are outside the text that the script reads.
+- **The video watched with sound alone.** In that case the first people to see the captions are the viewers who depend on them.
+- **A sign-off without the version.** Without it, the record cannot show that the published file is the approved one.
+
+## Verification
+
+- **Check runs.** Both the narration check and the caption check pass on the files of the published video.
+- **Figure table.** In the table of the second run, no figure is without a row of the fact sheet.
+- **Accessibility check.** Captions can be turned on in the player of the published video, and a transcript is on the web page.
+- **Sign-off check.** Checksums of the published video and caption files match those in the sign-off record.
+
+## Checklist
+
+<Checklist id="explainer-videos-review" items={[
+  'Narration check passed on the final step script',
+  'Figures on the frames listed by a second run of the agent',
+  'Figures on screen and in the voice compared with the fact sheet by a person',
+  'Video watched with sound and without sound',
+  'No flashes more than three times in one second',
+  'Caption check passed',
+  'Captions and transcript ready to publish',
+  'Sign-off recorded with checksums by a named person',
+]} />

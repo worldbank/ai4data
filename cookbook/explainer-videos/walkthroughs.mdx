@@ -1,0 +1,304 @@
+---
+id: walkthroughs
+title: "4. Training videos"
+sidebar_label: "4. Training videos"
+sidebar_position: 4
+description: How an AI agent produces the two kinds of video used for training, a walkthrough recorded from the live website with a pointer and captions and a how-to video that shows each step of a procedure in a tool, and how the agent records a walkthrough again after the website changes.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 4. Training videos
+
+**Question:** How does the agent produce a video that teaches the use of a website or the steps of a procedure?
+
+## Rationale
+
+A concept explainer helps the viewer understand a method, while the two
+kinds of this chapter train the viewer to do something. Of the two, a
+site walkthrough shows where a feature of a website is and how it is
+used, and a how-to video shows a procedure from a guide as it is carried
+out in a tool. Both follow the process of chapter 2, with the same fact
+sheet, narration rules, voice, and review. They differ from the
+explainer in what is on screen and in what the agent builds.
+
+In a walkthrough the screen is the real website, so the agent builds no
+scenes. It reads the pages of the site, finds the menu entries, buttons,
+and tables that the viewer has to use, and writes a step script that
+opens, clicks, and highlights them in order. This script is played in a
+browser by the recorder of the video tool, which draws a pointer, a
+highlight ring, and a caption over the page. Because the walkthrough is
+a script, it can be played again when the website changes. On the
+changed site, the recording stops at the first step whose element is no
+longer found, and the agent repairs that step, while a walkthrough
+recorded by hand has to be made again from the start.
+
+A how-to video shows a tool, such as a spreadsheet, while a procedure
+changes the data in it. Here the agent builds a stage page that draws
+the tool and its data, and each beat applies one action of the procedure
+with the command for it on screen. This kind suits the guides and
+manuals that an organization already has. Such a guide gives the steps
+and their titles, and the video shows them being done, so a viewer can
+go from a step in the video to the same step in the guide.
+
+## Step kinds of a walkthrough
+
+A walkthrough uses the following step kinds of the video tool. Any of
+these steps can have a `caption`, which is the short line in the caption
+bar, and a `say` line for the voice.
+
+| Step kind | Effect on screen |
+|---|---|
+| `goto` | Opens a page of the site. |
+| `card` | Shows a full-screen title card with a kicker, a title, and a subtitle. |
+| `click` | Moves the pointer to an element, highlights it while the line is read, and clicks it. |
+| `hover` | Moves the pointer over an element, for a menu or a tooltip. |
+| `highlight` | Draws the ring around an element without clicking. |
+| `scroll` | Scrolls an element to the middle of the window. |
+| `wait` | Leaves the page as it is while a line is read. |
+
+Each step refers to its element by a selector, which is an expression
+that identifies the element by its text, its label, or its place in the
+page. With the option `show_url`, a step displays the address of the
+page, and with `then_show` it scrolls to a part of the page after a
+click.
+
+## Target state
+
+- Walkthroughs of website features are step scripts that the agent writes and the recorder plays on the live site.
+- After a change of the website, the agent plays each walkthrough again and repairs the steps that fail.
+- A how-to video gives the reason for the procedure in one or two scenes and then shows each step in the tool, with the command and the step title of the guide.
+- For each how-to video, a person who does not know the procedure has followed it in the real tool and reached the result on screen.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | Have the agent write and record the walkthrough of one website feature with recipe 4.1. |
+| **AI-ready** | Have the agent play the walkthroughs again after each change of the website with recipe 4.2, and produce how-to videos from the organization's guides with recipe 4.3. |
+| **AI-native** | Play the walkthrough scripts automatically when the website is deployed, so that a failing step starts the agent's repair and marks the video "to be remade" in the topic list. |
+
+:::info[Running example]
+In this chapter, the team's agent writes a walkthrough of ten steps on
+downloading the release table from the data portal at `stats.example`.
+After a redesign of the portal, the recording stops at the download
+step, and the agent repairs it. From the user guide of the portal, the
+agent also builds a how-to video on calculating the quarterly change of
+each figure of the release table in a spreadsheet.
+:::
+
+## Recipes
+
+<Recipe title="4.1 Have the agent write and record a walkthrough of the live website" level="Foundational" skills="Dissemination officer with an AI agent; web team" time="Half a day">
+
+**Result:** the team has a walkthrough of one website feature as a step
+script and a recording of it, with a pointer, a ring around each element
+that is used, a caption for each step, and narration.
+
+A walkthrough answers a question of the form "where do I find" or "how
+do I download". Its content is the path through the site, so the outline
+is a list of the pages and elements on that path. The agent finds them
+by opening the site in the automated browser and reading the pages, and
+it then writes one step per action with a selector for the element.
+Selectors that use the visible text of a link or the label of a table
+keep working after small changes of the page, while a selector that uses
+the position of an element breaks when a link is added before it. At
+each step, the narration tells the viewer what to do, in the imperative,
+and says what the page shows after the action.
+
+1. Write the task as one sentence and list the pages of the path in the
+   fact sheet, with their addresses.
+2. Ask the agent to open the site, follow the path, and write the step
+   script: a title card, one step per action with its selector, caption,
+   and narration line, and a closing card with the address.
+3. Instruct the agent to build selectors from visible text and labels.
+4. Check that no step shows personal data or a signed-in account, since
+   a walkthrough uses the public pages of the site.
+5. Have the agent make the contact sheets and record the video, and read
+   the sheets: the ring is around the element that the caption mentions,
+   and the caption does not cover it.
+
+**Worked example.** For the download, the agent's step script has ten
+steps. Four of them read as follows.
+
+```json
+[
+  {"do": "card", "kicker": "Labour statistics", "title": "Downloading the release table",
+   "say": "This video shows how to download the table of a Labour Force Survey release."},
+  {"do": "click", "target": "nav a:has-text('Data portal')",
+   "caption": "Open Data portal in the top menu",
+   "say": "On the home page, open Data portal in the top menu."},
+  {"do": "highlight", "target": "table[aria-label='Headline figures']",
+   "caption": "The four headline figures of the release",
+   "say": "The page of the release shows the four headline figures with their previous values."},
+  {"do": "click", "target": "a:has-text('Download CSV')",
+   "caption": "Select Download CSV under the table",
+   "say": "Select Download CSV under the table. The file contains the same four rows."}
+]
+```
+
+On the first contact sheets, the caption bar covered the download link
+at the bottom of the window, so the agent added a `scroll` step before
+the click, which brought the link to the middle of the window.
+
+**What this does not do.** A walkthrough shows where a feature is, but
+it does not explain the figures that the feature returns, which is the
+work of a concept explainer. In addition, the recipe records the site as
+it is on the day of the recording, and recipe 4.2 covers the later
+changes.
+
+</Recipe>
+
+<Recipe title="4.2 Have the agent record a walkthrough again after the website changes" level="AI-ready" skills="Web team with an AI agent" time="An hour per walkthrough">
+
+**Result:** each published walkthrough has been played on the changed
+website. The agent has repaired the steps that failed, and a person has
+approved the changed captions and narration lines.
+
+A website changes more often than a method, so a walkthrough goes out of
+date sooner than an explainer. With a step script, the check is cheap,
+because the agent plays the script on the new version of the site and
+the recorder stops with an error at a step whose element it cannot find.
+The agent then reads the new page, finds the element under its new text
+or in its new place, and corrects the step. However, a script that plays
+to the end can still be wrong when an element kept its text but changed
+its meaning or when a page gained a step. For this reason the agent also
+compares the new contact sheets with those of the published video and
+reports the frames that differ.
+
+1. Ask the agent to play each walkthrough of the topic list on the
+   changed site. Before the change is published, the web team can give
+   it the address of a staging copy.
+2. For each failing step, the agent proposes a corrected selector,
+   caption, and narration line, and lists them beside the old ones.
+3. Ask the agent to compare the new contact sheets with the old ones and
+   to list the frames in which the page looks different.
+4. Read the changed lines and the differing frames. Approve the changes,
+   and have the video recorded again and reviewed as in chapter 6.
+5. Update the status of the video in the topic list.
+
+**Worked example.** After the redesign of the portal, the recording of
+the download walkthrough stopped at the step with the target
+`a:has-text('Download CSV')`. When the agent read the new page, it found
+that the link had moved into a menu with the label "Export". It replaced
+the step with two steps, a click on "Export" and a click on "CSV", and
+rewrote the caption and the narration line. Its comparison of the
+contact sheets also reported that the table of headline figures now
+showed five rows, and the web team confirmed that a row for the
+employment rate had been added. In the narration, the officer changed
+"four headline figures" and approved the new recording.
+
+**What this does not do.** The agent's comparison finds visible changes
+on the pages of the path. It does not find a new and shorter path to the
+same feature, so the web team tells the dissemination team about such a
+change.
+
+</Recipe>
+
+<Recipe title="4.3 Have the agent build a how-to video from a procedure in a guide" level="AI-ready" skills="Author of the guide with an AI agent" time="Two days for a first video">
+
+**Result:** the team has a video that gives the reason for a procedure
+and then shows each of its steps in a tool, with the titles of the guide
+and the command of each action on screen.
+
+A how-to video is made for a viewer who will repeat the steps, and this
+changes the proportions of the video. In an explainer, the context and
+the problem take several scenes, while in a how-to the reason for the
+procedure takes one or two scenes. Each step after it is an instruction
+in the imperative that gives the command in the tool, such as "Delete
+the blank rows between the blocks of the table". On the stage, the same
+command appears with its effect on the data. Step titles on screen
+follow the guide, so that a viewer can find each step in it. The agent
+builds the tool as a part of the stage page. Drawn in this way, a
+spreadsheet with real data can be read at video size and does not change
+between recordings, while a capture of the real program shows small text
+and changes with the version of the program.
+
+1. Give the agent the guide, the data file of its worked example, and
+   the production guide. Ask for an outline with one or two scenes for
+   the reason, one scene for the target of the procedure, and one scene
+   per step with the title of the guide.
+2. Ask the agent to carry out the procedure on the data file with a
+   script and to keep the state of the data after each step. These
+   states are shown on the stage, so that the values on screen are the
+   values that the procedure produces.
+3. Have the agent build the stage page with the tool drawn on it. Each
+   beat shows the command of one action and the change that it makes.
+4. Have the agent draft the narration: an instruction per action, in the
+   imperative, with the menu entry or the formula.
+5. Ask a person who does not know the procedure to follow the video in
+   the real tool, with the same data file, and to compare the result with
+   the last scene.
+
+**Worked example.** The user guide of the portal describes how to
+calculate the change of each figure since the previous quarter. For this
+procedure, the agent's video has two scenes for the reason and four
+steps. As the reason, the video says that the release table gives the
+current and the previous value without the change, and that the change
+of a rate is a difference in percentage points. In order, the steps
+open the CSV file in a spreadsheet, add a column `change` with the
+formula `=C2-D2`, copy the formula to the four rows, and add the unit
+of the change. When the agent carried out the procedure by script,
+the result was -0.2, -0.7, and 0.3 percentage points for the three rates
+and 44 thousand for employed persons, and the last scene shows these
+values. The colleague who followed the video reached the same four values,
+but the spreadsheet program had first opened the file with all values in
+one column. The agent therefore added a line on the import setting
+for the separator to the first step.
+
+**What this does not do.** The drawn tool shows the commands of one
+program in one version. With another spreadsheet program, a viewer finds
+the commands under other menu entries, and the guide remains the
+reference for them. Likewise, the follow-along check of step 5 tests one
+person's setup.
+
+</Recipe>
+
+## Implementation options
+
+- **Recording on a staging copy.** When the agent has access to the staging copy, a walkthrough of a redesigned site can be prepared on it and published with the redesign.
+- **A capture of the real program.** Screen recordings of the real tool can also be used for a how-to video. In that case the narration rules and the review of this cookbook still apply, but the recording has to be made again by hand for each change.
+- **A how-to as a series.** With the plan of recipe 3.4, a long procedure can be divided into one video per step or group of steps, so that a viewer opens the step that is needed.
+- **Frame size.** Walkthroughs are recorded by the video tool at 1280 by 720 pixels, the size at which the site is laid out, and stage pages at 1920 by 1080 pixels.
+
+## World Bank examples
+
+- The walkthrough [`pieces/document-collection/script.json`](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/document-collection/script.json) shows how to open and read the document collection of a training session on the AI for Data site. It has a title card, eight steps on the live site, and a closing card, with 175 spoken words in 1 min 19 s. One of its steps displays the address of the page, to show that the address ends with the identifier of the document.
+- The how-to [`pieces/data-modelling/script.json`](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/data-modelling/script.json) follows a guide on turning a table of a statistical report into machine-readable data. Two scenes give the reason and the target, eight scenes follow the eight steps of the guide in a spreadsheet, and two scenes cover the documentation and the publication of the file. It lasts 5 min 46 s.
+- According to the history of decisions in the [production guide](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md), a reviewer of the first version of this how-to asked for a video that teaches the steps after the reason, and the rule on the proportions of a how-to came from that review.
+- In the tool, the file [`tool/overlay.js`](https://github.com/worldbank/ai4data/blob/main/studio/videos/tool/overlay.js) draws the pointer, the ring, the caption bar, the address display, and the title cards of a walkthrough.
+
+## Resources
+
+- [Release table](pathname:///cookbook-files/explainer-videos/release_table.csv): the file that the walkthrough downloads and the how-to video opens in the running example.
+- [Production guide of the video tool](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md): the kinds of video in section 1, the rule for how-to narration in section 6, and the walkthrough steps in section 9.
+- [Playwright locators](https://playwright.dev/docs/locators): the documentation of the selectors that the step script uses.
+
+## Common mistakes
+
+- **A walkthrough of a page that is about to change.** Such a video is out of date at the redesign, and recording it on the staging copy would have avoided a second recording.
+- **A selector by position.** After an entry is added, a step that clicks the third link of a menu clicks another link.
+- **A long reason before the steps.** Viewers of a how-to video came for the steps and leave before they start.
+- **Step titles that differ from the guide.** With other titles, the viewer cannot find the step in the guide.
+- **A signed-in account on screen.** In this case the recording shows a name or data that should not be published.
+
+## Verification
+
+- **Replay check.** Each walkthrough script plays to the end on the current website.
+- **Caption check.** On the contact sheets, the ring is around the element in the caption, and the caption does not cover that element.
+- **Follow-along check.** A person who does not know the procedure followed the how-to video in the real tool and reached the values of the last scene.
+- **Title check.** In the how-to video, the step titles are the step titles of the guide.
+
+## Checklist
+
+<Checklist id="explainer-videos-walkthroughs" items={[
+  'Task of the walkthrough written as one sentence',
+  'Step script written by the agent with selectors from visible text',
+  'No personal data or signed-in account on screen',
+  'Contact sheets of the walkthrough read',
+  'Walkthroughs played again after each change of the website',
+  'How-to outline with the step titles of the guide',
+  'Values on screen taken from the procedure carried out by script',
+  'How-to video followed in the real tool by a person',
+]} />

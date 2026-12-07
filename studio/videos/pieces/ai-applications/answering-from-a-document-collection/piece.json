@@ -1,0 +1,11 @@
+{
+  "kind": "short",
+  "status": "pilot",
+  "note": "The verdict is open",
+  "source": "Thirteen published World Bank economic updates for Kenya and Uganda. `ai-applications/rag-public` has the list of sources with checksums, the retrieval runs and the recorded answers",
+  "needs": "The report pages, built with the commands of `ai-applications/rag-public/README.md`",
+  "recorded": {
+    "date": "2026-10-26",
+    "seconds": 89
+  }
+}

@@ -1,0 +1,431 @@
+---
+id: narration
+title: "5. Narration and voice"
+sidebar_label: "5. Narration and voice"
+sidebar_position: 5
+description: How an AI agent drafts the narration of a video as a step script with a caption text and a spoken form for each line, how a script checks the figures, the spoken forms, the sentence length, and the estimated length of the draft, and how an open text-to-speech model reads the narration at a fixed voice, speed, and loudness with a disclosure of the synthetic voice.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 5. Narration and voice
+
+**Question:** How does the agent draft the narration, how is the draft checked, and which voice reads it?
+
+## Rationale
+
+The narration of a video is heard once, at the speed of the voice.
+Listeners cannot go back to the start of a long sentence, and a figure
+that is read in an unexpected form ("four thousand three hundred twelve
+thousand") is lost. For this reason the narration is written for
+listening, with one idea per sentence and with figures in the words that
+the voice will say. It is also shown as captions, so it is written for
+reading as well, with figures in digits as the release table prints
+them. In the video tool of the AI for Data repository, these two forms
+are kept in two fields of a step. The field `say` has the caption text,
+and the field `speak` has the spoken form where it differs. The agent
+writes both from the fact sheet, and the tool generates the captions
+from `say`.
+
+An agent drafts a narration of four minutes quickly, and the draft reads
+well. This is also the risk of the draft, because a fluent sentence with
+a wrong figure does not look wrong. The agent can write a figure that is
+close to the one in the table, leave a figure in digits in the spoken
+form, or join three ideas in one sentence. These problems can be found
+by a script before the recording and before a person spends time
+listening, so the agent runs the check on its own draft and corrects
+what the check reports.
+
+The agent's text is then read by a synthetic voice from an open
+text-to-speech model, which is a model that turns written text into
+speech. With such a model, an organization without a narrator or a
+recording room can produce this voice whenever a video is made or made
+again, and the voice stays the same from one video to the next. Because
+an open model runs on the organization's own workstation, the narration
+of an embargoed release also does not leave the organization before the
+release. A synthetic voice brings two duties, however. The licence of
+the model has to allow the organization's use, and the viewer has to be
+told that the voice is synthetic. Viewers who learn later that a voice
+presented as a person's was generated have reason to doubt the rest of
+the video.
+
+## Target state
+
+- The agent drafts the narration as a step script, with one or two sentences for each beat on screen.
+- Figures in the captions are in the release table, and figures in the spoken form are written in words.
+- The narration check passes before the video is recorded, and the estimated length is in the range of the kind of video.
+- The voice, the speed, and the loudness target are fixed in the production guide and are the same in each video of the series.
+- Each video with a synthetic voice says so on the web page that embeds it and in its catalogue record.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | Have the agent draft the narration with recipe 5.1 and run the check of recipe 5.2 before the recording. Adopt a voice with recipe 5.3 and add the disclosure of recipe 5.4. |
+| **AI-ready** | Require in the brief that the agent runs the check on each draft and hands over a narration that passes, with a list of its corrections. Measure the loudness of each video. |
+| **AI-native** | Run the narration check on each change of a step script, together with the caption check of chapter 6, so that a draft that fails cannot be recorded. Produce the loudness measurement and the disclosure text in the run that records the video. |
+
+:::info[Running example]
+For the release video, the team's agent drafts the narration as
+[narration.json](pathname:///cookbook-files/explainer-videos/narration.json),
+a step script of 28 narrated steps. This draft has three problems,
+planted for the example: youth unemployment is given as 16.3 percent
+where the table gives 16.8, the spoken form of one step keeps the figure
+61.2 in digits, and one sentence runs to 32 words. The check of recipe
+5.2 finds all three. The narration is read by the Kokoro model with the
+voice `af_heart` at speed 1.1, which are the settings of the video tool,
+and a line under the video on the release page says that the voice is
+synthetic.
+:::
+
+## Recipes
+
+<Recipe title="5.1 Have the agent draft the narration as a step script" level="Foundational" skills="Dissemination officer with an AI agent" time="An hour for the draft, plus the reading">
+
+**Result:** the team has the narration as a step script. Each step is one
+change on screen with one or two sentences, and a step with a figure, a
+year, or an abbreviation has a spoken form.
+
+A step script is a JSON file with one entry per beat, and the video tool
+reads it in order. For each step it runs the instruction in the stage
+page (for example `go(8,5)`, which shows beat 5 of scene 8), waits,
+reads the narration aloud, and moves on. This format ties each sentence
+to the state of the screen at that moment, so the agent writes the
+narration with the outline beside it and describes what appears at each
+beat.
+
+| Field | Content |
+|---|---|
+| `do` | The kind of step: `goto` opens a page, `eval` runs an instruction in a stage page, and chapter 4 lists the kinds of a walkthrough. |
+| `js` | The instruction, `go(scene, beat)`. |
+| `say` | The caption text, with figures in digits. |
+| `speak` | The spoken form, where it differs from `say`. |
+| `settle`, `pause`, `min` | Seconds before the narration, after it, and the least time on the beat. |
+
+The spoken form is needed because a text-to-speech model decides by
+itself how to read "6.1", "2025", or "4,312 thousand", and its choice
+can differ between versions of the model. Writing the spoken form
+removes that choice and lets the team say a figure as the organization
+says it in a briefing. The brief gives the agent the following rules,
+which come from the production guide of the video tool.
+
+1. Write one idea per sentence, with a subject and a verb, and at most
+   two sentences per step.
+2. Describe what is on screen as it appears, because a sentence about a
+   chart that the viewer cannot yet see is lost.
+3. Use only facts of the fact sheet, and give the status of a figure
+   where the source gives one.
+4. Leave out rhetorical questions, announcements of structure ("there
+   are three steps"), and closing slogans, which a viewer hears as
+   filler.
+5. Give each step of a method one sentence on why the step is needed. A
+   reviewer found the first shorts made with the video tool clear on
+   what each step does but silent on why.
+6. In `speak`, write decimals digit by digit after the point ("six point
+   one percent") and years as they are said ("twenty twenty-five").
+   Space out abbreviations that are read as letters ("P C N"), and write
+   addresses as they are said ("stats dot example").
+7. Keep the words of `speak` in the order of `say`, so that the caption
+   and the voice can be compared line by line.
+
+At the second review point of recipe 2.4, after the check of recipe 5.2
+has passed, the owner of the source and the dissemination officer read
+the draft. One of them reads it aloud at the speed of the voice.
+
+The guide has stricter rules for a short of 60 to 90 seconds. Its
+narration has 150 to 230 words and at most one spoken figure per line.
+Scores, ranks, and counts stay on screen unless they are the idea of the
+short, and plain words replace the terms of the method, for example
+"closest in meaning" for a similarity score. The short on Proof-Carrying
+Claims has 215 spoken words in eleven narrated steps, and its line on
+the error rate speaks one figure: "Such errors are often called
+hallucinations. In our tests, current models made one in up to 15.6
+percent of answers."
+
+**Worked example.** One step of the agent's draft reads as follows.
+
+```json
+{
+  "do": "eval",
+  "js": "go(8,5)",
+  "say": "The number of employed persons was 4,312 thousand, after 4,268 thousand in the first quarter.",
+  "speak": "The number of employed persons was four million, three hundred and twelve thousand, after four million, two hundred and sixty-eight thousand in the first quarter.",
+  "pause": 0.35
+}
+```
+
+This step shows the fifth beat of the result scene, which is the card of
+employed persons. Its sentence gives the figure on the card, the unit,
+and the previous value. In the spoken form the agent wrote 4,312
+thousand as "four million, three hundred and twelve thousand", because
+the brief asked for large figures in the form used in speech.
+
+**What this does not do.** The rules make the narration easy to follow,
+but they do not make it correct. Recipe 5.2 and the review of chapter 6
+check the figures. The rules are also written for English. A narration in
+another language follows the spoken forms of that language for figures
+and dates, and a speaker of the language reviews them.
+
+</Recipe>
+
+<Recipe title="5.2 Check the figures, the spoken forms, and the length by script" level="Foundational" skills="Dissemination officer with an AI agent" time="A minute per run">
+
+**Result:** the narration has passed the narration check. This means
+that the figures of the captions are in the release table, no figure is
+left in digits for the voice, no sentence exceeds the word limit, and
+the estimated length is in the range of the kind of video.
+
+The script `check_narration.py` reads the step script and the release
+table. From the `say` fields it extracts the figures, leaves out
+reference periods, years, and ages, and looks each figure up among the
+values and the previous values of the table. It reports digits in a
+`speak` field and a `say` with digits that has no `speak`. It also
+divides each `say` into sentences and reports those over the limit,
+which is 25 words by default and is the organization's choice.
+
+The script also estimates the length from the spoken words. Its default
+rate is 3.1 words per second plus one second per step for the settle and
+the pause, which are the measured values of the Kokoro voice `af_heart`
+at speed 1.1. On three long explainers made with the tool the estimate
+gives 3 min 24 s, 4 min 39 s, and 4 min 44 s, and the recorded videos
+last 3 min 25 s, 4 min 46 s, and 4 min 58 s. Recordings are longer than
+their estimates where a beat waits for an animation to finish, for
+example an answer that streams word by word. For the short on
+Proof-Carrying Claims the estimate is 1 min 20 s and the recording lasts
+1 min 31 s, because the title card and the end screen of a short are
+silent and the estimate counts narrated steps. By default the target
+range is three to five minutes, and the options `--min-seconds` and
+`--max-seconds` set another range, for example
+`--min-seconds 60 --max-seconds 90` for a short.
+
+1. Have the agent run the script on its draft and the release table.
+2. For a figure that is not in the table, the agent finds the row of the
+   fact sheet and corrects the figure, or it removes the sentence where
+   the fact sheet has no such row.
+3. For the other problems, the agent writes out the digits that the
+   script found in `speak` and divides the long sentences.
+4. When the corrections are made, the agent runs the script again until
+   it passes, and it lists its corrections in the handover note.
+5. Compare each corrected figure with the release table before the
+   narration is read at the review point.
+
+```bash
+python check_narration.py narration.json release_table.csv
+```
+
+```text
+narration.json: 28 narrated steps, 546 spoken words
+estimated length: 3 min 24 s at 3.1 words per second and 1.0 s per step (target 3 min 00 s to 5 min 00 s)
+figures in say: 11; 10 in the table, 1 not
+problem: step 23, go(8,3): 16.3 is not a value or a previous value in release_table.csv
+problem: step 24, go(8,4): speak keeps the digits 61.2
+problem: step 27, go(9,2): sentence of 32 words (limit 25)
+result: FAIL
+```
+
+**Worked example.** The draft gave youth unemployment as 16.3 percent
+while the table gives 16.8, so the agent had changed one digit when it
+wrote the line. After the first run, the agent corrected the caption and
+the spoken form ("sixteen point eight") and wrote out 61.2 in step 24.
+It divided the sentence of step 27 into a sentence on the comparisons
+that need the same definitions and population and a sentence on the
+methodology note that describes them. After these corrections the second
+run passed, with eleven figures found in the table. Before the review,
+the officer compared the corrected line of step 23 with the row
+`LF_UNEMP_PCT_YOUTH` of the table.
+
+**What this does not do.** The script checks that each figure is in the
+table. It does not check that the figure belongs to the series of its
+sentence, that the spoken words give the figure of the caption, or that
+a provisional figure is called provisional. These points are checked in
+the review of chapter 6 by reading against the fact sheet and by
+listening.
+
+</Recipe>
+
+<Recipe title="5.3 Fix the voice model, the speed, and the loudness for the series" level="Foundational" skills="Dissemination officer with the IT unit" time="Half a day, then a minute per video">
+
+**Result:** the organization has one text-to-speech model whose licence
+allows its use, and the production guide gives the voice, the speed, and
+the loudness target. For each video, the loudness has been measured.
+
+The licence of a model says what may be done with the model and with its
+output. Under a permissive licence such as Apache 2.0, use,
+modification, and redistribution are allowed under conditions of notice.
+Other model licences restrict commercial use, the use of the output, or
+the number of users, and a voice file can have another licence than the
+software that runs it. The licence is given on the model card, which is
+the page on which the publisher describes the model, and in the licence
+file of the repository. Kokoro, the model of the explainer videos of the
+AI for Data repository, is an open model with 82 million parameters
+under the Apache 2.0 licence.
+
+Loudness is the perceived level of a sound. It is measured in loudness
+units relative to full scale (LUFS) by the method of Recommendation
+ITU-R BS.1770. Two videos that are normalized to one loudness play at
+the same perceived level, so a viewer who watches one after the other
+does not have to change the volume. Broadcasters normalize to -23 LUFS
+under EBU R 128, while the video tool normalizes the narration to -16
+LUFS integrated loudness with a true-peak ceiling of -1.5 dBTP, with the
+`loudnorm` filter of `ffmpeg`.
+
+Background music, where it is used, is mixed under the voice. By default
+the tool places the music about 25 dB under the voice while a line is
+read and about 21 dB under it in the pauses. It reaches the two levels
+with a low gain and light ducking, which lowers the music while the
+voice is present. A fixed gain cannot give both levels, because music
+that is quiet enough under speech is too quiet in the pauses. This
+default came from review. In the Proof-Carrying Claims explainer, a
+reviewer found the music too loud at 12.6 dB under the voice, and two
+later settings were still too loud in the pauses, at about 10 and 16 dB
+under the voice. WCAG 2.2 success criterion 1.4.7 (level AAA) asks that
+background sounds in prerecorded audio-only content be at least 20 dB
+quieter than the speech. Although this criterion covers audio-only
+content, the tool's default meets its level while a line is read.
+
+1. Ask the agent to generate the first minute of the narration with two
+   or three candidate voices that run on a workstation without a graphics
+   processor. Listen to the samples and choose one voice and one speed.
+2. Read the licence of the model and of the voice file on the model
+   card, and keep a model whose licence allows the organization to
+   publish the generated audio.
+3. Record the model, its version, the voice, the speed, the licences,
+   and the address of the model card in the production guide. In the
+   video tool's guide, the setting is `af_heart` at speed 1.1, which
+   reads about 3.1 words per second.
+4. Set the loudness target. Where the organization delivers its videos
+   to a broadcaster, it uses the broadcaster's target, for example
+   -23 LUFS.
+5. Have the agent measure the integrated loudness and the true peak of
+   each finished video, and the level of the music under the voice, and
+   report the values in the handover note.
+
+```bash
+ffmpeg -hide_banner -nostats -i out/lfs-2025-q2.mp4 -af ebur128=peak=true -f null -
+.venv/bin/python video.py levels lfs-2025-q2
+```
+
+**Worked example.** The team listened to the release narration read by
+two voices of the Piper software and by the Kokoro voice `af_heart`.
+Reviewers of the first videos made with the video tool had asked for a
+livelier voice than Piper's, and the team agreed with them. According to
+its model card, the Kokoro model weights are under the Apache 2.0
+licence, and the runtime of the video tool, `kokoro-onnx`, is released
+under the MIT licence. The team recorded the two licences in its guide
+and adopted the settings of the tool: `af_heart`, speed 1.1, narration
+at -16 LUFS, and music at the default gain. For comparison, the
+Proof-Carrying Claims explainer has an integrated loudness of -16.2 LUFS
+for the mixed narration and music and a true peak of -2.6 dBFS, measured
+with the first command above. Run on the same recording, the second
+command reports the music at 25.1 dB under the voice while a line is
+read. In the pauses it reports the music at -37.2 dB, which is 20.9 dB
+under the voice level of -16.3 dB.
+
+**What this does not do.** This recipe confirms the licence of the
+model, but it is not legal advice, and an organization with doubts about
+a licence asks its legal service. The level script measures the balance
+of voice and music from the two tracks. Small speakers make the music
+seem louder against the voice, so a listener checks the video once on a
+laptop or a phone speaker in the review of chapter 6. Where a team wants
+speech without competition, it leaves the music out.
+
+</Recipe>
+
+<Recipe title="5.4 Disclose that the narration is synthetic" level="Foundational" skills="Dissemination officer" time="Fifteen minutes per video">
+
+**Result:** the web page that embeds the video tells the viewer that the
+narration uses a synthetic voice, and the catalogue record has the same
+statement.
+
+A disclosure is a short statement on how the video was made. It belongs
+in two places. On the page that embeds the video, it is shown in a line
+beside the video, where a viewer reads it before or while watching. In
+the catalogue record, it is in the description and as a machine-readable
+source type, so that a search engine or a catalogue can show it (chapter
+7). The narration itself stays on the topic of the video and has no
+disclosure. Besides the voice, the statement says what the agent did and
+what people did, because a viewer who reads "synthetic voice" may
+otherwise assume that nobody checked the content.
+
+1. Add a line under the video on the web page with the name of the model
+   and the voice, and a statement that an AI agent drafted the script and
+   that staff reviewed it and checked the figures.
+2. Put the same statement in the video card, from which the catalogue
+   record is generated.
+3. Where the video is also published on a video platform, put the
+   statement in the description there, and use the platform's own label
+   for synthetic content where it has one.
+
+**Worked example.** In the
+[video card](pathname:///cookbook-files/explainer-videos/video_card.json),
+the statement reads: "The narration of this video uses a synthetic voice
+(Kokoro text-to-speech, voice af_heart). An AI agent drafted the script.
+Staff of the office reviewed it and checked every figure against the
+release table." The release page shows the same statement under the
+video, and the catalogue record of chapter 7 adds it to the end of the
+description.
+
+**What this does not do.** This disclosure says how the voice was made.
+It does not meet a legal duty of disclosure where one applies, and an
+organization under such a duty checks its wording with its legal
+service.
+
+</Recipe>
+
+## Implementation options
+
+- **Speech Synthesis Markup Language (SSML).** SSML is a W3C markup for text-to-speech in which numbers, dates, and pauses can be tagged, and some voices support it. For a voice without that support, the `speak` field does the same work in plain text.
+- **A recorded voice-over by a member of staff.** Where a speaker who reads clearly and a quiet room are available, a member of staff can record the narration from the `speak` text of the step script, with one audio file per step. These files are normalized to the loudness target, and the disclosure says that staff recorded the narration. Because the video tool synthesises each line and does not take recorded files, such a team assembles the lines with the video in a video editor or adapts the tool.
+- **Other open voices.** Piper voices also run in the video tool, and the model card of each voice gives its licence. Five other Kokoro voices were sampled for the tool and have not been compared in review.
+- **A voice service.** Hosted text-to-speech services offer more voices and languages. Such a service sends the narration to a third party, which an embargoed release may not allow, and its terms set what the organization may publish.
+- **Legal duties of disclosure.** In the European Union, Article 50 of [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) sets transparency obligations for AI systems that generate synthetic audio and video and for those who deploy them. Organizations subject to it ask their legal service which obligation applies to their videos.
+
+## World Bank examples
+
+- Section 6 of the [production guide](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md) of the video tool sets the narration rules and the spoken forms, and it records the measured rate of 3.1 words per second. Section 7 fixes the voice, the narration loudness, the music level, and the audio format with the reason for each. Its table of five music settings measured on the Proof-Carrying Claims explainer runs from 12.6 dB to 24.6 dB under the voice.
+- Examples of `say` and `speak` for decimals, years, and abbreviations are in the step scripts of the [Proof-Carrying Numbers explainer](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/pcn-explainer/script.json) and the [explainer on preparing documents for retrieval](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/preparing-knowledge/script.json).
+- The step script of the short on Proof-Carrying Claims follows the guide's rules for a short: a silent title card, eleven narrated steps with 215 spoken words, and a silent end screen.
+- Because the tool's `tool/music.py` synthesises the background track in code, no music licence applies. Its command `video.py levels` ([`tool/levels.py`](https://github.com/worldbank/ai4data/blob/main/studio/videos/tool/levels.py)) measures the music against the voice in speech and in pauses, over half-second windows.
+
+## Resources
+
+- [narration.json](pathname:///cookbook-files/explainer-videos/narration.json), [release_table.csv](pathname:///cookbook-files/explainer-videos/release_table.csv), and [check_narration.py](pathname:///cookbook-files/explainer-videos/check_narration.py): the step script with three planted problems, the source table, and the check.
+- [Kokoro-82M model card](https://huggingface.co/hexgrad/Kokoro-82M): the open text-to-speech model of the videos made with the video tool, with its Apache 2.0 licence.
+- [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx): the runtime that the video tool uses to run Kokoro on a workstation, released under the MIT licence, with the download of the model files.
+- [Speech Synthesis Markup Language 1.1](https://www.w3.org/TR/speech-synthesis11/): the W3C markup for spoken forms, for a voice that supports it.
+- [EBU R 128](https://tech.ebu.ch/publications/r128): the broadcast loudness recommendation with the -23 LUFS target.
+- [Recommendation ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770): the algorithms that measure loudness and true peak.
+- [ffmpeg filters](https://ffmpeg.org/ffmpeg-filters.html): the `loudnorm` and `ebur128` filters that normalize and measure loudness in recipe 5.3.
+
+## Common mistakes
+
+- **A figure close to the right one.** A changed digit reads naturally and is found only by comparison with the table.
+- **Digits left for the voice.** The voice reads "61.2" in a form that the team did not choose, and a later version of the model may read it differently.
+- **Three ideas in one sentence.** By the time the third idea arrives, the listener has lost the first.
+- **A narration that describes the next scene.** Viewers hear about a chart before it appears and cannot connect the two.
+- **A licence read for the software only.** Voice files can have another licence than the software that runs them.
+- **Embargoed text sent to a hosted service.** With such a service, the narration of a release leaves the organization before the release.
+- **No disclosure.** Viewers who later learn that the voice is synthetic have reason to doubt the rest of the video.
+
+## Verification
+
+- **Script check.** The narration check passes on the final step script.
+- **Reading check.** A person other than the reviewer of the fact sheet reads the narration aloud at the speed of the voice and stops at no sentence.
+- **Length check.** The estimated length is in the range of the kind of video, and the recorded video of chapter 6 is within twenty seconds of the estimate.
+- **Licence check.** The production guide gives the model, the voice, and the licence of each, with the address of the model card.
+- **Loudness check.** For each published video, the measured integrated loudness is within one loudness unit of the target.
+- **Disclosure check.** For a video with a synthetic voice, the page and the catalogue record say so.
+
+## Checklist
+
+<Checklist id="explainer-videos-narration" items={[
+  'Narration drafted by the agent as a step script from the fact sheet',
+  'One idea per sentence, at most two sentences per step',
+  'Spoken form written for figures, years, and abbreviations',
+  'Narration check passed, and corrected figures compared with the table',
+  'Narration read aloud once by a person',
+  'Model and voice licences recorded in the production guide',
+  'Loudness of the video measured at the target',
+  'Synthetic voice disclosed on the page and in the catalogue record',
+]} />

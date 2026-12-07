@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TITLE OF THE PROCEDURE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit/stage.css">
+<script src="/kit/stage.js"></script>
+<style>
+  /* Layout of this how-to only; shared styles are in /kit/stage.css. */
+  .a2 { position: absolute; left: 80px; top: 300px; width: 480px; padding: 18px 22px; font-size: 20px; }
+  .b2 { position: absolute; left: 720px; top: 300px; width: 480px; padding: 18px 22px; font-size: 20px; }
+  /* The command of a step, above the panel that shows its result. */
+  .cmd { position: absolute; left: 80px; top: 146px; height: 34px; display: flex; align-items: center; gap: 10px; background: var(--block);
+         color: #d5dbe3; border-radius: 8px; padding: 0 14px; font: 500 14px var(--mono); white-space: nowrap; min-width: 60px; }
+  .cmd::before { content: "$"; color: var(--teal); font-weight: 700; }
+  .cmd.file::before { content: "file"; font: 700 11.5px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  #out3 { left: 80px; top: 196px; width: 560px; height: 340px; }
+  .c3 { position: absolute; left: 720px; top: 196px; width: 480px; padding: 18px 22px; font-size: 20px; }
+  /* The source of the values of a scene, at its lower edge. */
+  .srcline { position: absolute; left: 80px; right: 80px; bottom: 24px; font-size: 12px; color: var(--subtle); }
+</style>
+</head>
+<body>
+<!-- The stage of a how-to on a guide. See README.md, sections 1 and 4. -->
+
+<!-- 1 title -->
+<section class="scene dark" id="s1">
+  <img class="logo" src="/img/program-logo-dark.png" alt="">
+  <div class="kicker">AI for Data – Data for AI · AREA</div>
+  <h1>Name of the procedure</h1>
+  <div class="sub">One sentence on the result of the procedure</div>
+</section>
+
+<!-- 2 the reason: one or two narration lines, then the steps -->
+<section class="scene" id="s2">
+  <img class="mark-logo" src="/img/program-logo.png" alt="">
+  <div class="eyebrow">Reason</div>
+  <h2>A heading that describes the state before the procedure</h2>
+  <div class="card a2" data-b="1"><div class="label">Before</div>The state that the procedure starts from</div>
+  <div class="card b2" data-b="2"><div class="label">After</div>The state that the procedure produces</div>
+</section>
+
+<!-- 3 a step: the command as it is typed, then its recorded result. Copy this scene for each step. -->
+<section class="scene" id="s3">
+  <div class="eyebrow"><span class="steps4"><i class="on"></i><i></i><i></i><i></i></span>Step 1 of 4 · Short name</div>
+  <h2>A heading that describes this step as an action</h2>
+  <div class="cmd" data-b="1"><span id="cm3"></span></div>
+  <div class="term" id="out3" data-b="1">
+    <div class="head"><span class="dot"></span>Output of the command</div>
+    <div id="ln3"></div>
+  </div>
+  <div class="card c3" data-b="2"><div class="label">Result</div>What the output shows about this step</div>
+  <div class="srcline">Output: recorded run of TOOL, MONTH YEAR.</div>
+</section>
+
+<!-- last: closing -->
+<section class="scene dark" id="s4">
+  <img class="logo" src="/img/program-logo-dark.png" alt="">
+  <div class="kicker">AI for Data – Data for AI · AREA</div>
+  <h1 style="font-size:60px">Name of the procedure</h1>
+  <div class="links">
+    <span>Guide</span><b>worldbank.github.io/ai4data/...</b>
+    <span>Code</span><b>github.com/worldbank/...</b>
+    <span>Program</span><b>worldbank.github.io/ai4data</b>
+  </div>
+</section>
+
+<script>
+  // The lines of a recorded run of the tool. The fact sheet gives the file that they were copied from.
+  const OUTPUT = ['first line of the recorded output', 'second line of the recorded output'];
+  // HOOKS[scene][beat] runs once when go(scene, beat) first reaches that beat.
+  const HOOKS = {
+    3: {
+      1: () => {
+        typeText($('cm3'), 'tool command --option value', 40);
+        later(1200, () => stream($('ln3'), OUTPUT.map((line) => `<div>${line}</div>`), 330));
+      },
+    },
+  };
+  go(1, 0);
+</script>
+</body>
+</html>

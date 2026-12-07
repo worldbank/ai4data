@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Answering from a document collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit/stage.css">
+<link rel="stylesheet" href="/kit/collection.css">
+<script src="/kit/stage.js"></script>
+<script src="/external/rag-public/pages/pages.js"></script>
+<script src="/kit/collection.js"></script>
+<style>
+  /* Layout of this short only. */
+  .pbig { position: absolute; top: 222px; width: 360px; height: 412px; background: #fff; border: 1px solid var(--hairline);
+    border-top: 4px solid var(--primary); border-radius: 10px; padding: 14px 18px; overflow: hidden; }
+  .pbig .c { font: 600 14px var(--mono); color: var(--primary); }
+  .pbig .e { font-size: 15px; color: var(--muted); margin-top: 2px; }
+  .pbig .x { font-size: 21px; line-height: 1.5; margin-top: 14px; }
+  .pbig .x.mono { font: 16px/1.9 var(--mono); white-space: pre; }
+  .pbig .fig { font-weight: 700; border-radius: 4px; padding: 0 3px; transition: background .5s, box-shadow .5s; }
+  .pbig .fig.on { background: #fff4cc; box-shadow: 0 0 0 3px #fff4cc; }
+  .pbig .kind { position: absolute; left: 18px; right: 18px; bottom: 14px; padding: 8px 12px; border-radius: 8px; font-size: 16px; font-weight: 600;
+    background: var(--surface-1); color: var(--ink); opacity: 0; transform: translateY(8px); transition: all .45s; }
+  .pbig .kind.on { opacity: 1; transform: none; }
+  .pbig .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, #fff 55%); }
+  #pr3 { left: 80px; top: 222px; width: 640px; height: 412px; }
+  #pr3 .ins div { padding: 6px 10px; border-radius: 6px; margin-top: 6px; font-size: 19px; line-height: 1.45; transition: background .5s, box-shadow .5s; }
+  #pr3 .ins div.on { background: var(--primary-subtle); box-shadow: inset 3px 0 0 var(--primary); }
+  .mini { position: absolute; left: 760px; width: 440px; height: 70px; }
+  .mini .pcard { position: static; width: 440px; }
+  #w4 { left: 80px; top: 222px; width: 650px; height: 412px; }
+  #w4 .tx { font-size: 18px; line-height: 1.55; }
+  .tag { position: absolute; left: 1010px; width: 190px; font-size: 15px; font-weight: 600; padding: 6px 10px; border-radius: 8px; opacity: 0; transition: opacity .4s; }
+  .tag.on { opacity: 1; }
+  .tag.use { background: var(--ok-bg); color: var(--ok); }
+  .tag.part { background: var(--surface-2); color: var(--muted); }
+  .tag.no { background: #fff4cc; color: #8a6400; }
+  #s4 .mini { left: 760px; width: 240px; }
+  #s4 .mini .pcard { width: 240px; }
+  #pva5 { left: 80px; top: 222px; width: 550px; height: 412px; }
+  #pvb5 { left: 80px; top: 222px; width: 1120px; height: 412px; }
+  #pva5 { transition: opacity .5s; }
+  .mini .pcard { transition: box-shadow .4s, border-color .4s; }
+  .mini .pcard.hot { box-shadow: 0 0 0 4px #fff4cc; }
+</style>
+</head>
+<body>
+
+<!-- 1 title card -->
+<section class="scene dark" id="s1">
+  <img class="logo" src="/img/program-logo-dark.png" alt="">
+  <div class="series">Building an AI application that answers from data</div>
+  <div class="kicker">AI for Data – Data for AI · Implementation</div>
+  <h1>Answering from a document collection</h1>
+  <div class="part">Part 3 · Answering from a document collection · 2 of 6</div>
+</section>
+
+<!-- 2 three passages -->
+<section class="scene" id="s2">
+  <div class="eyebrow">For each question</div>
+  <h2>Three passages, three figures for FY25</h2>
+  <div class="rmap" id="map2"></div>
+  <div class="pbig" id="pa2" style="left:80px" data-b="1"><div class="c">[ueu-2025-12 · p. 12]</div><div class="e">Uganda Economic Update, December 2025</div>
+    <div class="x">Uganda’s economic growth remained above 6 percent in FY25 … Real gross domestic product (GDP) growth accelerated to <span class="fig" id="fa2">6.3 percent</span>, up from 6.1 percent in FY24.</div>
+    <div class="fade"></div><div class="kind" id="ka2">Full year FY25</div></div>
+  <div class="pbig" id="pb2" style="left:460px" data-b="1"><div class="c">[ueu-2025-09 · p. 21]</div><div class="e">Uganda Economic Update, September 2025</div>
+    <div class="x">Uganda’s economic growth remains strong. Real Gross Domestic Product (GDP) during 9M-FY25 grew by <span class="fig" id="fb2">6.8 percent</span>, up from 6.1 percent a year earlier …</div>
+    <div class="fade"></div><div class="kind" id="kb2">First nine months of FY25</div></div>
+  <div class="pbig" id="pc2" style="left:840px" data-b="1"><div class="c">[ueu-2023-06 · p. 40]</div><div class="e">Uganda Economic Update, June 2023</div>
+    <div class="x mono">                FY24f  FY25f
+Real GDP growth   6.2    <span class="fig" id="fc2">6.7</span>
+Private cons.     5.3    5.6
+Inflation (CPI)   7.2    5.0</div>
+    <div class="fade"></div><div class="kind" id="kc2">Projection for FY25, made in 2023</div></div>
+  <div class="srcline"></div>
+</section>
+
+<!-- 3 the instructions -->
+<section class="scene" id="s3">
+  <div class="eyebrow">For each question</div>
+  <h2>The instructions in the prompt</h2>
+  <div class="rmap" id="map3"></div>
+  <div class="prompt" id="pr3" data-b="1">
+    <div class="label" style="color:var(--primary)">Instructions</div>
+    <div class="ins">
+      <div id="i1">You are a research assistant for development data.</div>
+      <div id="i2">Answer only from the supplied passages.</div>
+      <div id="i3">After each figure, cite the passage in the square-bracket form given.</div>
+      <div id="i4">If the passages do not contain what is needed, say so.</div>
+    </div>
+    <div class="label" style="color:var(--primary);margin-top:18px">Question</div>
+    <div class="q" style="margin-top:4px">How much did Uganda’s economy grow in FY25?</div>
+  </div>
+  <div class="mini" style="top:222px" data-b="1"><div class="pcard"><div class="c">[ueu-2025-12 · p. 12]<span>December 2025</span></div><div class="t">Uganda’s economic growth remained above 6 percent …</div></div></div>
+  <div class="mini" style="top:322px" data-b="1"><div class="pcard alt"><div class="c">[ueu-2025-09 · p. 21]<span>September 2025</span></div><div class="t">Uganda’s economic growth remains strong …</div></div></div>
+  <div class="mini" style="top:422px" data-b="1"><div class="pcard"><div class="c">[ueu-2023-06 · p. 40]<span>June 2023</span></div><div class="t">2.1 Uganda’s economic outlook has greatly improved …</div></div></div>
+  <div class="label" style="position:absolute;left:760px;top:510px" data-b="1">Passages in the prompt</div>
+  <div class="srcline"></div>
+</section>
+
+<!-- 4 the answer -->
+<section class="scene" id="s4">
+  <div class="eyebrow">For each question</div>
+  <h2>The answer and its citations</h2>
+  <div class="rmap" id="map4"></div>
+  <div class="win" id="w4" data-b="1"><div class="bar"><span class="dot"></span>Economic updates assistant</div>
+    <div class="body"><div class="uq" style="font-size:18px">How much did Uganda’s economy grow in FY25?</div>
+      <div class="ua"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1558d6" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div class="tx" id="a4"></div></div></div></div>
+  <svg class="wires" id="ws4"></svg>
+  <div class="mini" id="ma4" style="top:250px" data-b="1"><div class="pcard"><div class="c">[ueu-2025-12 · p. 12]</div><div class="t">December 2025</div></div></div>
+  <div class="mini" id="mb4" style="top:370px" data-b="1"><div class="pcard alt"><div class="c">[ueu-2025-09 · p. 21]</div><div class="t">September 2025</div></div></div>
+  <div class="mini" id="mc4" style="top:490px" data-b="1"><div class="pcard"><div class="c">[ueu-2023-06 · p. 40]</div><div class="t">June 2023</div></div></div>
+  <div class="tag use" id="ta4" style="top:266px">Used: full year</div>
+  <div class="tag part" id="tb4" style="top:386px">Named as a partial year</div>
+  <div class="tag no" id="tc4" style="top:506px">Left out: a projection</div>
+  <div class="srcline" data-answers></div>
+</section>
+
+<!-- 5 the pages -->
+<section class="scene" id="s5">
+  <div class="eyebrow">For each question</div>
+  <h2>The cited pages</h2>
+  <div class="rmap" id="map5"></div>
+  <div class="pageview" id="pva5" data-b="1"><div class="cap">Uganda Economic Update, December 2025 · page 12</div></div>
+  <div class="pageview" id="pvb5" data-b="2"><div class="cap">Uganda Economic Update, June 2023 · page 40</div></div>
+  <div class="srcline" data-answers></div>
+</section>
+
+<!-- 6 end screen -->
+<section class="scene dark" id="s6">
+  <img class="logo" src="/img/program-logo-dark.png" alt="">
+  <div class="series">Building an AI application that answers from data</div>
+  <div class="kicker">AI for Data – Data for AI · Implementation</div>
+  <div class="next"><span>Next in the series</span><b>How the search ranks passages</b></div>
+  <div class="links"><span>Program</span><b>worldbank.github.io/ai4data</b></div>
+  <div class="srcline" data-answers></div>
+</section>
+
+<script>
+  sourceLines();
+  ['map2', 'map3', 'map4', 'map5'].forEach((m) => ragMap($(m)));
+
+  // The recorded answer (answers.json, case "inside"), complete.
+  const cit = (s, id) => `<span class="cit" id="${id}">${s}</span>`;
+  const ANSWER = [...words('Uganda’s real GDP grew by '), '<b>6.3 percent in FY25</b>, ', ...words('up from 6.1 percent in FY24 '),
+    cit('[ueu-2025-12 · p. 12]', 'ca4'), '.<br><br>', ...words('The September 2025 update reports 6.8 percent growth for the first nine months of FY25 (9M-FY25) '),
+    cit('[ueu-2025-09 · p. 21]', 'cb4'), '. ', ...words('That is a partial-year figure, so it does not represent full-year FY25 growth. '),
+    ...words('The June 2023 update’s FY25 figure of 6.7 percent is a projection made in 2023, not an outturn '),
+    cit('[ueu-2023-06 · p. 40]', 'cc4'), ', ', ...words('so I have not used it.')];
+  const LINKS = { ca4: ['ma4', 'ta4'], cb4: ['mb4', 'tb4'], cc4: ['mc4', 'tc4'] };
+
+  let pva = null, pvb = null;
+  const HOOKS = {
+    2: {
+      1: () => mapAt($('map2'), 6),
+      2: () => { $('fa2').classList.add('on'); $('ka2').classList.add('on'); },
+      3: () => { $('fb2').classList.add('on'); $('kb2').classList.add('on'); },
+      4: () => { $('fc2').classList.add('on'); $('kc2').classList.add('on'); },
+    },
+    3: {
+      1: () => mapAt($('map3'), 7),
+      2: () => { $('i2').classList.add('on'); later(1500, () => $('i3').classList.add('on')); },
+      3: () => { $('i4').classList.add('on'); },
+    },
+    4: {
+      1: () => {
+        mapAt($('map4'), 8);
+        stream($('a4'), ANSWER, 95, () => {
+          Object.entries(LINKS).forEach(([c, [m, t]]) => {
+            const e = $(c);
+            if (e && !e.dataset.done) {
+              e.dataset.done = 1;
+              later(150, () => {
+                document.querySelectorAll('#a4 .cit.hot, #s4 .pcard.hot').forEach((x) => x.classList.remove('hot'));
+                e.classList.add('hot'); $(m).querySelector('.pcard').classList.add('hot'); $(t).classList.add('on');
+              });
+            }
+          });
+        });
+      },
+    },
+    5: {
+      1: () => {
+        mapAt($('map5'), 8);
+        const p = citedOf('ueu-2025-12', 12);
+        pva = pageView($('pva5'), p);
+        later(700, () => {
+          pva.zoom([.126, .35, .494, .62], .94);
+          const m = p.marks[0].boxes[0];
+          later(1600, () => { const h = pageBox(pva, [m[0] - .004, m[1] - .002, m[2] + .004, m[3] + .002], 'hl'); later(50, () => h.classList.add('in2')); });
+        });
+      },
+      2: () => {
+        $('pva5').style.opacity = 0;
+        const p = citedOf('ueu-2023-06', 40);
+        pvb = pageView($('pvb5'), p);
+        const row = p.marks[0].boxes[0], col = p.marks[1].boxes[0];
+        later(700, () => {
+          pvb.zoom([.11, .55, .89, .70], .96);
+          later(1600, () => {
+            const h1 = pageBox(pvb, [row[0] - .004, row[1] - .002, .888, row[3] + .002], 'hl');
+            const h2 = pageBox(pvb, [col[0] - .01, col[1] - .003, col[2] + .01, col[3] + .002], 'hl');
+            later(50, () => { h1.classList.add('in2'); h2.classList.add('in2'); });
+          });
+        });
+      },
+    },
+  };
+  go(1, 0);
+</script>
+</body>
+</html>

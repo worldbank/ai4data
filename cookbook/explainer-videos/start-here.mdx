@@ -1,0 +1,98 @@
+---
+id: start-here
+title: Self-assessment
+sidebar_label: Self-assessment
+sidebar_position: 1
+description: A five-minute self-assessment that places a team's practice with explainer videos at a maturity level in each chapter and suggests a reading order.
+---
+
+import SelfAssessment from '@site/src/components/Cookbook/SelfAssessment';
+
+# Self-assessment
+
+Select the statement that best describes the team today, one per chapter.
+The result shows a level for each chapter and the chapters to read first.
+Answers are stored in this browser only.
+
+<SelfAssessment
+  base="/cookbook/explainer-videos/"
+  questions={[
+    {
+      id: 'kinds',
+      title: '1. Kinds of video',
+      question: 'How are topics and kinds of video chosen?',
+      options: [
+        'Videos are made when someone asks for one, and no test is applied.',
+        'Each topic is tested against the conditions for a video, and its kind is chosen from the four kinds.',
+        'An agent screens the user questions for topics, and a topic list records each proposed, made, and rejected video with its sources and owner.',
+        'The topic list is linked to the source identifiers, and the agent reads it at each release.',
+      ],
+    },
+    {
+      id: 'process',
+      title: '2. Process',
+      question: 'How is the work divided between the agent and the team?',
+      options: [
+        'An agent is asked for a whole video in one request, or no agent is used.',
+        'The agent drafts a fact sheet with the source of each fact, and a person checks each row against the source before the work continues.',
+        'The agent works under a written production guide and a brief with review points, and it ends each run with a handover note.',
+        'The figure rows of the fact sheet are generated from the release table or the data API, and the guide is updated after each review.',
+      ],
+    },
+    {
+      id: 'explainers',
+      title: '3. Explainers',
+      question: 'How are concept explainers built?',
+      options: [
+        'Each video is designed afresh, and the values on screen are not compared with the source.',
+        'The agent drafts the outline in a standard scene sequence and builds a stage page in the organization\'s theme, which is reviewed on contact sheets.',
+        'The agent reads the contact sheets before the team does, and shorts are planned as a series with a checked plan.',
+        'The theme, the stage kit, and the series plans are in version control with the history of review decisions.',
+      ],
+    },
+    {
+      id: 'walkthroughs',
+      title: '4. Training videos',
+      question: 'How are site walkthroughs and how-to videos made?',
+      options: [
+        'A person records the screen by hand, and the video is not updated after the site changes.',
+        'The agent writes a step script that the recorder runs on the live website with a pointer, highlights, and captions.',
+        'After a change of the website, the agent runs the script again, repairs the failing steps, and reports what changed.',
+        'The walkthroughs are run on a schedule or at each release of the website, and a failing step opens a task.',
+      ],
+    },
+    {
+      id: 'narration',
+      title: '5. Narration and voice',
+      question: 'How is the narration written, checked, and voiced?',
+      options: [
+        'The narration is written as prose and read by whatever voice is at hand.',
+        'The agent drafts a step script with spoken forms, the narration check runs before the recording, and the synthetic voice is disclosed.',
+        'The voice model, its licence, the speed, and the loudness target are in the production guide, and each video is measured.',
+        'The check runs on each change to the step script, and a failing draft cannot be recorded.',
+      ],
+    },
+    {
+      id: 'review',
+      title: '6. Review',
+      question: 'How is a video reviewed before publication?',
+      options: [
+        'The author watches it once, or the agent\'s statement that the video is correct is accepted.',
+        'Figures are checked by script and by a person, the video is watched with and without sound, the captions pass the check, and a named person signs it off.',
+        'A second run of the agent lists the figures on screen with their sources, and the sign-off record with checksums is kept with the files.',
+        'The checks run automatically on each change, and publication waits for them and for the sign-off.',
+      ],
+    },
+    {
+      id: 'publishing',
+      title: '7. Publishing',
+      question: 'How are videos published and kept current?',
+      options: [
+        'Videos are uploaded to a platform channel and left there.',
+        'Videos are hosted with captions and embedded on the pages that discuss their topic.',
+        'Each video has a catalogue record with its sources, and the agent checks the videos at each release.',
+        'The record is generated at each recording, and the release process starts the agent\'s check.',
+      ],
+    },
+  ]}
+/>

@@ -1,0 +1,40 @@
+name: Studio checks
+
+# Runs the shared checks of the studio utilities when the utilities, the site
+# theme that the brand tokens follow, or this workflow change. The checks need
+# the Python standard library only. Recording a video needs a browser and the
+# voice model, so it is not part of this workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studio/**"
+      - ".claude/skills/**"
+      - "website/src/css/custom.css"
+      - ".github/workflows/studio-checks.yml"
+  pull_request:
+    paths:
+      - "studio/**"
+      - ".claude/skills/**"
+      - "website/src/css/custom.css"
+      - ".github/workflows/studio-checks.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scripts compile
+        run: python -m py_compile studio/shared/*/*.py studio/videos/video.py studio/videos/tool/*.py
+      - name: List of video pieces matches the piece records
+        run: python studio/videos/video.py list --check
+      - name: Writing rules
+        run: python studio/shared/style/check_style.py --errors-only studio .claude/skills
+      - name: Fact sheets
+        run: python studio/shared/facts/check_facts.py
+      - name: Brand tokens match the site theme
+        run: python studio/shared/brand/check_brand.py

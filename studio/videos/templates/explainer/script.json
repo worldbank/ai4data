@@ -1,0 +1,46 @@
+{
+  "title": "Name of the method",
+  "steps": [
+    {
+      "do": "goto",
+      "url": "stage.html",
+      "pause": 0.1
+    },
+    {
+      "do": "eval",
+      "js": "go(1,0)",
+      "say": "This video explains NAME, a method for PURPOSE.",
+      "pause": 0.35
+    },
+    {
+      "do": "eval",
+      "js": "go(2,1)",
+      "say": "One sentence of context with a named subject and one idea.",
+      "settle": 1.0,
+      "pause": 0.35
+    },
+    {
+      "do": "eval",
+      "js": "go(3,1)",
+      "say": "The first step of the method, as one explanatory sentence.",
+      "settle": 0.8,
+      "pause": 0.35
+    },
+    {
+      "do": "eval",
+      "js": "go(3,2)",
+      "say": "What the second beat of the step shows. Write 12.3 here for the caption.",
+      "speak": "What the second beat of the step shows. Write twelve point three here for the voice.",
+      "min": 3.0,
+      "pause": 0.35
+    },
+    {
+      "do": "eval",
+      "js": "go(4,0)",
+      "say": "The LIBRARY library implements this method.",
+      "min": 5.0,
+      "settle": 0.9,
+      "pause": 2.0
+    }
+  ]
+}

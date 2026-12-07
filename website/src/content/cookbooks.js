@@ -181,6 +181,17 @@ export const allCookbooks = [
     to: '/cookbook/ai-assistants-at-work/',
   },
   {
+    id: 'explainer-videos',
+    version: '0.1',
+    date: 'October 2026',
+    audience: 'Dissemination and communication teams in national statistical organizations',
+    title: 'Practical Guide to Explainer Videos Made with AI',
+    description:
+      'A cookbook for dissemination and communication teams in national statistical organizations on producing explainer and training videos with an AI agent. It covers four kinds of video, the production process with the work of the agent at each step, and the checks and the sign-off that remain with people.',
+    chapters: 7,
+    to: '/cookbook/explainer-videos/',
+  },
+  {
     id: 'data-snapshot-metadata-council',
     version: '0.1',
     date: 'November 2026',

@@ -1,0 +1,15 @@
+/* Brand tokens for the materials made with the studio utilities: colours,
+   corner radii and font stacks. The values follow the theme of the AI for
+   Data site (website/src/css/custom.css); check_brand.py compares the two.
+   A utility imports this file and defines no colour of its own. */
+:root {
+  --canvas: #ffffff; --surface-1: #f6f7f8; --surface-2: #eef0f2; --band: #edf2f9;
+  --ink: #16191d; --muted: #565f68; --subtle: #8a929a; --hairline: #e2e5e8;
+  --primary: #1558d6; --primary-subtle: #eaf0fd; --primary-light: #7ba7f2;
+  --teal: #12a08a; --teal-subtle: #e3f5f1;
+  --ok: #1f7a4d; --ok-bg: #e6f4ec; --bad: #b42318; --bad-bg: #fdecea; --none: #8a929a;
+  --block: #12151a; --block-2: #1b1f26; --block-text: #f2f4f6; --block-soft: #a7afb7;
+  --radius: 6px; --radius-lg: 10px;
+  --sans: Inter, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}

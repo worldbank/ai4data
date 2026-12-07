@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The time of a step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit/stage.css">
+<script src="/kit/stage.js"></script>
+<style>
+  /* Layout of this short only; shared styles are in /kit/stage.css. */
+  .abs { position: absolute; }
+  .card p { margin: 0; }
+  .late { opacity: 0; transition: opacity .45s ease; }
+  .late.show { opacity: 1; }
+  .cap { position: absolute; font-size: 16px; color: var(--muted); }
+
+  /* time bars of scenes 3 and 4 */
+  .bar { position: absolute; left: 80px; width: 1120px; display: flex; border-radius: 6px; }
+  .bar.ghost { outline: 2px dashed var(--hairline); background: var(--canvas); }
+  .seg { flex: none; width: 0; height: 100%; }
+  .seg.settle { background: var(--subtle); border-radius: 6px 0 0 6px; }
+  .seg.voice { background: var(--primary); }
+  .seg.pause { background: var(--teal); }
+  .seg.held { background: repeating-linear-gradient(135deg, var(--teal-subtle) 0 8px, var(--canvas) 8px 16px); outline: 2px solid var(--teal); outline-offset: -2px; border-radius: 0 6px 6px 0; }
+  .seg.anim { background: var(--primary-light); border-radius: 6px 0 0 6px; }
+  .seg.rest { background: var(--primary-light); transition: background .4s; }
+  .seg.rest.cut { background: repeating-linear-gradient(135deg, var(--bad) 0 6px, var(--bad-bg) 6px 12px); }
+  .ticks { position: absolute; left: 80px; width: 1120px; height: 16px; }
+  .ticks span { position: absolute; top: 0; transform: translateX(-50%); font: 500 13px var(--mono); color: var(--subtle); }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+
+  /* 2: a step of the script, the stage, the voice and the subtitles */
+  .t2 { left: 80px; top: 172px; width: 600px; overflow: visible; font: 500 18px/34px var(--mono); padding: 16px 20px 18px; }
+  .t2 .ln { position: relative; height: 34px; white-space: pre; opacity: 0; transition: opacity .3s, background .4s; }
+  .t2 .ln.show { opacity: 1; }
+  .t2 .ln.act { background: color-mix(in srgb, var(--primary-light) 24%, transparent); }
+  .t2 .ln.sayl { background: color-mix(in srgb, var(--teal) 26%, transparent); }
+  .port { position: absolute; right: -34px; top: 12px; width: 10px; height: 10px; border-radius: 50%; opacity: 0; transition: opacity .3s; }
+  .port.show { opacity: 1; }
+  #pj { background: var(--primary); } #ps { background: var(--teal); }
+  .cap2 { left: 80px; top: 552px; }
+  .st2 { left: 840px; top: 172px; width: 360px; padding: 16px 20px; border-top: 4px solid var(--primary); }
+  .st2 .row { display: flex; gap: 16px; align-items: center; margin-top: 10px; font-size: 18px; line-height: 1.4; }
+  .mini { flex: none; position: relative; width: 132px; height: 74px; border: 1px solid var(--hairline); border-radius: 6px; background: var(--surface-1); }
+  .mini i { position: absolute; left: 12px; display: block; border-radius: 2px; }
+  .mini .e { top: 11px; width: 30px; height: 3px; background: var(--primary); }
+  .mini .h { top: 20px; width: 72px; height: 6px; background: var(--ink); }
+  .mini .c { top: 38px; width: 54px; height: 24px; background: var(--canvas); border: 1px solid var(--hairline); border-top: 3px solid var(--primary);
+    opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .mini .c.in2 { opacity: 1; transform: none; }
+  .vo2 { left: 840px; top: 346px; width: 360px; padding: 16px 20px; display: flex; gap: 16px; align-items: center; border-top: 4px solid var(--teal); color: var(--teal); }
+  .vo2 b { display: block; font-size: 21px; color: var(--ink); }
+  .vo2 span { font-size: 18px; color: var(--muted); }
+  .vo2 svg path.w { opacity: .25; }
+  .vo2.on svg path.w { animation: blink 1s ease-in-out infinite; }
+  .vo2.on svg path.w2 { animation-delay: .3s; }
+  .su2 { left: 840px; top: 472px; width: 360px; padding: 16px 20px; border-top: 4px solid var(--teal); }
+  .su2 .strip { margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: var(--block); color: var(--block-text);
+    font: 500 17px/1.45 var(--sans); text-align: center; min-height: 70px; }
+
+  /* 3: the three parts of the time of a step */
+  .part3 { top: 300px; width: 360px; height: 168px; padding: 18px 22px; }
+  .part3 > b { display: block; margin-top: 8px; font: 700 34px var(--mono); }
+  .part3 p { margin-top: 8px; font-size: 18px; line-height: 1.4; color: var(--muted); }
+  .tot3 { left: 80px; top: 500px; width: 1120px; height: 120px; padding: 0 28px; display: flex; align-items: center; gap: 22px; transition: box-shadow .4s, border-color .4s; }
+  .tot3.done { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-subtle); }
+  .tot3 .label { width: 150px; line-height: 1.5; }
+  .tot3 .n { font: 700 60px var(--mono); color: var(--primary); }
+  .tot3 p { margin-left: auto; font-size: 20px; color: var(--muted); }
+
+  /* 4: a step with an animation longer than its line */
+  .lab4 { position: absolute; left: 80px; }
+  .mk4 { position: absolute; top: 172px; height: 166px; border-left: 3px solid var(--ink); }
+  .mk4 span { position: absolute; right: 10px; top: -16px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+  .mk4 span b { font-family: var(--mono); }
+  .min4 { position: absolute; top: 232px; height: 3px; background: var(--primary); width: 0; }
+  .min4 span { position: absolute; right: 14px; top: 8px; font: 700 15px var(--mono); color: var(--primary); white-space: nowrap; opacity: 0; transition: opacity .4s; }
+  .min4.done span { opacity: 1; }
+  .t4 { left: 80px; top: 400px; width: 640px; font: 500 16px/28px var(--mono); }
+  .t4 .ln { white-space: pre; height: 28px; }
+  #m4 { display: inline-block; vertical-align: top; max-width: 0; overflow: hidden; transition: max-width .7s ease; color: var(--block-text); font-weight: 700; }
+  #m4.show { max-width: 130px; }
+  .cap4 { left: 80px; top: 566px; font-size: 18px; }
+  .r4 { left: 760px; width: 440px; padding: 14px 20px 16px; font-size: 18px; line-height: 1.45; }
+  .r4 b { font-family: var(--mono); }
+  #r4a { top: 400px; border-top: 4px solid var(--bad); }
+  #r4b { top: 522px; border-top: 4px solid var(--ok); }
+
+  /* 5: the output of the timing command */
+  .t5 { left: 80px; top: 150px; width: 1120px; height: 392px; font: 500 14px/21px var(--mono); padding: 14px 20px; }
+  .t5 .ln { white-space: pre; height: 21px; }
+  .t5 .cmd { color: var(--block-text); }
+  .g5 { left: 80px; top: 560px; width: 540px; height: 104px; padding: 0 22px; display: flex; align-items: center; gap: 18px; }
+  .g5 .label { width: 96px; line-height: 1.5; }
+  .g5 .n { font: 700 30px var(--mono); color: var(--primary); width: 112px; }
+  .gauge { position: relative; width: 240px; height: 14px; border-radius: 4px; background: var(--surface-2); margin-top: -14px; }
+  .gauge .band { position: absolute; left: 120px; width: 60px; top: 0; height: 14px; background: var(--teal); opacity: .45; }
+  .gauge .pin { position: absolute; left: 0; top: -7px; width: 4px; height: 28px; margin-left: -2px; border-radius: 2px; background: var(--primary); }
+  .gauge span { position: absolute; top: 22px; transform: translateX(-50%); font: 500 13px var(--mono); color: var(--subtle); white-space: nowrap; }
+  .lab5 { position: absolute; left: 680px; top: 562px; }
+  .ch5 { position: absolute; top: 592px; }
+  #c5a { left: 680px; } #c5b { left: 862px; } #c5c { left: 1112px; }
+  .back5 { position: absolute; left: 680px; top: 646px; font-size: 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<!-- The stage of the practice short of the primer (PRIMER.md). Its example is the step script of this video. -->
+
+<!-- 1 title card: area, title, one sentence; silent -->
+<section class="scene dark" id="s1">
+  <img class="logo" src="/img/program-logo-dark.png" alt="">
+  <div class="kicker">AI for Data – Data for AI · Implementation</div>
+  <h1>The time of a step</h1>
+  <div class="sub">A step of a video script stays on screen for its settle, its narration line and its pause.</div>
+</section>
+
+<!-- 2 context: a step of the script has an action and a narration line -->
+<section class="scene" id="s2">
+  <img class="mark-logo" src="/img/program-logo.png" alt="">
+  <div class="eyebrow">Context</div>
+  <h2>A step has an action and a narration line</h2>
+  <svg class="wires" id="w2"></svg>
+  <div class="term t2" data-b="1">
+    <div class="head"><span class="dot"></span>script.json · step 2 of this video</div>
+    <div class="ln">{</div>
+    <div class="ln">  <span class="t-id">"do"</span>:     "eval",</div>
+    <div class="ln" id="lj">  <span class="t-id">"js"</span>:     <span class="t-val">"go(2,1)"</span>,<i class="port" id="pj"></i></div>
+    <div class="ln" id="ls1">  <span class="t-id">"say"</span>:    "A video of the tool is recorded from</div>
+    <div class="ln" id="ls2">            a step script. Each step has an action<i class="port" id="ps"></i></div>
+    <div class="ln" id="ls3">            for the stage and a narration line.",</div>
+    <div class="ln">  <span class="t-id">"settle"</span>: 0.8,</div>
+    <div class="ln">  <span class="t-id">"pause"</span>:  0.35</div>
+    <div class="ln">}</div>
+  </div>
+  <div class="cap cap2" data-b="1">The step of the narration line that the voice is reading</div>
+  <div class="card abs st2 late" id="st2">
+    <div class="label">Stage</div>
+    <div class="row"><div class="mini"><i class="e"></i><i class="h"></i><i class="c" id="mc2"></i></div>
+      <div><span class="mono">go(2,1)</span> shows beat 1 of scene 2</div></div>
+  </div>
+  <div class="card abs vo2 late" id="vo2">
+    <svg width="48" height="48" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 21h8l11-9v28l-11-9H8z"/><path class="w" d="M33 20c3 3 3 9 0 12"/><path class="w w2" d="M38 14c7 7 7 17 0 24"/></svg>
+    <div><b>Voice</b><span>reads the line in 6.1 seconds</span></div>
+  </div>
+  <div class="card abs su2 late" id="su2">
+    <div class="label">Subtitles</div>
+    <div class="strip late" id="cue2">A video of the tool<br>is recorded from a step script.</div>
+  </div>
+</section>
+
+<!-- 3 mechanism: settle, voice and pause -->
+<section class="scene" id="s3">
+  <div class="eyebrow">Timing</div>
+  <h2>The time of a step has three parts</h2>
+  <svg class="wires" id="w3"></svg>
+  <div class="ticks" id="tk3" style="top:160px" data-b="1"></div>
+  <div class="bar ghost" style="top:184px; height:56px" data-b="1">
+    <div class="seg settle" id="g3s"></div><div class="seg voice" id="g3v"></div><div class="seg pause" id="g3p" style="border-radius:0 6px 6px 0"></div>
+  </div>
+  <div class="card abs part3 late" id="c3s" style="left:80px">
+    <div class="label"><i class="sw" style="background:var(--subtle)"></i>Settle</div><b>0.8 s</b>
+    <p>The new scene appears before the voice starts.</p></div>
+  <div class="card abs part3 late" id="c3v" style="left:460px">
+    <div class="label"><i class="sw" style="background:var(--primary)"></i>Voice</div><b>6.1 s</b>
+    <p>The voice reads the narration line.</p></div>
+  <div class="card abs part3 late" id="c3p" style="left:840px">
+    <div class="label"><i class="sw" style="background:var(--teal)"></i>Pause</div><b>0.35 s</b>
+    <p>The viewer finishes reading the subtitle.</p></div>
+  <div class="card abs tot3" id="tot3" data-b="1">
+    <div class="label">Time of the step</div>
+    <div class="n"><span id="n3"></span> s</div>
+    <p class="late" id="nx3">The next step starts after the pause.</p>
+  </div>
+</section>
+
+<!-- 4 mechanism: min for an animation longer than its line -->
+<section class="scene" id="s4">
+  <div class="eyebrow">Timing</div>
+  <h2>A step with a long animation</h2>
+  <div class="label lab4" style="top:154px" data-b="1">Step 9 of this video · settle, voice and pause</div>
+  <div class="bar" style="top:180px; height:40px" data-b="1">
+    <div class="seg settle" id="g4s"></div><div class="seg voice" id="g4v"></div><div class="seg pause" id="g4p"></div><div class="seg held" id="g4h"></div>
+  </div>
+  <div class="min4" id="mn4"><span>"min": 7.5</span></div>
+  <div class="label lab4" style="top:268px" data-b="1">Animation of its beat · about 7 s</div>
+  <div class="bar" style="top:294px; height:40px" data-b="1">
+    <div class="seg anim" id="g4a"></div><div class="seg rest" id="g4r" style="border-radius:0 6px 6px 0"></div>
+  </div>
+  <div class="ticks" id="tk4" style="top:344px" data-b="1"></div>
+  <div class="mk4 late" id="mk4"><span>The next step starts after <b id="mk4n">6.3</b> s</span></div>
+  <div class="term t4" data-b="1">
+    <div class="head"><span class="dot"></span>script.json · step 9</div>
+    <div class="ln">{<span class="t-id">"do"</span>: "eval", <span class="t-id">"js"</span>: "go(5,1)",</div>
+    <div class="ln"> <span class="t-id">"say"</span>: "The timing command reads each line with ...",</div>
+    <div class="ln"> <span class="t-id">"settle"</span>: 0.8,<span id="m4"> "min": 7.5,</span> <span class="t-id">"pause"</span>: 0.35}</div>
+  </div>
+  <div class="cap cap4" data-b="1">The example is the next scene of this video.</div>
+  <div class="card abs r4 late" id="r4a">Without <span class="mono">min</span>, the next step starts after <b>6.3 s</b>. The animation needs about <b>7 s</b>.</div>
+  <div class="card abs r4 late" id="r4b">With <span class="mono">min</span>, the step lasts <b>8.3 s</b>, and the animation finishes.</div>
+</section>
+
+<!-- 5 judgement: the timing command before the stage is built -->
+<section class="scene" id="s5">
+  <div class="eyebrow">Before the recording</div>
+  <h2>The timing command prints the time of each step</h2>
+  <svg class="wires" id="w5"></svg>
+  <div class="term t5" data-b="1">
+    <div class="head"><span class="dot"></span>Terminal</div>
+    <div class="ln cmd">$ <span id="cmd5"></span></div>
+    <div id="out5"></div>
+  </div>
+  <div class="card abs g5" data-b="2">
+    <div class="label">Expected length</div>
+    <div class="n"><span id="n5"></span> s</div>
+    <div class="gauge"><div class="band"></div><div class="pin" id="pin5"></div>
+      <span style="left:120px">60 s</span><span style="left:180px">90 s</span></div>
+  </div>
+  <div class="label lab5" data-b="3">Before the stage is built</div>
+  <div class="chip ch5" id="c5a" data-b="3">Narration</div>
+  <div class="chip ch5" id="c5b" data-b="3">video.py timing</div>
+  <div class="chip ch5" id="c5c" data-b="3">Stage</div>
+  <div class="back5 late" id="bk5">A narration outside the range is changed and timed again.</div>
+</section>
+
+<!-- 6 end screen with the title, the Program address and the source line; silent -->
+<section class="scene dark" id="s6">
+  <img class="logo" src="/img/program-logo-dark.png" alt="">
+  <div class="kicker">AI for Data – Data for AI · Implementation</div>
+  <h1 style="font-size:60px">The time of a step</h1>
+  <div class="links">
+    <span>Program</span><b>worldbank.github.io/ai4data</b>
+  </div>
+  <div class="source">Source: section 7 of the guide of the video tool and tool/narration.py. The times are the output of video.py timing for the step script of this video, with the standard voice and speed.</div>
+</section>
+
+<script>
+  // The times come from `video.py timing practice-short` (facts.csv has the rows).
+  const S2 = { settle: 0.8, voice: 6.123, pause: 0.35 };              // step 2 of this script
+  const S9 = { settle: 0.8, voice: 5.12, pause: 0.35, min: 7.5 };      // step 9 of this script
+  const ANIM = 6.93;                                                  // seconds from go(5,1) to the last row of the terminal
+  const PX3 = 1120 / (S2.settle + S2.voice + S2.pause);               // pixels per second in scene 3
+  const PX4 = 1120 / (S9.settle + S9.min);                            // pixels per second in scene 4
+  const NEXT4 = S9.settle + S9.voice + S9.pause;                      // start of the next step without min
+  const show = (id) => $(id).classList.add('show');
+
+  // Calls fn with a value that goes from 0 to 1 over ms. A bar and the number
+  // beside it are set in one call, so they move together.
+  function run(ms, fn, done) {
+    const e = epoch, t0 = performance.now();
+    (function tick(now) {
+      if (e !== epoch) return;
+      const f = Math.min(1, (now - t0) / ms);
+      fn(f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
+      if (f < 1) requestAnimationFrame(tick); else if (done) done();
+    })(t0);
+  }
+  const grow = (seg, px, from, len, ms, num, done) =>
+    run(ms, (k) => { seg.style.width = len * k * px + 'px'; if (num) num.textContent = (from + len * k).toFixed(1); }, done);
+  const ticks = (el, px, last) => {
+    el.innerHTML = Array.from({ length: last + 1 }, (_, s) => `<span style="left:${s * px}px">${s} s</span>`).join('');
+  };
+  ticks($('tk3'), PX3, 7);
+  ticks($('tk4'), PX4, 8);
+  $('n3').textContent = $('n5').textContent = '0.0';
+
+  const ROWS = [
+    'practice-short: voice af_heart at speed 1.1, 201 words in 10 lines',
+    '  step   <span class="t-id">start</span>   voice   pause   <span class="t-id">stays</span>   line',
+    '     1     <span class="t-id">0.8</span>     0.0    0.20     <span class="t-id">3.0</span>   (no narration)',
+    '     2     <span class="t-id">4.6</span>     6.1    0.35     <span class="t-id">6.5</span>   A video of the tool is recorded from a step script. Eac...',
+    '     3    <span class="t-id">11.5</span>     6.0    0.35     <span class="t-id">6.3</span>   The action shows the next beat of a scene. The voice re...',
+    '     4    <span class="t-id">18.6</span>     6.8    0.35     <span class="t-id">7.2</span>   The time of a step has three parts. The first is the se...',
+    '     5    <span class="t-id">26.2</span>     4.8    0.35     <span class="t-id">5.2</span>   The second part is the voice, which reads the line of t...',
+    '     6    <span class="t-id">31.7</span>     5.4    0.35     <span class="t-id">5.8</span>   The third part is the pause after the line. It gives th...',
+    '     7    <span class="t-id">38.3</span>     7.5    0.35     <span class="t-id">7.9</span>   An animation sometimes needs more time than its narrati...',
+    '     8    <span class="t-id">46.6</span>     6.7    0.35     <span class="t-id">7.1</span>   The field min gives the step a least time after the set...',
+    '     9    <span class="t-id">54.4</span>     5.1    0.35     <span class="t-id">7.5</span>   The timing command reads each line with the voice and p...',
+    '    10    <span class="t-id">62.3</span>     5.6    0.35     <span class="t-id">5.9</span>   Its last line gives the expected length of the video, w...',
+    '    11    <span class="t-id">68.7</span>     5.3    0.70     <span class="t-id">6.0</span>   A narration outside the range is changed at this point,...',
+    '    12    <span class="t-id">75.6</span>     0.0    1.00     <span class="t-id">4.0</span>   (no narration)',
+  ];
+  const LAST = 'Expected length: 1:20 (79.6 s); the guide gives 1:00 to 1:30 for this kind';
+
+  const HOOKS = {
+    2: {
+      1: () => {
+        const lines = $('s2').querySelectorAll('.t2 .ln');
+        lines.forEach((l, i) => later(500 + i * 230, () => l.classList.add('show')));
+        later(3900, () => { $('lj').classList.add('act'); show('st2'); });
+        later(4900, () => { ['ls1', 'ls2', 'ls3'].forEach((id) => $(id).classList.add('sayl')); show('vo2'); show('su2'); });
+      },
+      2: () => {
+        later(500, () => {
+          show('pj');
+          const p = wire($('w2'), $('pj'), $('st2'), { ms: 500, color: 'var(--primary)' });
+          later(550, () => carry(p, 'go(2,1)', 'var(--primary)', 1100, null, () => $('mc2').classList.add('in2')));
+        });
+        later(2900, () => {
+          show('ps');
+          const a = wire($('w2'), $('ps'), $('vo2'), { ms: 500, color: 'var(--teal)' });
+          const b = wire($('w2'), $('ps'), $('su2'), { ms: 500, color: 'var(--teal)' });
+          later(550, () => {
+            carry(a, 'say', 'var(--teal)', 1000, null, () => $('vo2').classList.add('on'));
+            carry(b, 'say', 'var(--teal)', 1000, null, () => show('cue2'));
+          });
+        });
+      },
+    },
+    3: {
+      1: () => {
+        later(2900, () => grow($('g3s'), PX3, 0, S2.settle, 800, $('n3'), () => {
+          show('c3s');
+          wire($('w3'), $('g3s'), $('c3s'), { from: 'bottom', to: 'top', ms: 400, color: 'var(--subtle)' });
+        }));
+      },
+      2: () => {
+        later(300, () => grow($('g3v'), PX3, S2.settle, S2.voice, 2600, $('n3'), () => {
+          show('c3v');
+          wire($('w3'), $('g3v'), $('c3v'), { from: 'bottom', to: 'top', ms: 400, color: 'var(--primary)' });
+        }));
+      },
+      3: () => {
+        later(300, () => grow($('g3p'), PX3, S2.settle + S2.voice, S2.pause, 700, $('n3'), () => {
+          show('c3p');
+          wire($('w3'), $('g3p'), $('c3p'), { from: 'bottom', to: 'top', ms: 400, color: 'var(--teal)' });
+          later(900, () => { $('tot3').classList.add('done'); show('nx3'); });
+        }));
+      },
+    },
+    4: {
+      1: () => {
+        later(700, () => grow($('g4s'), PX4, 0, S9.settle, 300, null,
+          () => grow($('g4v'), PX4, 0, S9.voice, 1100, null,
+            () => grow($('g4p'), PX4, 0, S9.pause, 250))));
+        later(2700, () => grow($('g4a'), PX4, 0, NEXT4, 1500, null,
+          () => grow($('g4r'), PX4, 0, ANIM - NEXT4, 350)));
+        later(5000, () => {
+          $('mk4').style.left = 80 + NEXT4 * PX4 + 'px';
+          show('mk4'); $('g4r').classList.add('cut');
+        });
+        later(5600, () => show('r4a'));
+      },
+      2: () => {
+        later(400, () => show('m4'));
+        later(1300, () => {
+          $('mn4').style.left = 80 + S9.settle * PX4 + 'px';
+          run(1500, (k) => {
+            const held = (S9.settle + S9.min - NEXT4) * k;
+            $('g4h').style.width = held * PX4 + 'px';
+            $('mn4').style.width = (NEXT4 - S9.settle + held) * PX4 + 'px';
+            $('mk4').style.left = 80 + (NEXT4 + held) * PX4 + 'px';
+            $('mk4n').textContent = (NEXT4 + held).toFixed(1);
+          }, () => {
+            $('mn4').classList.add('done'); $('g4r').classList.remove('cut');
+            later(400, () => show('r4b'));
+          });
+        });
+      },
+    },
+    5: {
+      1: () => {
+        later(380, () => typeText($('cmd5'), '.venv/bin/python video.py timing practice-short', 40,
+          () => later(200, () => stream($('out5'), ROWS.map((r) => `<div class="ln">${r}</div>`), 250))));
+      },
+      2: () => {
+        later(300, () => $('out5').insertAdjacentHTML('beforeend', `<div class="ln t-val">${LAST}</div>`));
+        later(1100, () => run(1600, (k) => {
+          $('n5').textContent = (79.6 * k).toFixed(1);
+          $('pin5').style.left = 79.6 * k * 2 + 'px';
+        }));
+      },
+      3: () => {
+        later(700, () => {
+          wire($('w5'), $('c5a'), $('c5b'), { ms: 450, hot: true });
+          later(500, () => $('c5b').classList.add('on'));
+        });
+        later(2300, () => show('bk5'));
+        later(3600, () => wire($('w5'), $('c5b'), $('c5c'), { ms: 450, hot: true }));
+      },
+    },
+  };
+  go(1, 0);
+</script>
+</body>
+</html>

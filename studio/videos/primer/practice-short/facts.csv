@@ -1,0 +1,19 @@
+Fact,Value,Source,Place,Checked by
+Settle of a step on a new scene,0.8,"Guide (README.md), section 7; ""settle"" of steps 2 and 9 in script.json","Narration of scene 3; scenes 2, 3 and 4",Agent that wrote the piece
+Voice length of step 2 in seconds,6.123,Output of video.py timing practice-short (column voice),"Narration of scene 3 (about 6 seconds); scenes 2 and 3 (6.1 s)",Agent that wrote the piece
+Pause of a step within a scene,0.35,"Guide (README.md), section 7; ""pause"" of step 2 in script.json",Scenes 2 and 3,Agent that wrote the piece
+Time of step 2 in seconds,7.273,Settle 0.8 + voice 6.123 + pause 0.35 (tool/narration.py),Scene 3 (7.3 s at the end of the count),Agent that wrote the piece
+Voice length of step 9 in seconds,5.12,Output of video.py timing practice-short (column voice),Scene 4 (bar of the step); scene 5 (5.1),Agent that wrote the piece
+Start of the next step without min in seconds,6.27,Settle 0.8 + voice 5.12 + pause 0.35 for step 9,Scene 4 (6.3 s),Agent that wrote the piece
+Least time of step 9 after its settle,7.5,"""min"" of step 9 in script.json","Narration of scene 4; scenes 4 and 5",Agent that wrote the piece
+Time of step 9 with min in seconds,8.3,Settle 0.8 + min 7.5 (tool/narration.py),Scene 4,Agent that wrote the piece
+Length of the animation of scene 5 beat 1 in seconds,6.93,"Timers of stage.html: 0.38 s, 47 characters typed at 40 per second (1.15 s), 0.2 s, and 14 rows with 0.4 s between rows (5.2 s)",Scene 4 (about 7 s),Agent that wrote the piece
+Expected length of the video in seconds,79.6,Output of video.py timing practice-short (last line),Scene 5,Agent that wrote the piece
+Lower limit of a short in seconds,60,"Guide (README.md), section 1",Scene 5 (60 s; 1:00),Agent that wrote the piece
+Upper limit of a short in seconds,90,"Guide (README.md), section 1",Scene 5 (90 s; 1:30),Agent that wrote the piece
+Words of the narration,201,Output of video.py timing practice-short (first line),Scene 5,Agent that wrote the piece
+Narration lines,10,Output of video.py timing practice-short (first line),Scene 5,Agent that wrote the piece
+Speed of the voice,1.1,settings.json; output of video.py timing practice-short (first line),Scene 5,Agent that wrote the piece
+Parts of the time of a step,3,"tool/narration.py: the settle before the line, the line, and the pause after it",Narration and heading of scene 3,Agent that wrote the piece
+Action of step 2,"go(2,1)","""js"" of step 2 in script.json",Scene 2,Agent that wrote the piece
+Action of step 9,"go(5,1)","""js"" of step 9 in script.json",Scene 4,Agent that wrote the piece

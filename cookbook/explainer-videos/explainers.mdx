@@ -1,0 +1,371 @@
+---
+id: explainers
+title: "3. Concept explainers"
+sidebar_label: "3. Explainers"
+sidebar_position: 3
+description: How an AI agent produces a long or a short concept explainer, from the scene outline in the standard sequence to a stage page of animated scenes in the organization's theme, the review of each beat on contact sheets, and the plan of a series of shorts.
+---
+
+import Recipe from '@site/src/components/Cookbook/Recipe';
+import Checklist from '@site/src/components/Cookbook/Checklist';
+
+# 3. Concept explainers
+
+**Question:** How does the agent build the scenes of a long or a short concept explainer, and how are they reviewed?
+
+## Rationale
+
+A concept explainer shows a method or a definition as a sequence of
+animated scenes. These scenes could be drawn in an animation program,
+but that needs an animator. In the video tool of the AI for Data
+repository, they are built as a web page, because a coding agent can
+write HTML, CSS, and JavaScript. It can also reuse the styles of the
+organization's website, so that the video looks like the organization's
+other products. Once the page is built, the tool plays it in a browser
+and records the browser window.
+
+A viewer follows a video in one pass, so the order of the scenes matters
+as much as their content. For this reason, the explainers made with the
+tool use one sequence for each topic, in which the context comes before
+the problem and the problem before the method. This fixed sequence helps
+the agent as well as the viewer. With it, the agent does not have to
+invent a structure for each topic, and a reviewer who knows the sequence
+sees at once which scene is missing.
+
+Figures on screen need the same care as the figures in the narration.
+When an agent has an empty area in a scene, it tends to fill the area
+with content that looks plausible, and this can include a number. Charts
+in the video therefore draw only values of the fact sheet. Some visuals
+cannot show real values, such as a group of drawn people that stands for
+the labour force. These visuals have a label on screen that says they
+are drawn for illustration.
+
+## The scene sequence
+
+A scene is one screen of the video with its own heading, and it has one
+or more beats. The sequence below comes from the production guide of the
+video tool, where the review of the first explainer set it.
+
+| Scene | Purpose |
+|---|---|
+| Title | Give the topic and say in one sentence what the video explains. |
+| Context | Show where the topic applies, as a flow of a few elements. |
+| Context example | Show one concrete case, animated. |
+| The problem | Show what goes wrong without the method or the definition. |
+| Method steps | One scene per step, starting from the inputs. |
+| The result for the user | Show what a user sees when the method is applied. |
+| Scope and the human judgement | Say what the method or the figures cover, what remains a judgement, and who makes it. |
+| Closing | Give the addresses of the sources. |
+
+A data release fits this sequence as well as a method does. Its context
+is the survey and the release, and its problem is the misreading of a
+figure. Here the definitions and the calculation are the method steps,
+and the result is the release as a user reads it.
+
+A short explainer keeps the rules of the long form with the following
+changes, which the guide introduced after a reviewer found a long
+explainer of 664 words and about 40 spoken figures too dense.
+
+| Item | Long explainer | Short explainer |
+|---|---|---|
+| Length | Three to five minutes | 60 to 90 seconds, 150 to 230 words |
+| Content | One method with its steps and failure cases | One idea |
+| Title | Dark title scene with a narrated first line | Silent title card |
+| Scenes | The sequence above | Three to five scenes: the example, the mechanism or the failure, and the result |
+| Figures | Where the method needs them | At most one spoken figure per narration line |
+| Closing | Addresses of the sources | Silent end screen with the next short of the series |
+
+## Target state
+
+- The agent drafts the outline in the standard sequence, and the owner of the source reads it with the fact sheet.
+- Scenes are built as one web page in the organization's theme, with one section per scene and one hook per animated beat.
+- Values on screen come from the fact sheet, and each visual drawn for illustration has a label that says so.
+- Before a person reads the contact sheets of the beats, the agent reads them and fixes the faults.
+- A topic with several ideas has a series plan, and a script checks each short against it.
+
+## Maturity levels
+
+| Level | Steps |
+|---|---|
+| **Foundational** | Have the agent draft the outline with recipe 3.1 and build the stage page with recipe 3.2. Read the contact sheets of recipe 3.3 before and after the recording. |
+| **AI-ready** | Let the agent read the contact sheets first and fix the faults that it finds. Plan shorts and series with recipe 3.4, and run the series check. |
+| **AI-native** | Keep the theme tokens, the stage kit, and the guide in version control with the history of review decisions, so that a change of the website theme reaches each new video. |
+
+:::info[Running example]
+The team's agent drafts an outline of eleven scenes for the release
+video and builds the stage page from the template of the video tool, in
+the colours and type of the organization's website. In the
+classification scene, drawn people move into three groups. This scene is
+labelled as drawn for illustration, because the release table gives
+rates and the number of employed persons but no counts of unemployed
+persons. Before the recording, the contact sheets show two layout
+faults, which the agent fixes.
+:::
+
+## Recipes
+
+<Recipe title="3.1 Have the agent draft the scene outline in the standard sequence" level="Foundational" skills="Dissemination officer with an AI agent; owner of the source" time="An hour, plus the reading">
+
+**Result:** the team has an outline of the video as a list of scenes in
+the standard sequence. Each scene has one line with its heading, what
+moves on screen, and the rows of the fact sheet that it uses.
+
+The outline is the plan of the video, and it is the last file that can
+be changed cheaply. Moving a scene in the outline costs one edited line,
+while the same change after the stage page is built costs a rebuilt
+scene and a new recording. This is why the owner of the source reads the
+outline together with the fact sheet at the first review point of recipe
+2.4. The agent drafts it from the fact sheet and the sequence above.
+Since a draft costs little, the team can ask for two or three versions
+with different examples and choose among them.
+
+1. Give the agent the checked fact sheet, the topic sentence, and the
+   scene sequence of the production guide.
+2. Ask for one line per scene with the heading, the elements that appear
+   and move, and the rows of the fact sheet that the scene uses.
+3. Check that the number of method steps is the number that the method
+   has. For a release with a classification, a calculation, and a
+   status, this is three or four steps, and the agent should not add
+   steps to fill time.
+4. Check that the argument ends on the human role. When a video explains
+   a figure, it also says what the figure does not show and who
+   interprets it.
+5. Check the length. Three to five minutes contain about eight to twelve
+   scenes with two to four beats in each.
+
+**Worked example.** For the release video, the agent's outline has
+eleven scenes, numbered as the stage pages of the video tool are.
+
+- `s1`, title: the release and one sentence on the content of the video.
+- `s2`, context: the survey and the release as a flow from households to the release table.
+- `s2b`, context example: a journalist reads the release and looks for the unemployment rate.
+- `s3`, the problem: three misreadings of the 6.1 percent.
+- `s4` to `s7`, method steps: the classification into employed, unemployed, and outside the labour force; the definition of unemployment; the two rates as divisions; provisional figures.
+- `s8`, the result for the user: the four headline figures.
+- `s9`, scope and the human judgement: what the release covers and the role of the analysts.
+- `s10`, closing: the address of the release.
+
+In its first draft, the agent had a fifth method step on seasonal
+adjustment. This step was removed by the head of the labour statistics
+unit, because the fact sheet has no row on seasonal adjustment and the
+release table does not publish adjusted figures.
+
+**What this does not do.** The outline fixes the order and the content of
+the scenes. Their design is fixed by the stage page of recipe 3.2 under
+the production guide.
+
+</Recipe>
+
+<Recipe title="3.2 Have the agent build the scenes as a stage page" level="Foundational" skills="Dissemination officer with an AI agent" time="One to two days for a first video">
+
+**Result:** the team has a stage page that the recorder can play beat by
+beat. It is one HTML file with one section per scene of the outline.
+
+A stage page is a web page made for recording. Each scene is a section
+at the size of the video frame, and each element in it has the number of
+the beat at which it appears. When the step script calls
+`go(scene, beat)`, the page shows the elements up to that beat and runs
+the animation attached to it. Such an animation can be a connector that
+draws itself, a value that travels from a table to a card, or text that
+types itself. These motions come from the stage kit of the video tool,
+together with a theme taken from the AI for Data website, which an
+organization replaces with its own colours and type. The page is laid
+out at 1280 by 720 pixels, but the recorder opens it at a zoom of 1.5
+and records at 1920 by 1080 pixels, because a reviewer of an earlier
+video had asked for at least 1080p.
+
+1. Ask the agent to start the video from the template of the tool
+   (`video.py new lfs-2025-q2 --kind explainer`) and to replace the
+   theme tokens with the colours and fonts of the organization's
+   website.
+2. Give the agent the outline, the fact sheet, and the production guide.
+   Instruct it to add one section per scene and one hook per animated
+   beat, and to take the values on screen from the fact sheet.
+3. Require motion in each scene. When elements only fade in, the viewer
+   has nothing to follow while the narration explains.
+4. Require a label on screen, such as "drawn for illustration", for a
+   visual that does not show real values.
+5. Ask the agent to list the values that it placed on screen with the
+   row of the fact sheet for each, and compare the list with the sheet.
+
+The agent runs the commands of the video tool from the tool's folder. Of
+the two commands below, the first makes the contact sheets of recipe
+3.3, and the second records the video with the voice and the music of
+chapter 5.
+
+```bash
+.venv/bin/python video.py review lfs-2025-q2
+.venv/bin/python video.py record lfs-2025-q2
+```
+
+**Worked example.** To match the step script, the agent built eleven
+sections, `s1` to `s10` with `s2b`. The result scene (`s8`) shows four
+cards. Each card has the figure and the previous value from the release
+table, with a small bar that grows from the previous value to the
+current one. In the rate scene (`s6`), the two divisions appear in words
+(unemployed persons over the labour force, and the labour force over the
+population aged 15 and over) with the resulting 6.1 and 61.2 percent
+from the table. The agent's first version showed counts of unemployed
+persons in the division. Its list of values for step 5 had no row of the
+fact sheet beside these counts, since the table does not give them, and
+the team had them removed.
+
+**What this does not do.** The stage page is an intermediate file, and
+the recipe does not make it accessible as a web page in its own right.
+Chapter 6 covers the accessibility of the video.
+
+</Recipe>
+
+<Recipe title="3.3 Review each beat on contact sheets before and after the recording" level="Foundational" skills="Dissemination officer with an AI agent" time="An hour per review">
+
+**Result:** the agent and then a person have read each beat of the stage
+as an image before the recording and each narration line of the video as
+an image after it, and the faults found have been fixed.
+
+A contact sheet is one image with small frames of a sequence, here nine
+frames at half size, and the video tool makes two kinds. Before the
+recording, it plays the beats of the step script without narration and
+takes a screenshot after each. These sheets show layout faults, such as
+text that overlaps other text, an identifier wrapped in the middle, an
+element that runs off the frame, or a large empty area. After the
+recording, it takes a frame from the video shortly before the end of
+each narration line, which is what the viewer sees while the line is
+read. That sheet shows an animation that has not finished by the end of
+its line. Because the agent wrote the page without seeing it, an agent
+that can read images reads the sheets itself. It finds layout faults
+this way, but it also overlooks faults that a person sees at once, so a
+person reads the sheets after it.
+
+1. Ask the agent to make the stage sheets, to read each frame, and to
+   list the faults with the scene and the beat.
+2. Let the agent fix the faults in the stage page and make the sheets
+   again, until a pass finds nothing.
+3. Read the final sheets. Compare each value on screen with the fact
+   sheet, and return the faults that the agent missed.
+4. After the recording, ask the agent to make the video sheets and to
+   check that each animation has finished by the end of its line. Where
+   it has not, the agent gives the step more time (`min`).
+
+**Worked example.** On its first pass over the stage sheets of the
+release video, the agent found one fault. In the result scene, the
+series code `LF_UNEMP_PCT_YOUTH` on the youth card wrapped after the
+second underscore, and the agent shortened the card label to the name of
+the series. The officer then found a second fault that the agent had not
+listed: in the final beat of the classification scene, the right third
+of the frame was empty. To fill the frame, the agent moved the three
+groups apart. After the recording, the video sheets showed that the bar
+of the employed persons card was still growing at the end of its line,
+and the agent gave that step a minimum of five seconds.
+
+**What this does not do.** Contact sheets show the state at the end of
+each beat. They do not show motion that is too fast or a flash during a
+transition, which the full viewing of chapter 6 finds. They also do not
+show the path of a moving element. In the short on Proof-Carrying
+Claims, a value that moves from a record into a slot of a sentence flew
+past the slot in the recording. This animation was correct when the page
+was open at its layout size, because the fault came from the recorder's
+zoom of 1.5. A motion that computes a position on the page is therefore
+watched in the recorded video.
+
+</Recipe>
+
+<Recipe title="3.4 Plan a short explainer or a series of shorts" level="AI-ready" skills="Dissemination officer with an AI agent" time="Two hours for a plan">
+
+**Result:** the team has a plan that lists the shorts of a topic in
+order, with one idea for each, and a script has checked each finished
+short against the plan.
+
+A short has room for one idea. It can stand beside a long explainer for
+viewers who do not need the steps, or it can be one part of a series
+that divides a topic. The Proof-Carrying Claims short is of the first
+type. It shows two wrong answers recorded from a current model and the
+idea of the method in 215 spoken words and 91 seconds, while the long
+explainer of the same method takes 4 min 58 s for the steps. In a
+series, the shorts are ordered so that each one builds on the one
+before, but each must also stand on its own, because a page embeds the
+short about its idea without the others. As a result, the narration of a
+short does not refer to an earlier or a later video. Shorts of a series
+also use one example, so that a viewer of several shorts sees the same
+material again.
+
+1. Ask the agent to divide the topic into ideas of one sentence each and
+   to order them. It can start from the outline of a long explainer,
+   where a method step or a failure case can make one short.
+2. Read the plan and remove an idea that needs another idea of the same
+   short to be understood. Merge the two or reorder them.
+3. Choose the example material for the whole series and record it in the
+   plan.
+4. Have the agent build each short from the short template of the tool
+   (`video.py new <short id> --kind short --series labour-force`), with
+   the process of chapter 2.
+5. Run the series check of the tool. It reports missing fields, a word
+   count outside the range, and narration lines that speak more than one
+   figure.
+
+```bash
+.venv/bin/python video.py series labour-force
+```
+
+**Worked example.** The team asked the agent for a series plan from the
+outline of the release video. It proposed four shorts: who counts as
+employed, who counts as unemployed, how the two rates are calculated,
+and what a provisional figure is. Because the definition of unemployment
+refers to the definition of employment, the officer merged the first
+two. All three shorts use the second-quarter release table as their
+example. With the options `--min-seconds 60 --max-seconds 90`, the
+narration check of chapter 5 accepts the length of a short.
+
+**What this does not do.** The series check reads the plan and the step
+scripts. It does not judge whether a short can be understood on its own.
+For that, a person who has not seen the other shorts watches each one.
+
+</Recipe>
+
+## Implementation options
+
+- **A web page recorded by a browser.** For this, the video tool uses Playwright with Chromium, and Puppeteer or a screen recorder can record the same page.
+- **An animation library on the page.** The stage kit of the video tool has its own small helpers, but a team that prefers an open animation library can ask the agent to use it inside the stage page.
+- **An animation program.** With an animator, a team can build the scenes in an animation program and keep the step script and the narration rules of this cookbook. In that case, the agent drafts the facts, the outline, and the narration only.
+- **The organization's theme.** Its tokens can come from the style sheet of the website, as the stage kit takes them from the AI for Data website, or from the organization's brand guide.
+
+## World Bank examples
+
+- The [stage kit](https://github.com/worldbank/ai4data/tree/main/studio/videos/kit) of the video tool and the [reference stage](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/pcn-explainer/stage.html) of the Proof-Carrying Numbers explainer show the motions that section 5 of the guide lists.
+- The Proof-Carrying Claims explainer adapts the sequence to its topic. Its context scene gives the reason for the method with published error rates, each with its citation on screen. In its two problem scenes, the wrong answers were recorded from a current model with the correct records in its context, and a line under each scene gives the model, its temperature setting, and the source of the data. In an earlier version, the second problem scene showed a milder error, which the review replaced with three recorded errors. The explainer also has an evaluation scene between the result and the scope.
+- The stage of the short uses the same kit. It shows a sentence written by a model with empty slots, and each slot is filled in place with a value that moves from the cited record.
+- The plan [`pieces/ai-applications/series.json`](https://github.com/worldbank/ai4data/blob/main/studio/videos/pieces/ai-applications/series.json) divides the building of an AI application into six parts on one example, and the tool's command `video.py series` checks the shorts against it.
+
+## Resources
+
+- [Playwright](https://playwright.dev/): the browser automation library, released under the Apache 2.0 licence, that the video tool uses to play and record the stage page.
+- [Video tool](https://github.com/worldbank/ai4data/tree/main/studio/videos): the templates, the kit, the recorder, the review command, and the series check for the recipes of this chapter.
+- [Production guide](https://github.com/worldbank/ai4data/blob/main/studio/videos/README.md): the scene sequence in section 4 and the visual rules in section 5.
+
+## Common mistakes
+
+- **A figure invented to fill a visual.** On screen, a count that the table does not give looks like data and is read as data.
+- **An illustration without its label.** Unless the frame says otherwise, a group of drawn people is read as a count.
+- **Recording before the stage sheets are read.** Fixing a fault seen in the recording costs a full recording.
+- **The agent's reading of the sheets taken as the review.** The agent overlooks faults that a person sees, such as a frame that is one third empty.
+- **A short that depends on another short.** When a page embeds it, the short is shown alone, and the viewer lacks the earlier idea.
+
+## Verification
+
+- **Sequence check.** In the stage page, the scenes are those of the outline and follow the standard sequence.
+- **Value check.** Each value on screen is in the fact sheet, and the agent's list of values has no entry without a row.
+- **Label check.** Each visual that does not draw real values has its label on screen.
+- **Sheet check.** Both the last stage sheets and the video sheets were read by a person, and no fault remains open.
+- **Series check.** For each short of the plan, the series check passes.
+
+## Checklist
+
+<Checklist id="explainer-videos-explainers" items={[
+  'Outline in the standard sequence, read by the owner of the source',
+  'Stage page built from the template in the organization\'s theme',
+  'Motion in each scene',
+  'Values on screen listed with their rows of the fact sheet',
+  'Illustrations labelled on screen',
+  'Stage sheets read by the agent and then by a person',
+  'Video sheets read after the recording',
+  'Series plan written and checked for shorts',
+]} />

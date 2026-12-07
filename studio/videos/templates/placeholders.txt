@@ -1,0 +1,56 @@
+# Texts of the templates that a finished piece no longer contains.
+# video.py check and video.py steps report a piece whose script, stage,
+# record or outline still has one of them. One text per line. The
+# comparison is exact and case-sensitive, so a text listed here must not
+# occur in a finished piece for another reason.
+· AREA
+TITLE OF THE METHOD
+Name of the method
+One sentence on the function of the method
+A heading that describes
+a short description
+Text of the first card
+Text of the second card
+github.com/worldbank/...
+worldbank.github.io/ai4data/...
+<b>...</b>
+NAME, a method for PURPOSE
+One sentence of context with a named subject
+The first step of the method, as one explanatory sentence
+What the second beat
+The LIBRARY library
+TITLE OF THE SHORT
+Title of the short
+One sentence on the idea of the short
+SERIES TITLE
+PART TITLE
+TITLE OF THE NEXT SHORT
+SOURCE LINE
+id-of-the-next-short
+One sentence that sets up the example
+TITLE OF THE PROCEDURE
+Name of the procedure
+One sentence on the result of the procedure
+The state that the procedure
+What the output shows
+recorded run of TOOL
+PROCEDURE with TOOL
+One sentence on the state before the procedure
+run the command for ACTION
+first line of the recorded output
+second line of the recorded output
+tool command --option value
+Using the PAGE
+read the PAGE
+One line that describes the page
+One sentence on the part of the page
+One sentence on the section that the page scrolls to
+The dataset, document or recorded run behind the values
+TITLE OF THE VIDEO
+THE VIEWERS OF THE VIDEO
+THE ONE IDEA OF THE VIDEO
+THE DOCUMENT, DATASET OR RECORDED RUN
+THE EXAMPLE ON SCREEN
+HEADING OF THE SCENE
+WHAT MOVES IN THE SCENE
+AREA OF THE HUB
