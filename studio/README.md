@@ -61,6 +61,10 @@ own environment. For the video tool these are the commands `check`,
 run on the computer of the person who records and are not part of the
 workflow.
 
+A second workflow, `.github/workflows/studio-rates.yml`, compares the rates
+of the cost report with their public sources once a week. It needs network
+access, and `shared/cost/README.md` describes it.
+
 ## Parts of a utility
 
 A utility is a folder `studio/<name>/` with the parts below. A new utility

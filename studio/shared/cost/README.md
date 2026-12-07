@@ -72,5 +72,13 @@ a table that is read wrongly no longer agrees with the list.
 - A model that is no longer in the sources stays in the file with its
   earlier rates and its earlier date.
 - The comparison ends with exit code 0 when the file has the current rates,
-  1 when a rate differs or a model is new, and 2 when a source cannot be
-  read. A scheduled job can therefore run it as a check.
+  1 when a rate differs, a model is new or the two sources differ on a
+  model, and 2 when a source cannot be read.
+
+The workflow `.github/workflows/studio-rates.yml` runs the comparison once a
+week and on a pull request that changes this folder. A failed run means that
+the file is behind the sources or that a source could not be read, and the
+summary of the run has the table of the comparison. The file is then written
+again with `--write` and the change goes into a pull request. The workflow
+does not write the file, so a change of rates is read by a person before it
+is committed.
