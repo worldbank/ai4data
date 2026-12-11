@@ -273,5 +273,8 @@
 /training/session-01/slides
 /training/session-01/worked-example-data
 /training/session-02
+/training/session-03
+/training/session-03/preface
+/training/session-03/slides
 /unlisted
 /videos
