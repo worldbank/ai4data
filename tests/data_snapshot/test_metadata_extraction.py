@@ -1,4 +1,4 @@
-"""Test Schema v1.4 single-snapshot metadata extraction offline."""
+"""Test single-snapshot metadata extraction offline."""
 
 import json
 from pathlib import Path
@@ -166,9 +166,38 @@ def test_response_format_is_strict_and_openai_compatible() -> None:
     assert response_format["type"] == "json_schema"
     assert response_format["strict"] is True
     assert schema["required"] == list(schema["properties"])
+    assert "idno" not in schema["properties"]
+    assert "curator_notes" not in schema["properties"]
     for unsupported in ("allOf", "else", "if", "not", "then"):
         assert f'"{unsupported}"' not in serialized
     assert "Validation rules:" in serialized
+
+
+@pytest.mark.parametrize(
+    "curation_metadata",
+    [{"idno": "snapshot-000123"}, {"curator_notes": ["Reviewed the chart."]}],
+)
+def test_reject_provider_curation_metadata(
+    tmp_path: Path, curation_metadata: dict
+) -> None:
+    """Reject populated fields that belong to the catalog and reviewer."""
+    image_path = tmp_path / "snapshot.png"
+    config_path = tmp_path / "config.json"
+    _write_image(image_path)
+    _write_config(config_path)
+    responses = _FakeResponses(
+        SimpleNamespace(
+            status="completed",
+            output_text=json.dumps(curation_metadata),
+        )
+    )
+
+    result = extract_metadata(
+        image_path, config_path=config_path, client=SimpleNamespace(responses=responses)
+    )
+
+    assert result.metadata is None
+    assert result.error == "Image extraction cannot populate idno or curator_notes."
 
 
 def test_incomplete_response_preserves_details_without_parsing(tmp_path: Path) -> None:

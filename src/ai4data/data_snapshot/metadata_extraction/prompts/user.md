@@ -1,4 +1,4 @@
-Inspect the attached data snapshot and extract all Schema v1.4 metadata explicitly supported by the image. Return the structured metadata only.
+Inspect the attached data snapshot and extract all Schema v1.5 metadata explicitly supported by the image. Return the structured metadata only.
 
 ## Field-boundary guidance
 

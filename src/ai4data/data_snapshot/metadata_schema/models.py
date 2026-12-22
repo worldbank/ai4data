@@ -1,4 +1,4 @@
-"""Define the canonical Data Snapshot Metadata Schema v1.4 models."""
+"""Define the canonical Data Snapshot Metadata Schema v1.5 models."""
 
 from __future__ import annotations
 
@@ -438,6 +438,9 @@ class VisualizationTypeValue(str, Enum):
     INFOGRAPHIC = "infographic"
     DASHBOARD = "dashboard"
     COMPOSITE_FIGURE = "composite_figure"
+    POPULATION_PYRAMID = "population_pyramid"
+    SANKEY_DIAGRAM = "sankey_diagram"
+    FLOW_MAP = "flow_map"
 
 
 # Developer note: This interval vocabulary aligns regular frequencies with
@@ -1779,10 +1782,12 @@ class Financing(_SchemaModel):
 
 
 class DataSnapshotMetadata(_SchemaModel):
-    """Represent canonical semantic metadata for one data snapshot.
+    """Represent canonical metadata for one data snapshot.
 
     Parameters
     ----------
+    idno : str | None
+        Identifier assigned by the catalog.
     title : str | None
         Primary title, caption, or heading.
     document_label : str | None
@@ -1823,14 +1828,16 @@ class DataSnapshotMetadata(_SchemaModel):
         Explicit analytical methods.
     data_collection_methods : list[CodedTerm] | None
         Explicit data-collection methods.
+    curator_notes : list[str] | None
+        Notes added by human curators during review or cataloging.
     """
 
     model_config = ConfigDict(
         extra="forbid",
-        title="Data Snapshot Metadata Schema v1.4",
+        title="Data Snapshot Metadata Schema v1.5",
         json_schema_extra={
             "$schema": "https://json-schema.org/draft/2020-12/schema",
-            "x-schema-version": "1.4",
+            "x-schema-version": "1.5",
             "x-status": "implementation",
             "x-validation-rules": [
                 "Python is the canonical validator. JSON Schema enforces exported structural rules; format assertions require a format-aware validator.",
@@ -1842,6 +1849,11 @@ class DataSnapshotMetadata(_SchemaModel):
         },
     )
 
+    idno: NonEmptyText | None = Field(
+        default=None,
+        examples=["snapshot-000123"],
+        description="Identifier assigned to this snapshot record by the catalog. The catalog manages uniqueness. Image extraction leaves this field unset.",
+    )
     title: NonEmptyText | None = Field(
         examples=[
             "Inflation Rate by Country",
@@ -2069,10 +2081,16 @@ class DataSnapshotMetadata(_SchemaModel):
                     "normalized_value": "composite_figure",
                 }
             ],
+            [{"normalized_value": "population_pyramid"}],
+            [
+                {"normalized_value": "composite_figure"},
+                {"normalized_value": "flow_map"},
+                {"normalized_value": "sankey_diagram"},
+            ],
         ],
         default=None,
         min_length=1,
-        description="Visualization forms used to encode the represented data. Types are not mutually exclusive: for a composite or multi-panel artifact, record `composite_figure` and each identifiable component type, such as `line_chart` and `map`. Use `normalized_value` when a type is inferred from visual form. Use `source_text` only when wording in the snapshot explicitly names the form; do not manufacture source wording from the design. Preserve an explicitly written unfamiliar type in `source_text` without a normalized value. If neither a listed type nor an explicit unfamiliar label is supported, return `null`; do not force a match to the closest vocabulary value. Use `panel_titles` for explicit panel headings.",
+        description="Visualization forms used to encode the represented data. Types may coexist. For a composite or multi-panel artifact, record `composite_figure` and each identifiable component type, such as `line_chart` and `map`. Use the most specific supported `normalized_value` for each form. Use `source_text` for wording in the snapshot that explicitly names the form. Preserve an explicitly written unfamiliar type in `source_text` alone. Return `null` when there is no supported vocabulary value or explicit label. Use `panel_titles` for explicit panel headings.",
         json_schema_extra=_standards(
             ("http://purl.org/dc/terms/type", "standard_broader"),
             ("https://schema.org/additionalType", "standard_broader"),
@@ -2307,4 +2325,10 @@ class DataSnapshotMetadata(_SchemaModel):
             ),
             ("https://schema.org/measurementMethod", "close"),
         ),
+    )
+    curator_notes: list[NonEmptyText] | None = Field(
+        default=None,
+        min_length=1,
+        examples=[["Checked the reporting period against the source document."]],
+        description="Notes added by human curators during record review or cataloging. They can document corrections, decisions, or unresolved questions. Record interpretive statements visible in the snapshot in `interpretive_notes`. Image extraction leaves this field unset.",
     )

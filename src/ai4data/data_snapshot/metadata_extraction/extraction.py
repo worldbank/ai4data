@@ -1,4 +1,4 @@
-"""Extract validated Schema v1.4 metadata from one snapshot image."""
+"""Extract validated Schema v1.5 metadata from one snapshot image."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ _DEFAULT_CONFIG_PATH = _CONFIG_DIR / "openrouter.json"
 _PROMPT_DIR = _PACKAGE_DIR / "prompts"
 _COMPLETENESS_PLACEHOLDER = "{{COMPLETENESS_GUIDANCE}}"
 _SCHEMA_PLACEHOLDER = "{{MODEL_FACING_SCHEMA_SECTION}}"
+_CURATION_FIELDS = ("idno", "curator_notes")
 _COMPLETENESS_GUIDANCE = (
     "Before returning, re-scan the image against the entire schema and correct any "
     "omissions of fields supported by visible evidence. Leave every unsupported "
@@ -67,7 +68,7 @@ class ExtractionResult:
     Parameters
     ----------
     metadata : DataSnapshotMetadata | None
-        Validated Schema v1.4 metadata, or ``None`` after a failure.
+        Validated Schema v1.5 metadata, or ``None`` after a failure.
     model : str | None
         Requested model, when configuration loading succeeded.
     response_id : str | None
@@ -169,7 +170,7 @@ def extract_metadata(
     config_path: str | Path = _DEFAULT_CONFIG_PATH,
     client: Any | None = None,
 ) -> ExtractionResult:
-    """Extract validated Schema v1.4 metadata from one snapshot image.
+    """Extract validated Schema v1.5 metadata from one snapshot image.
 
     Only image-visible evidence is sent to the model. Filenames, directory
     names, and source-document metadata are excluded from the prompt.
@@ -237,6 +238,8 @@ def extract_metadata(
         if not isinstance(raw_output, str) or not raw_output:
             raise ValueError("Structured output was missing.")
         metadata = DataSnapshotMetadata.model_validate_json(raw_output)
+        if any(getattr(metadata, field) is not None for field in _CURATION_FIELDS):
+            raise ValueError("Image extraction cannot populate idno or curator_notes.")
         return ExtractionResult(
             metadata=metadata,
             model=model,
@@ -359,11 +362,13 @@ def _inline_ref_siblings(value: Any, root: dict[str, Any]) -> Any:
 def _response_format() -> dict[str, Any]:
     """Build the strict OpenAI response format from the canonical model."""
     canonical_schema = DataSnapshotMetadata.model_json_schema(mode="validation")
+    for field in _CURATION_FIELDS:
+        del canonical_schema["properties"][field]
     schema = _openai_compatible_schema(canonical_schema)
     schema = _inline_ref_siblings(schema, schema)
     return {
         "type": "json_schema",
-        "name": "data_snapshot_metadata_v1_4",
+        "name": "data_snapshot_metadata_v1_5",
         "strict": True,
         "schema": schema,
     }

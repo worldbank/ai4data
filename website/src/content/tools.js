@@ -279,7 +279,7 @@ export const TOOLS = [
     kind: 'Python package',
     status: 'prerelease',
     summary:
-      'Extracts figures and tables from PDF documents as PNG snapshot images and optionally generates structured semantic metadata as Schema v1.4 JSON. The workstream documentation links to the layout-detection benchmark paper and annotated dataset.',
+      'Extracts figures and tables from PDF documents as PNG snapshot images and optionally generates structured semantic metadata as Schema v1.5 JSON. The workstream documentation links to the layout-detection benchmark paper and annotated dataset.',
     stack: 'Python 3.11 or later; DocLayout-YOLO by default; OpenRouter by default for optional metadata extraction',
     licence: 'MIT with the World Bank IGO rider for repository code; dependencies and model weights have separate terms',
     docs: '/docs/data-snapshots/',
@@ -295,7 +295,7 @@ export const TOOLS = [
       'Optional metadata extraction sends snapshot images to the selected external provider and consumes provider credits.',
     ],
     verifies: [
-      'Production snapshot and Schema v1.4 metadata extraction code',
+      'Production snapshot and Schema v1.5 metadata extraction code',
       'Source-checkout installation instructions and CLI documentation',
       'Offline tests for extraction, metadata validation, installation interfaces, and configuration',
       'Release and tag inspection: v0.1.0 excludes this module',

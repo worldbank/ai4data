@@ -1,4 +1,4 @@
-"""Extract Schema v1.4 metadata from individual snapshot images."""
+"""Extract Schema v1.5 metadata from individual snapshot images."""
 
 from ai4data.data_snapshot.metadata_extraction.batch import extract_metadata_files
 from ai4data.data_snapshot.metadata_extraction.extraction import (

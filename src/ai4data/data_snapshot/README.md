@@ -1,6 +1,6 @@
 # Data Snapshot
 
-Extract figure and table images from PDFs, then extract validated Schema v1.4
+Extract figure and table images from PDFs, then extract validated Schema v1.5
 metadata from those images. DocLayout-YOLO is the default extractor. Value
 transcription and submission to external services are not implemented.
 
@@ -224,7 +224,7 @@ output/doclayoutyolo/
 
 Counters start at zero and are independent for figures and tables. PDF stems
 must be unique within a run, including across subdirectories. Metadata is
-validated against the canonical Pydantic Schema v1.4 model. Requests use only
+validated against the canonical Pydantic Schema v1.5 model. Requests use only
 image-visible evidence, excluding filenames and source-document metadata.
 
 | Command | Default | With `--force` / `-f` |

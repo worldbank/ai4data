@@ -1,19 +1,27 @@
 ---
-title: Data Snapshot Metadata Schema v1.4
+title: Data Snapshot Metadata Schema v1.5
 sidebar_label: Metadata Schema
 slug: /data-snapshots/metadata-schema/
-description: The current production Data Snapshot Metadata Schema v1.4 defines semantic metadata fields, nested structures, representation conventions, and validation rules.
+description: Data Snapshot Metadata Schema v1.5 defines fields for semantic metadata and catalog review.
+mdx:
+  format: mdx
 ---
 
-# Data Snapshot Metadata Schema v1.4
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Data Snapshot Metadata Schema v1.5
 
 ## Purpose and scope
 
-The **Data Snapshot Metadata Schema v1.4** defines the structure of semantic metadata used by the [Data Snapshots tool](index.md). Each record describes the analytical content of a single snapshot image, including its title, variables, units, geographic and temporal coverage, and sources. The schema describes what the snapshot represents; it does not transcribe numerical observations, reconstruct table cells, or digitize chart values.
+The **Data Snapshot Metadata Schema v1.5** defines the metadata used by the [Data Snapshots tool](index.md). Each record describes the analytical content of a single snapshot image, including its title, variables, units, geographic and temporal coverage, and sources. The schema describes what the snapshot represents without transcribing numerical observations, reconstructing table cells, or digitizing chart values. It also supports catalog identifiers and notes from human review.
 
 Metadata generation relies on evidence visible within the snapshot image. Filenames, directory names, and parent-document metadata are not supplied to the model as evidence. The `provenance` field describes derivation sources and credited agents visible in the snapshot, rather than source-file coordinates or pipeline execution history.
 
-The [canonical Pydantic models](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/metadata_schema/models.py) define the schema's fields and validation rules. The exported JSON Schema follows Draft 2020-12 and identifies schema version `1.4`. This version is schema metadata and is not a required property of individual records.
+The [canonical Pydantic models](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/metadata_schema/models.py) define the schema's fields and validation rules. The export uses JSON Schema Draft 2020-12. The version marker belongs to the schema itself.
+
+<a href={useBaseUrl('/schemas/schema_reference_v1.5.html')}>Open the full v1.5 HTML reference</a>
+
+<a href={useBaseUrl('/schemas/data_snapshot_metadata_schema_v1.5.schema.json')} download>Download the v1.5 JSON Schema</a>
 
 ## Fields
 
@@ -23,6 +31,7 @@ Non-null lists must contain at least one item, and unknown fields are rejected. 
 
 | Field | Non-null type | Meaning |
 |---|---|---|
+| `idno` | Non-empty string | Identifier assigned by the catalog, which generates identifiers and manages uniqueness. |
 | `title` | String | Primary visible title, caption, or heading. |
 | `document_label` | String | Visible label such as `Table 3` or `Figure 4.2`. |
 | `subject_domains` | List of strings | Broad thematic or sectoral domains. |
@@ -37,12 +46,15 @@ Non-null lists must contain at least one item, and unknown fields are rejected. 
 | `comparisons` | List of strings | Explicit comparative relationships or named comparators. |
 | `provenance` | `Provenance` | Derivation sources and credited agents visible in the image. |
 | `languages` | List of `Language` | Languages of the snapshot's visible text. |
-| `interpretive_notes` | List of strings | Complete substantive notes not fully represented elsewhere. |
+| `interpretive_notes` | List of strings | Complete substantive notes visible in the snapshot and not fully represented elsewhere. |
 | `project` | `Project` | Project name, identifiers, and components. |
 | `intervention_types` | List of strings | Represented interventions or activities. |
 | `financing` | `Financing` | Financing measures, funders, and instruments. |
 | `analysis_methods` | List of strings | Explicit analytical methods. |
 | `data_collection_methods` | List of `CodedTerm` | Explicit data-collection methods. |
+| `curator_notes` | List of non-empty strings | Notes added during human review or cataloging, such as corrections, decisions, or open questions. |
+
+Image extraction omits `idno` and `curator_notes` from its response schema and rejects populated values for either field. In the Metadata Reviewer, edit the catalog identifier in **Overview** and curator notes in **Context**. Use `interpretive_notes` for statements visible in the snapshot.
 
 ## Nested structures and field boundaries
 
@@ -70,7 +82,7 @@ The schema distinguishes between source-visible information and normalized repre
 
 Similar distinctions apply to other fields. Temporal coverage describes the period represented by the data, not the document's publication date. Analytical roles, data sources, interpretive notes, and category headings should retain their intended meanings rather than being duplicated across fields.
 
-The complete controlled vocabularies for visualization types, statistical forms, geographic levels, and reporting intervals are defined in the [canonical Pydantic models](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/metadata_schema/models.py). These models also document mappings to relevant standards. Such mappings do not imply that every vocabulary is directly adopted from an external standard or that schema-valid records are certified as compliant with those standards.
+The [visualization vocabulary guide](visualization-vocabulary.md) explains when to use each of the 31 codes in the repeatable `visualization_types` field. The [canonical Pydantic models](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/metadata_schema/models.py) also define the vocabularies for statistical forms, geographic levels, and reporting intervals. Their standards mappings describe relationships between concepts. Schema validation checks the production rules, and compliance with external standards requires separate verification.
 
 ## Example and validation
 
@@ -81,13 +93,13 @@ schema-valid response can still need human correction.
 
 ### Example metadata record
 
-The following example illustrates how Data Snapshot Metadata Schema v1.4 represents the analytical content of a real data snapshot.
+The following example illustrates how the schema represents the analytical content of a real data snapshot.
 
 The snapshot, sourced from a [policy brief on the Shona community in Kenya](https://reliefweb.int/report/kenya/policy-brief-stateless-citizens-journey-shona-community-kenya), compares labor-force status between Urban Nationals and Shona following the COVID-19 outbreak. It presents employed and unemployed populations as percentages across five periods. The extracted image is available in the [Data Snapshot dataset](https://huggingface.co/datasets/ai4data/data-snapshot).
 
 [![Figure 1: Labor force status after the COVID-19 outbreak for people aged 18–64, comparing Urban Nationals and Shona across five periods.](/img/snapshot/policy_brief_on_shona_community_from_stateless_to_citizens_figure_000.png)](/img/snapshot/policy_brief_on_shona_community_from_stateless_to_citizens_figure_000.png)
 
-The metadata record below comes from the human-reviewed [Data Snapshot Metadata Gold](https://huggingface.co/datasets/ai4data/data_snapshot_metadata_gold) dataset and validates against the production Schema v1.4. It describes the chart's variables, population groups, temporal coverage, and sources without transcribing the numerical observations.
+The metadata record below comes from the human-reviewed [Data Snapshot Metadata Gold](https://huggingface.co/datasets/ai4data/data_snapshot_metadata_gold) release, which is pinned to v1.4. This record also validates against v1.5 and describes the chart's variables, population groups, temporal coverage, and sources without transcribing the numerical observations.
 
 For this example, the concatenated temporal `source_text` is omitted because the chart shows separate period labels. Those labels remain under `dimensions`, and `temporal_coverage` retains the normalized bounds.
 
@@ -121,7 +133,7 @@ Pydantic additionally applies Unicode NFC normalization, leading and trailing wh
 
 ## References
 
-- *Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs* (publication pending) documents the schema-development methodology. The paper presents an earlier, flat 37-field schema, while the current production Schema v1.4 uses a nested representation.
+- *Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs* (publication pending) documents the schema-development methodology and presents an earlier, flat 37-field schema.
 - [Experimental schema-development workflow](https://github.com/ajdajd/data-snapshot/blob/main/notebooks/schema_discovery/README.md) preserves the research code and versioned artifacts.
 - [Canonical Pydantic models](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/metadata_schema/models.py) define every field, vocabulary, example, and validation rule.
 - [Metadata extraction](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/metadata_extraction/extraction.py) derives the model-facing response format from the canonical schema and validates completed responses.

@@ -280,6 +280,7 @@
 /docs/data-discoverability/embedding-fine-tuning
 /docs/data-snapshots
 /docs/data-snapshots/metadata-schema
+/docs/data-snapshots/visualization-vocabulary
 /docs/data_use
 /docs/gsbpm-mapping
 /docs/inclusive-ai
@@ -320,6 +321,7 @@
 /pift-toolkit/deployment
 /pift-toolkit/method
 /pift-toolkit/pipeline
+/schemas/schema_reference_v1.5.html
 /search
 /tools
 /training

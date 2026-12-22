@@ -47,7 +47,7 @@ The models in [chapter 7](./models.mdx) provide the current choices. New layout 
 
 Integrating a new model requires an adapter that translates its output into the pipeline's common detection format. The official [`SnapshotDetector` interface and `Detection` type](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/detection.py) define that format: `figure` or `table` labels, normalized bounding boxes, and confidence scores. The [existing adapters](https://github.com/worldbank/ai4data/tree/main/src/ai4data/data_snapshot/adapters) show how supported models implement it.
 
-Benchmarking also requires a separate output file compatible with the [Unified Evaluation Schema v1.3](https://huggingface.co/datasets/ai4data/data-snapshot#schema). This format includes document and page identifiers, `Figure` and `Table` labels, and normalized bounding boxes that can be compared with the human annotations. (Note that this is different from the semantic metadata Schema v1.4 used in chapter 3.)
+Benchmarking also requires a separate output file compatible with the [Unified Evaluation Schema v1.3](https://huggingface.co/datasets/ai4data/data-snapshot#schema). This format includes document and page identifiers, `Figure` and `Table` labels, and normalized bounding boxes that can be compared with the human annotations. (Note that this is different from the semantic metadata Schema v1.5 used in chapter 3.)
 
 The production package currently provides neither this benchmark export nor an evaluator. Those capabilities would require additional development before the comparison could be run as an automated workflow.
 
