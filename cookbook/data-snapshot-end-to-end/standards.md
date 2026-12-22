@@ -11,7 +11,7 @@ description: This page identifies the representation contracts and references us
 
 | Standard or contract | Use | World Bank use | In this guide |
 |---|---|---|---|
-| [Data Snapshot Metadata Schema v1.4](/docs/data-snapshots/metadata-schema/) | This project contract represents semantic metadata for one data snapshot. | The production snapshot package uses the canonical Pydantic models. | Chapters 3 and 4 validate and review records. |
+| [Data Snapshot Metadata Schema v1.5](/docs/data-snapshots/metadata-schema/) | This project contract represents semantic metadata for one data snapshot. | The production snapshot package uses the canonical Pydantic models. | Chapters 3 and 4 validate and review records. |
 
 ## Evaluation and provenance
 

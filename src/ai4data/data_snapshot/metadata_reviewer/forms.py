@@ -124,6 +124,9 @@ def render_metadata_form(working: Record, generated: Record) -> None:
                 "Interpretive notes",
                 multiline=True,
             )
+            _text_list(
+                working, generated, "curator_notes", "Curator notes", multiline=True
+            )
             _optional_object(working, generated, "project", "Project", _render_project)
             _text_list(working, generated, "intervention_types", "Intervention types")
             _optional_object(
@@ -142,6 +145,7 @@ def render_metadata_form(working: Record, generated: Record) -> None:
         with st.container(
             height=760, border=True, key="metadata_reviewer_editor_overview"
         ):
+            _text(working, generated, "idno", "Catalog identifier")
             _text(working, generated, "title", "Title")
             _text(working, generated, "document_label", "Document label")
             _text_list(working, generated, "subject_domains", "Subject domains")

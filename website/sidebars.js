@@ -95,7 +95,11 @@ const sidebars = {
     {
       type: 'category',
       label: 'Data Snapshots',
-      items: ['data-snapshots/index', 'data-snapshots/metadata-schema'],
+      items: [
+        'data-snapshots/index',
+        'data-snapshots/metadata-schema',
+        'data-snapshots/visualization-vocabulary',
+      ],
     },
 
     {

@@ -34,7 +34,7 @@ This chapter provides a walkthrough of opening the files, checking and correctin
 ## Prerequisites
 
 - Python 3.11 or later is available in an isolated environment, with a checkout of the repository for installation.
-- The chart and table reviewed in [chapter 4](./review.mdx) have matching metadata JSON files from chapter 3. The JSON must satisfy Data Snapshot Metadata Schema v1.4, which defines the allowed fields, value types, and validation rules.
+- The chart and table reviewed in [chapter 4](./review.mdx) have matching metadata JSON files from chapter 3. The JSON must satisfy Data Snapshot Metadata Schema v1.5, which defines the allowed fields, value types, and validation rules.
 - A browser and a writable directory are available for viewing the app and saving reviewed copies.
 
 The exercise uses saved model responses. It requires no detector weights, provider credentials, or new metadata requests.
@@ -111,7 +111,7 @@ Saving creates a separate JSON file and marks the record **Reviewed**. That labe
 
 1. In **Edit metadata**, select **Overview** and compare **Title** with the chart. The **?** control shows the generated field value, and **Generated reference** displays the full original JSON.
 2. Clear **Title** and press Tab to apply the edit. Its label becomes orange, and the toolbar reports **Unsaved edits**. Leave the title blank because no title is visible inside the image.
-3. Select **Save reviewed & next**. The app checks the record against Schema v1.4 before saving, then moves to the table. If validation fails, correct the fields identified by the error message and save again. The edits remain available, and an existing saved file is preserved.
+3. Select **Save reviewed & next**. The app checks the record against Schema v1.5 before saving, then moves to the table. If validation fails, correct the fields identified by the error message and save again. The edits remain available, and an existing saved file is preserved.
 4. Select **Previous** to reopen the chart. Confirm that its status is **Reviewed**, its title remains blank, and **Generated reference** still contains the original title. The orange label identifies the difference from that reference.
 
 A cleared title is omitted from the saved JSON. Saving also omits fields containing `null`, JSON's marker for no value, and applies schema rules that can trim spaces and remove identical list entries. These changes do not represent additional decisions about the image.

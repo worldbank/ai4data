@@ -50,7 +50,7 @@ flowchart LR
    images and text instructions, describes the content of each snapshot. It uses
    evidence visible within the image, including labels, legends, and notes.
 4. **Validation and saving.** The tool validates the model's structured response
-   against [Data Snapshot Metadata Schema v1.4](metadata-schema.md) and saves the
+   against [Data Snapshot Metadata Schema v1.5](metadata-schema.md) and saves the
    metadata as JSON. Validation checks the representation; it does not guarantee
    that the description is factually correct or complete.
 
@@ -165,7 +165,7 @@ Future improvements could include more complete snapshot boundaries, metadata qu
 
 **Documentation, code, and data**
 
-- [Metadata Schema reference](metadata-schema.md) documents the current production Schema v1.4.
+- [Metadata Schema reference](metadata-schema.md) documents the current production Schema v1.5.
 - [Production module](https://github.com/worldbank/ai4data/tree/main/src/ai4data/data_snapshot) and [README](https://github.com/worldbank/ai4data/blob/main/src/ai4data/data_snapshot/README.md) provide implementation, installation, configuration, troubleshooting, and API details.
 - [Data Snapshot dataset](https://huggingface.co/datasets/ai4data/data-snapshot) contains the released PDFs and annotations for the extraction benchmark.
 - [Experimental benchmarking and evaluation code](https://github.com/worldbank/ai4data/tree/main/experimental/data-snapshot) supports annotation and region evaluation in a separate research environment.

@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = _snapshot_parser(
         "python -m ai4data.data_snapshot",
-        "Extract data snapshots and Schema v1.4 metadata from PDFs.",
+        "Extract data snapshots and Schema v1.5 metadata from PDFs.",
     )
     _add_metadata_provider_argument(parser)
     return _run_snapshot_command(parser, argv, end_to_end=True)
@@ -93,7 +93,7 @@ def metadata_main(argv: list[str] | None = None) -> int:
     """
     parser = argparse.ArgumentParser(
         prog="python -m ai4data.data_snapshot.extract_metadata",
-        description="Extract Schema v1.4 metadata from snapshot images.",
+        description="Extract Schema v1.5 metadata from snapshot images.",
     )
     parser.add_argument(
         "--input",

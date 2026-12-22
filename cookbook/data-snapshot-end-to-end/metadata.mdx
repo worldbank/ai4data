@@ -16,7 +16,7 @@ import Link from '@docusaurus/Link';
 
 ## Rationale
 
-The two data snapshots selected in [chapter 2](./snapshots.mdx) are the inputs to the metadata stage. This stage uses a vision-language model, which processes an image together with text instructions. Its response is validated against the canonical Data Snapshot Metadata Schema v1.4 before a JSON file is saved.
+The two data snapshots selected in [chapter 2](./snapshots.mdx) are the inputs to the metadata stage. This stage uses a vision-language model, which processes an image together with text instructions. Its response is validated against the canonical Data Snapshot Metadata Schema v1.5 before a JSON file is saved.
 
 Metadata fields describe analytical meaning: measured variables, their units, grouping dimensions, temporal coverage, visible sources, and related context. They do not hold a reconstructed numerical dataset. Missing and null fields represent unavailable information. Validation only checks for structural integrity and does not establish that the model interpreted the image correctly.
 

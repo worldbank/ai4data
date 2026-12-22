@@ -152,6 +152,28 @@ def test_nested_edits_and_validation(reviewer_app: AppTest, tmp_path: Path) -> N
     }
 
 
+def test_save_curation_fields(reviewer_app: AppTest, tmp_path: Path) -> None:
+    """Save the catalog identifier and curator notes from the review form."""
+    app = reviewer_app
+    app.text_input(key="metadata_reviewer_widget:alpha:idno").set_value(
+        "snapshot-000123"
+    ).run()
+    app.button_group(key="metadata_reviewer_widget:alpha:section").set_value(
+        "Context"
+    ).run()
+    app.text_area(key="metadata_reviewer_widget:alpha:curator_notes[0]").set_value(
+        "Checked the reporting period against the source document."
+    ).run()
+    app.button(key="review_save").click().run()
+
+    assert not app.exception
+    assert json.loads((tmp_path / "reviewed" / "alpha.json").read_text()) == {
+        "idno": "snapshot-000123",
+        "title": "Generated alpha",
+        "curator_notes": ["Checked the reporting period against the source document."],
+    }
+
+
 def test_invalid_input_displays_error(reviewer_app: AppTest, tmp_path: Path) -> None:
     """Report malformed input without a widget crash or a reviewed output."""
     (tmp_path / "metadata" / "beta.json").write_text('{"variables": "invalid"}')

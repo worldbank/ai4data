@@ -4,7 +4,7 @@
 
 Review generated metadata beside its data snapshot, edit structured fields,
 and save a separate human-reviewed JSON record. The app uses ai4data's canonical
-Data Snapshot Metadata Schema v1.4. It runs locally, with no model weights,
+Data Snapshot Metadata Schema v1.5. It runs locally, with no model weights,
 LLM provider, or API key.
 
 ## Install and launch
@@ -83,6 +83,9 @@ those files outside the app before continuing.
 2. Inspect the image beside the **Overview**, **Structure**, **Temporal**,
    **Geographic**, and **Context** sections. Missing fields have editable blank
    placeholders. Add, reorder, or remove nested items where needed.
+   Enter a catalog-assigned identifier in **Overview** and add review notes
+   under **Curator notes** in **Context**. Use **Interpretive notes** for
+   statements visible in the snapshot.
 3. Use field definitions and schema examples to interpret each field. The **?**
    popover shows its generated value. Orange labels mark differences from the
    generated reference, which is also available as a complete JSON view.
